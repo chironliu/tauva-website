@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-labelledby="title desc" id="still"><title id="title">海岸邮路上的鹈鹕</title><desc id="desc">一只系着红领巾的白鹈鹕，沿着海湾骑一辆青绿色自行车。两只蹼足交替踩踏，车轮向前滚动，身后的海浪和路面徐徐掠过。</desc><defs><linearGradient id="sky" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#98d2d0"/><stop offset="1" stop-color="#f9e7bd"/></linearGradient><linearGradient id="pouch" x2=".24" y2="1"><stop stop-color="#ffcb78"/><stop offset="1" stop-color="#ea8563"/></linearGradient><pattern id="grain" width="127" height="127" patternUnits="userSpaceOnUse"><rect width="127" height="127" filter="url(#noise)" opacity=".16"/></pattern><filter id="noise" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><g id="cloud" fill="#fff2d7"><path d="M0 15Q6 5 24 7Q34-9 55 2Q70-3 81 9Q100 7 109 15Z"/><path d="M20 21h47l-6 3H12Z"/></g><pattern id="water" width="170" height="36" patternUnits="userSpaceOnUse"><path d="M4 11q12-4 24 0t24 0m54 16q13-5 28-1m7-17h14" class="line" stroke="#e9f1d9" stroke-width="2"/></pattern><pattern id="road" width="168" height="65" patternUnits="userSpaceOnUse"><path d="M7 14h25m60 24h11m35-30h9m-99 47h9" class="line" stroke="#ad8265" stroke-width="2.4"/><path d="M35 31h7m72 19h29" class="line" stroke="#fff0cb" stroke-width="2.6"/></pattern><g id="wheel"><circle r="67" fill="none" stroke="#263e40" stroke-width="10"/><circle r="63" fill="none" stroke="#f7dfad" stroke-width="4.5"/><circle r="59.6" fill="none" stroke="#607878" stroke-width="2.4"/><g stroke="#566e6c" stroke-width="1.5"><path id="spokes" d="M-59 0L3 3l56-3M0-59L-3 3l3 56"/><use href="#spokes" transform="rotate(22.5)"/><use href="#spokes" transform="rotate(45)"/><use href="#spokes" transform="rotate(67.5)"/></g><path d="M26-47l6-9" stroke="#f19b4c" stroke-width="5" stroke-linecap="round"/><circle r="7" fill="#a8bcb0" stroke="#293f40" stroke-width="3"/></g><path id="frame" d="M265 365L353 278L390 350ZM353 278L487 255L390 350M353 278l-8-21M486 250q13 74 48 115"/><g id="foot"><path d="M-7-11Q-3-14 1-9L5-4L18-2Q23 0 19 3L7 4L1 3L-8 4Q-15 4-12-2Z" stroke-width="2.2"/><path d="M0-3l11 4m-16-3 7 4" fill="none" stroke-width="1.2" opacity=".65"/></g><g id="grass" fill="#43645a"><path d="M0 0q1-19-10-33Q5-24 7-9q0-26 14-42Q13-29 12-9q6-15 21-20Q21-18 16 0Z"/></g></defs><!-- 海湾与远岸 --><rect width="800" height="500" fill="url(#sky)"/><circle cx="661" cy="101" r="54" fill="#ffe2a0"/><g opacity=".83"><use href="#cloud" transform="translate(189 59) scale(1.08)"/><use href="#cloud" transform="translate(528 43) scale(.7)"/><use href="#cloud" transform="translate(694 127) scale(1.12)"/><use href="#cloud" transform="translate(-21 140) scale(1.05)"/></g><g class="line" stroke="#4e7370" stroke-width="2.3"><path d="M626 69q6-3 10 3q2-8 9-9m22 24q5-2 8 2q2-6 7-7M161 138q5-2 9 3q3-6 8-6"/></g><path d="M0 218Q71 191 118 201T222 192Q285 170 343 194T455 206Q514 182 579 201Q672 218 716 194T800 189V268H0Z" fill="#97b6a4"/><path d="M0 225Q67 202 125 213T232 211Q289 199 334 213L361 230H0Z" fill="#739988"/><rect y="224" width="800" height="113" fill="#77b8b1"/><rect x="-170" y="227" width="1140" height="103" fill="url(#water)" id="waves" opacity=".79" transform="translate(-54 0)" style="animation: 2400ms linear 0s infinite normal none running m11;"/><path d="M567 253q45-20 71-19l31-14 43 8 33-18 55-4v39l-101 6-72 9Z" fill="#627f71"/><g transform="translate(707 219)" stroke="#526d65" stroke-linejoin="round"><path d="M-9 3l4-43H5L10 3Z" fill="#fff0cf" stroke-width="1.8"/><path d="M-7-15l1-9H7l1 9Z" fill="#d37c61" stroke="none"/><path d="M-6-40v-8H6v8Zm-3 1H9M-9-49l9-7 9 7Z" fill="#526d65"/><path d="M-2-46v5" stroke="#ffe09b" stroke-width="3"/></g><path d="M0 289q69 10 129 2q-28 16-88 20l-41 8Z" fill="#d0c8a1"/><path d="M0 325q100-21 180-9t164 2q95-17 195-6t180-3q42-8 81-7v66H0Z" fill="#c1c59d"/><path d="M0 340q108-15 194-7t189 0q126-14 239 0t178-7v47H0Z" fill="#95a788"/><g fill="#6d8a74"><path d="M0 347l18-12-5 10 25-6-9 8 25-2 12 7H0Zm622-11 19-9-6 9 25-5-9 7 20-2 14 4h-63Z"/></g><!-- 路面 --><path d="M0 356q177-8 334-2t466-4v150H0Z" fill="#d8b58d"/><path d="M0 362q241-9 439-2t361-4" class="line" stroke="#f6dfb8" stroke-width="5"/><rect id="gravel" x="-168" y="368" width="1136" height="132" fill="url(#road)" opacity=".75" transform="translate(-126.9 0)" style="animation: 2400ms linear 0s infinite normal none running m10;"/><path d="M0 471q123-8 218-3t210 8q210 5 372-10v34H0Z" fill="#bf9974"/><path d="M0 485q75-12 147 0t142 8q-119 11-289 7Z" fill="#a58d69"/><ellipse cx="401" cy="436" rx="205" ry="8" fill="#6f735d" opacity=".22"/><ellipse cx="265" cy="437" rx="29" ry="3" fill="#5d6254" opacity=".42"/><ellipse cx="534" cy="437" rx="29" ry="3" fill="#5d6254" opacity=".42"/><!-- 车轮、远侧的腿、车架 --><g transform="translate(265 365)"><g id="rearWheel" transform="rotate(316.8)" style="animation: 1875ms linear 0s infinite normal none running m8;"><use href="#wheel"/></g></g><g transform="translate(534 365)"><g id="frontWheel" transform="rotate(316.8)" style="animation: 1875ms linear 0s infinite normal none running m9;"><use href="#wheel"/></g></g><g class="ink" fill="#c58951" stroke="#725e49"><path id="farLeg" d="M342 237.1 Q348 254.1 412.1 254.2&#10;      Q400.7 285.3 389.8 321.5&#10;      Q393.2 325.5 396.7 321.5&#10;      L420.1 256.2 Q424.1 251.2 419.1 246.2&#10;      L357 235.1Z" style="animation: 2400ms linear 0s infinite normal none running m2;"/><g id="farPedal" transform="translate(398.2 327.5)" style="animation: 2400ms linear 0s infinite normal none running m3;"><rect x="-14" y="3" width="30" height="6" rx="2" fill="#57665e"/><use href="#foot"/></g></g><g class="line"><use href="#frame" stroke="#263e40" stroke-width="12"/><use href="#frame" stroke="#298780" stroke-width="7"/><path d="M360 276l118-20m-198 97 65-65" stroke="#96d0ba" stroke-width="2.1"/><path d="M330 263A76 76 0 0 0 198 332" fill="none" stroke="none"/><path d="M195 342a74 74 0 0 1 115-35m172 5a74 74 0 0 1 122 29" stroke="#364f4c" stroke-width="6"/><path d="M195 341a74 74 0 0 1 114-35m174 5a74 74 0 0 1 120 29" stroke="#f2cf97" stroke-width="3"/><path d="M265 356l124-22a16 16 0 1 1 3 32l-126 8a9 9 0 0 1-1-18Z" stroke="#415856" stroke-width="3.7"/><path d="M487 255l-6-23q-1-8 10-8l18 1" stroke="#293e40" stroke-width="8"/><path d="M486 250l-5-18q0-7 9-7" stroke="#b6c5b7" stroke-width="4"/><path d="M498 224l15 1" stroke="#654b3b" stroke-width="9"/><path d="M503 229q25 18 7 42q-7 12-3 26" stroke="#435855" stroke-width="2"/></g><path class="ink" d="M319 249q19-2 32 2l16 2q8 3 1 7l-26 4q-17 1-24-5q-6-7 1-10Z" fill="#815440"/><circle cx="390" cy="350" r="15" fill="#9eb3a4" stroke="#304a49" stroke-width="3"/><circle cx="390" cy="350" r="9" fill="none" stroke="#557870" stroke-width="3" stroke-dasharray="5 4"/><path id="crankEdge" class="line" stroke="#2d4543" stroke-width="8" d="M390 350L381.8 372.5" style="animation: 2400ms linear 0s infinite normal none running m7;"/><path id="crank" class="line" stroke="#c6d0ba" stroke-width="4" d="M390 350L381.8 372.5" style="animation: 2400ms linear 0s infinite normal none running m6;"/><circle cx="390" cy="350" r="4.5" fill="#304a49"/><g class="ink" fill="#edab61"><path id="nearLeg" d="M358 237.1 Q364 254.1 397.5 299.9&#10;      Q385.1 330.7 373.4 366.5&#10;      Q376.8 370.5 380.3 366.5&#10;      L405.5 301.9 Q409.5 296.9 404.5 291.9&#10;      L373 235.1Z" style="animation: 2400ms linear 0s infinite normal none running m4;"/><g id="nearPedal" transform="translate(381.8 372.5)" style="animation: 2400ms linear 0s infinite normal none running m5;"><rect x="-16" y="3" width="36" height="7" rx="2.5" fill="#435453" stroke-width="2"/><path d="M-11 6h8m7 0h9" stroke="#e6b866" stroke-width="2"/><use href="#foot"/></g></g><!-- 鹈鹕：尾羽、躯干、长颈、喉囊与扶把的翼尖 --><g id="bird" class="ink" transform="translate(0 -0.9)" style="animation: 2400ms linear 0s infinite normal none running m0;"><path d="M311 208q-32 2-74-21q10 20 28 30l-32-10q12 19 39 29l-18-2q22 18 56 10Z" fill="#466267"/><path d="M245 198l48 24m-49-10 41 18" class="line" stroke="#9bb1aa" stroke-width="2"/><path d="M258 191q35 7 62-7q26-15 52-12q24 1 39-26q7-12 3-27q-6-23 5-40q9-17 28-19q19-3 32 11q9 10 6 24q-2 17-20 25q-16 9-13 28q5 30-11 59q-18 37-59 44q-37 8-69-9q-33-16-55-51Z" fill="#fff3d9"/><path d="M264 196q39 33 81 38q39 6 68-23q-20 41-62 39q-49-2-87-54Z" fill="#c9d6c8" stroke="none"/><path d="M429 117q-2 14 3 26q8 24-6 44m13-32q2 12-3 23" class="line" stroke="#bccec1" stroke-width="3"/><path d="M418 82q-12-3-16 2q5-13 18-16l-12-1q9-10 24-9l-6-5q19-4 32 9" fill="#f6e9c8"/><path d="M457 101q18-11 38-5l82 28q-14 7-27 17q-22 20-48 13q-22-5-35-26q-8-13-10-27Z" fill="url(#pouch)"/><path d="M471 111q20 37 47 39m-32-35q18 25 33 30" class="line" stroke="#c57c59" stroke-width="2"/><path d="M455 95q12-11 27-5q47 17 94 29q10 1 12 7q1 5-4 9l-3-6q-58-5-112-23q-10-3-14-11Z" fill="#f8be64"/><path d="M478 96q42 15 91 27" class="line" stroke="#ffe6a2" stroke-width="3"/><path d="M453 93q10-12 22-4" class="line" stroke="#b99866" stroke-width="2"/><circle cx="454" cy="85" r="7.5" fill="#f3ce80" stroke-width="1.8"/><circle cx="456" cy="85" r="4" fill="#263e40" stroke="none"/><circle cx="457" cy="83.4" r="1.35" fill="#fff9dd" stroke="none"/><path d="M445 74q6-4 12-2" class="line" stroke-width="2.5"/><g id="ribbon" transform="rotate(-3.6 414 156)" style="animation: 2400ms linear 0s infinite normal none running m1;"><path d="M415 153q-15-11-31-5q-14 6-29-1l6 10-8 5q18 6 34-1q14-6 26 4Z" fill="#d9674f"/><path d="M365 155q12 4 23-1" class="line" stroke="#f4a273" stroke-width="2"/></g><path d="M412 148q14 9 39 7l-1 10q-24 3-41-9Z" fill="#d9674f"/><path d="M330 197q24-23 51-12q25 9 49 21q28 14 64 12q12-1 13 5q1 5-12 7q-19 5-36 3l12 4q-18 5-35-2q-28-4-58-10q-33-4-48-28Z" fill="#e1e7d7"/><path d="M345 197q17-8 35 0q35 18 71 25m-92-16q23 15 54 18m30-9q27 10 47 8" class="line" stroke="#a5bab0" stroke-width="2.4"/><path d="M294 202q11 5 22 3m-8 9q9 4 18 3m-4 10 10 1" class="line" stroke="#b7c9ba" stroke-width="2.5"/></g><!-- 印刷题签与近景草叶 --><g transform="translate(30 30)" fill="#315654"><path d="M0 0h127" stroke="#315654" stroke-width="2"/><text y="22" font-size="12" font-weight="bold" letter-spacing="3.1">COAST POST</text><text y="42" font-family="sans-serif" font-size="9" letter-spacing="2">海 岸 邮 路　/　07</text></g><g opacity=".85"><use href="#grass" transform="translate(20 498) scale(1.2)"/><use href="#grass" transform="translate(54 501) scale(.7)"/><use href="#grass" transform="translate(782 501) scale(-1.35 1.35)"/></g><rect width="800" height="500" fill="url(#grain)" pointer-events="none" aria-hidden="true" style="mix-blend-mode:multiply"/><style>#still:target *{animation:none!important}
+  *{box-sizing:border-box}
+  .ink{stroke:#263e40;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+  .line{fill:none;stroke-linecap:round;stroke-linejoin:round}
+  text{font-family:Georgia,"Times New Roman",serif}
+@media (prefers-reduced-motion:no-preference){@keyframes m0{0%{transform:translate(0px,-0.9px)}8%{transform:translate(0px,-1.4px)}17%{transform:translate(0px,-0.5px)}25%{transform:translate(0px,0.9px)}33%{transform:translate(0px,1.4px)}42%{transform:translate(0px,0.5px)}50%{transform:translate(0px,-0.9px)}58%{transform:translate(0px,-1.4px)}67%{transform:translate(0px,-0.5px)}75%{transform:translate(0px,0.9px)}83%{transform:translate(0px,1.4px)}92%{transform:translate(0px,0.5px)}100%{transform:translate(0px,-0.9px)}}@keyframes m1{0%{transform:translate(414px,156px)rotate(-3.6deg)translate(-414px,-156px)}8%{transform:translate(414px,156px)rotate(-3.4deg)translate(-414px,-156px)}17%{transform:translate(414px,156px)rotate(0.2deg)translate(-414px,-156px)}25%{transform:translate(414px,156px)rotate(3.6deg)translate(-414px,-156px)}33%{transform:translate(414px,156px)rotate(3.4deg)translate(-414px,-156px)}42%{transform:translate(414px,156px)rotate(-0.2deg)translate(-414px,-156px)}50%{transform:translate(414px,156px)rotate(-3.6deg)translate(-414px,-156px)}58%{transform:translate(414px,156px)rotate(-3.4deg)translate(-414px,-156px)}67%{transform:translate(414px,156px)rotate(0.2deg)translate(-414px,-156px)}75%{transform:translate(414px,156px)rotate(3.6deg)translate(-414px,-156px)}83%{transform:translate(414px,156px)rotate(3.4deg)translate(-414px,-156px)}92%{transform:translate(414px,156px)rotate(-0.2deg)translate(-414px,-156px)}100%{transform:translate(414px,156px)rotate(-3.6deg)translate(-414px,-156px)}}@keyframes m2{0%{d:path("M342 237.1 Q348 254.1 412.1 254.2
+      Q400.7 285.3 389.8 321.5
+      Q393.2 325.5 396.7 321.5
+      L420.1 256.2 Q424.1 251.2 419.1 246.2
+      L357 235.1Z")}8%{d:path("M342 236.6 Q348 253.6 411.1 258.5
+      Q405.2 291.1 400 328.6
+      Q403.4 332.6 406.9 328.6
+      L419.1 260.5 Q423.1 255.5 418.1 250.5
+      L357 234.6Z")}17%{d:path("M342 237.5 Q348 254.5 408 268.9
+      Q406.3 301.9 405.2 339.9
+      Q408.6 343.9 412.1 339.9
+      L416 270.9 Q420 265.9 415 260.9
+      L357 235.5Z")}25%{d:path("M342 238.9 Q348 255.9 402.3 281.2
+      Q402.9 314.2 404.1 352.2
+      Q407.5 356.2 411 352.2
+      L410.3 283.2 Q414.3 278.2 409.3 273.2
+      L357 236.9Z")}33%{d:path("M342 239.4 Q348 256.4 394.7 291.4
+      Q395.6 324.4 397 362.4
+      Q400.4 366.4 403.9 362.4
+      L402.7 293.4 Q406.7 288.4 401.7 283.4
+      L357 237.4Z")}42%{d:path("M342 238.5 Q348 255.5 388 296.7
+      Q386.6 329.7 385.7 367.6
+      Q389.1 371.6 392.6 367.6
+      L396 298.7 Q400 293.7 395 288.7
+      L357 236.5Z")}50%{d:path("M342 237.1 Q348 254.1 386 296.8
+      Q379.4 329.2 373.4 366.5
+      Q376.8 370.5 380.3 366.5
+      L394 298.8 Q398 293.8 393 288.8
+      L357 235.1Z")}58%{d:path("M342 236.6 Q348 253.6 389.4 293.6
+      Q376 324 363.2 359.4
+      Q366.6 363.4 370.1 359.4
+      L397.4 295.6 Q401.4 290.6 396.4 285.6
+      L357 234.6Z")}67%{d:path("M342 237.5 Q348 254.5 395.8 288.3
+      Q376.6 315.7 358 348.1
+      Q361.4 352.1 364.9 348.1
+      L403.8 290.3 Q407.8 285.3 402.8 280.3
+      L357 235.5Z")}75%{d:path("M342 238.9 Q348 255.9 403 280.2
+      Q380.7 305.5 359.1 335.8
+      Q362.5 339.8 366 335.8
+      L411 282.2 Q415 277.2 410 272.2
+      L357 236.9Z")}83%{d:path("M342 239.4 Q348 256.4 408.7 269
+      Q387.2 294.8 366.2 325.6
+      Q369.6 329.6 373.1 325.6
+      L416.7 271 Q420.7 266 415.7 261
+      L357 237.4Z")}92%{d:path("M342 238.5 Q348 255.5 411.6 258.3
+      Q394.2 286.8 377.5 320.4
+      Q380.9 324.4 384.4 320.4
+      L419.6 260.3 Q423.6 255.3 418.6 250.3
+      L357 236.5Z")}100%{d:path("M342 237.1 Q348 254.1 412.1 254.2
+      Q400.7 285.3 389.8 321.5
+      Q393.2 325.5 396.7 321.5
+      L420.1 256.2 Q424.1 251.2 419.1 246.2
+      L357 235.1Z")}}@keyframes m3{0%{transform:translate(398.2px,327.5px)}8%{transform:translate(408.4px,334.6px)}17%{transform:translate(413.6px,345.9px)}25%{transform:translate(412.5px,358.2px)}33%{transform:translate(405.4px,368.4px)}42%{transform:translate(394.1px,373.6px)}50%{transform:translate(381.8px,372.5px)}58%{transform:translate(371.6px,365.4px)}67%{transform:translate(366.4px,354.1px)}75%{transform:translate(367.5px,341.8px)}83%{transform:translate(374.6px,331.6px)}92%{transform:translate(385.9px,326.4px)}100%{transform:translate(398.2px,327.5px)}}@keyframes m4{0%{d:path("M358 237.1 Q364 254.1 397.5 299.9
+      Q385.1 330.7 373.4 366.5
+      Q376.8 370.5 380.3 366.5
+      L405.5 301.9 Q409.5 296.9 404.5 291.9
+      L373 235.1Z")}8%{d:path("M358 236.6 Q364 253.6 399.1 298.4
+      Q380.9 326.4 363.2 359.4
+      Q366.6 363.4 370.1 359.4
+      L407.1 300.4 Q411.1 295.4 406.1 290.4
+      L373 234.6Z")}17%{d:path("M358 237.5 Q364 254.5 404.8 295
+      Q381.1 319.1 358 348.1
+      Q361.4 352.1 364.9 348.1
+      L412.8 297 Q416.8 292 411.8 287
+      L373 235.5Z")}25%{d:path("M358 238.9 Q364 255.9 412.4 289.1
+      Q385.4 309.9 359.1 335.8
+      Q362.5 339.8 366 335.8
+      L420.4 291.1 Q424.4 286.1 419.4 281.1
+      L373 236.9Z")}33%{d:path("M358 239.4 Q364 256.4 419.8 279.3
+      Q392.7 299.9 366.2 325.6
+      Q369.6 329.6 373.1 325.6
+      L427.8 281.3 Q431.8 276.3 426.8 271.3
+      L373 237.4Z")}42%{d:path("M358 238.5 Q364 255.5 424.9 267.7
+      Q400.9 291.5 377.5 320.4
+      Q380.9 324.4 384.4 320.4
+      L432.9 269.7 Q436.9 264.7 431.9 259.7
+      L373 236.5Z")}50%{d:path("M358 237.1 Q364 254.1 426.6 260.9
+      Q407.9 288.7 389.8 321.5
+      Q393.2 325.5 396.7 321.5
+      L434.6 262.9 Q438.6 257.9 433.6 252.9
+      L373 235.1Z")}58%{d:path("M358 236.6 Q364 253.6 425.9 262.7
+      Q412.7 293.1 400 328.6
+      Q403.4 332.6 406.9 328.6
+      L433.9 264.7 Q437.9 259.7 432.9 254.7
+      L373 234.6Z")}67%{d:path("M358 237.5 Q364 254.5 423 271.2
+      Q413.8 303 405.2 339.9
+      Q408.6 343.9 412.1 339.9
+      L431 273.2 Q435 268.2 430 263.2
+      L373 235.5Z")}75%{d:path("M358 238.9 Q364 255.9 417.4 282.6
+      Q410.5 314.9 404.1 352.2
+      Q407.5 356.2 411 352.2
+      L425.4 284.6 Q429.4 279.6 424.4 274.6
+      L373 236.9Z")}83%{d:path("M358 239.4 Q364 256.4 409.6 292.6
+      Q403 325 397 362.4
+      Q400.4 366.4 403.9 362.4
+      L417.6 294.6 Q421.6 289.6 416.6 284.6
+      L373 237.4Z")}92%{d:path("M358 238.5 Q364 255.5 401.6 298.5
+      Q393.4 330.6 385.7 367.6
+      Q389.1 371.6 392.6 367.6
+      L409.6 300.5 Q413.6 295.5 408.6 290.5
+      L373 236.5Z")}100%{d:path("M358 237.1 Q364 254.1 397.5 299.9
+      Q385.1 330.7 373.4 366.5
+      Q376.8 370.5 380.3 366.5
+      L405.5 301.9 Q409.5 296.9 404.5 291.9
+      L373 235.1Z")}}@keyframes m5{0%{transform:translate(381.8px,372.5px)}8%{transform:translate(371.6px,365.4px)}17%{transform:translate(366.4px,354.1px)}25%{transform:translate(367.5px,341.8px)}33%{transform:translate(374.6px,331.6px)}42%{transform:translate(385.9px,326.4px)}50%{transform:translate(398.2px,327.5px)}58%{transform:translate(408.4px,334.6px)}67%{transform:translate(413.6px,345.9px)}75%{transform:translate(412.5px,358.2px)}83%{transform:translate(405.4px,368.4px)}92%{transform:translate(394.1px,373.6px)}100%{transform:translate(381.8px,372.5px)}}@keyframes m6{0%{d:path("M390 350L381.8 372.5")}8%{d:path("M390 350L371.6 365.4")}17%{d:path("M390 350L366.4 354.1")}25%{d:path("M390 350L367.5 341.8")}33%{d:path("M390 350L374.6 331.6")}42%{d:path("M390 350L385.9 326.4")}50%{d:path("M390 350L398.2 327.5")}58%{d:path("M390 350L408.4 334.6")}67%{d:path("M390 350L413.6 345.9")}75%{d:path("M390 350L412.5 358.2")}83%{d:path("M390 350L405.4 368.4")}92%{d:path("M390 350L394.1 373.6")}100%{d:path("M390 350L381.8 372.5")}}@keyframes m7{0%{d:path("M390 350L381.8 372.5")}8%{d:path("M390 350L371.6 365.4")}17%{d:path("M390 350L366.4 354.1")}25%{d:path("M390 350L367.5 341.8")}33%{d:path("M390 350L374.6 331.6")}42%{d:path("M390 350L385.9 326.4")}50%{d:path("M390 350L398.2 327.5")}58%{d:path("M390 350L408.4 334.6")}67%{d:path("M390 350L413.6 345.9")}75%{d:path("M390 350L412.5 358.2")}83%{d:path("M390 350L405.4 368.4")}92%{d:path("M390 350L394.1 373.6")}100%{d:path("M390 350L381.8 372.5")}}@keyframes m8{0%{transform:rotate(216deg)}100%{transform:rotate(576deg)}}@keyframes m9{0%{transform:rotate(216deg)}100%{transform:rotate(576deg)}}@keyframes m10{0%{transform:translate(-51.8px,0px)}8%{transform:translate(-100.1px,0px)}17%{transform:translate(-148.3px,0px)}25%{transform:translate(-28.6px,0px)}33%{transform:translate(-76.8px,0px)}42%{transform:translate(-125.1px,0px)}50%{transform:translate(-5.4px,0px)}58%{transform:translate(-53.6px,0px)}67%{transform:translate(-101.9px,0px)}75%{transform:translate(-150.1px,0px)}83%{transform:translate(-30.4px,0px)}92%{transform:translate(-78.6px,0px)}100%{transform:translate(-126.9px,0px)}}@keyframes m11{0%{transform:translate(-30px,0px)}8%{transform:translate(-32px,0px)}17%{transform:translate(-34px,0px)}25%{transform:translate(-36px,0px)}33%{transform:translate(-38px,0px)}42%{transform:translate(-40px,0px)}50%{transform:translate(-42px,0px)}58%{transform:translate(-44px,0px)}67%{transform:translate(-46px,0px)}75%{transform:translate(-48px,0px)}83%{transform:translate(-50px,0px)}92%{transform:translate(-52px,0px)}100%{transform:translate(-54px,0px)}}}</style></svg>
