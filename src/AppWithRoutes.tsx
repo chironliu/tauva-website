@@ -1,132 +1,77 @@
-/**
- * @license
- * SPDX-License-Identifier: Apache-2.0
- */
-
-import React, { useState, useEffect } from 'react';
-import App from './App';
-import CastdiceProduct from './components/CastdiceProduct';
-import CastdicePrivacy from './pages/CastdicePrivacy';
-import CastdiceTerms from './pages/CastdiceTerms';
-import TauvaPrivacy from './pages/TauvaPrivacy';
-import TauvaTerms from './pages/TauvaTerms';
+import { lazy, Suspense, useLayoutEffect, useSyncExternalStore, type ComponentType } from 'react';
+import { currentRoute, useSite } from './i18n';
+import { localizedPath, type Page } from './i18n/routes';
+import { common } from './i18n/common';
 import Header from './components/Header';
+import Footer from './components/Footer';
 
-type Route = 'home' | 'castdice' | 'castdice-privacy' | 'castdice-terms' | 'tauva-privacy' | 'tauva-terms';
+const routes = {
+  '': lazy(() => import('./App')),
+  enterprise: lazy(() => import('./pages/business/Enterprise.tsx')),
+  partner: lazy(() => import('./pages/business/Partner.tsx')),
+  monitor: lazy(() => import('./pages/monitor/Monitor.tsx')),
+  'mac-rental': lazy(() => import('./pages/mac/MacRental.tsx')),
+  finance: lazy(() => import('./pages/Finance')),
+  castdice: lazy(() => import('./components/CastdiceProduct')),
+  'castdice/privacy': lazy(() => import('./pages/CastdicePrivacy')),
+  'castdice/terms': lazy(() => import('./pages/CastdiceTerms')),
+  privacy: lazy(() => import('./pages/TauvaPrivacy')),
+  terms: lazy(() => import('./pages/TauvaTerms')),
+} satisfies Record<Page, ComponentType>;
+
+function subscribe(change: () => void) {
+  window.addEventListener('hashchange', change);
+  return () => window.removeEventListener('hashchange', change);
+}
+
+// Restore anchors after the lazy route's DOM exists, including old hash-only links.
+function Anchor({ hash }: { hash: string }) {
+  useLayoutEffect(() => {
+    if (!hash) return;
+    const id = hash.slice(1);
+    const target = document.getElementById(id);
+    if (target) target.scrollIntoView({ behavior: 'instant' });
+    else if (id === 'home' || /^(\/)?(privacy|terms|castdice)/.test(id)) window.scrollTo(0, 0);
+  }, [hash]);
+  return null;
+}
 
 export default function AppWithRoutes() {
-  const [lang, setLang] = useState<'zh' | 'en'>('zh');
-  const [route, setRoute] = useState<Route>('home');
-  const [showCastdice, setShowCastdice] = useState(false);
-
-  // Handle hash routing
-  useEffect(() => {
-    const handleHashChange = () => {
-      const hash = window.location.hash;
-      
-      if (hash === '#castdice' || hash === '#/castdice') {
-        setRoute('castdice');
-      } else if (hash === '#castdice/privacy' || hash === '#/castdice/privacy') {
-        setRoute('castdice-privacy');
-      } else if (hash === '#castdice/terms' || hash === '#/castdice/terms') {
-        setRoute('castdice-terms');
-      } else if (hash === '#privacy' || hash === '#/privacy') {
-        setRoute('tauva-privacy');
-      } else if (hash === '#terms' || hash === '#/terms') {
-        setRoute('tauva-terms');
-      } else {
-        setRoute('home');
-      }
-    };
-
-    // Initial check
-    handleHashChange();
-
-    // Listen for hash changes
-    window.addEventListener('hashchange', handleHashChange);
-    return () => window.removeEventListener('hashchange', handleHashChange);
-  }, []);
-
-  // Update URL when route changes (for navigation)
-  useEffect(() => {
-    if (route === 'home') {
-      window.history.replaceState(null, '', window.location.pathname);
-    } else if (route === 'castdice') {
-      window.history.replaceState(null, '', '#castdice');
-    } else if (route === 'castdice-privacy') {
-      window.history.replaceState(null, '', '#castdice/privacy');
-    } else if (route === 'castdice-terms') {
-      window.history.replaceState(null, '', '#castdice/terms');
-    } else if (route === 'tauva-privacy') {
-      window.history.replaceState(null, '', '#privacy');
-    } else if (route === 'tauva-terms') {
-      window.history.replaceState(null, '', '#terms');
+  const hash = useSyncExternalStore(subscribe, () => location.hash);
+  const { locale, t, href } = useSite();
+  const { page } = currentRoute();
+  const View = page === null ? null : routes[page];
+  useLayoutEffect(() => {
+    document.documentElement.lang = locale;
+    document.title = 'Tauva Limited | ' + (page === null ? t('missing') : common[locale].title[page]);
+    if (page !== null) {
+      const canonical = document.querySelector<HTMLLinkElement>('link[rel=canonical]');
+      if (canonical) canonical.href = 'https://www.tauva.hk' + localizedPath(locale, '/' + page);
     }
-  }, [route]);
-
-  // Render based on route
-  const renderContent = () => {
-    switch (route) {
-      case 'castdice':
-        return (
-          <div className="min-h-screen bg-[#fafafa]">
-            <Header lang={lang} setLang={setLang} />
-            <div className="max-w-7xl mx-auto pt-24">
-              <CastdiceProduct lang={lang} />
-            </div>
-          </div>
-        );
-      case 'castdice-privacy':
-        return (
-          <div className="min-h-screen bg-[#fafafa]">
-            <Header lang={lang} setLang={setLang} />
-            <div className="pt-24">
-              <CastdicePrivacy lang={lang} setLang={setLang} />
-            </div>
-          </div>
-        );
-      case 'castdice-terms':
-        return (
-          <div className="min-h-screen bg-[#fafafa]">
-            <Header lang={lang} setLang={setLang} />
-            <div className="pt-24">
-              <CastdiceTerms lang={lang} setLang={setLang} />
-            </div>
-          </div>
-        );
-      case 'tauva-privacy':
-        return (
-          <div className="min-h-screen bg-[#000000]">
-            <Header lang={lang} setLang={setLang} />
-            <div className="pt-24">
-              <TauvaPrivacy lang={lang} />
-            </div>
-          </div>
-        );
-      case 'tauva-terms':
-        return (
-          <div className="min-h-screen bg-[#000000]">
-            <Header lang={lang} setLang={setLang} />
-            <div className="pt-24">
-              <TauvaTerms lang={lang} />
-            </div>
-          </div>
-        );
-      case 'home':
-      default:
-        return (
-          <>
-            <App lang={lang} setLang={setLang} />
-            {/* Add Castdice section to home page if needed in future */}
-            {showCastdice && <CastdiceProduct lang={lang} />}
-          </>
-        );
-    }
-  };
-
+  }, [locale, page, t]);
   return (
-    <div className="bg-[#000000] text-[#1a1a1a] min-h-screen font-sans selection:bg-nv-primary selection:text-black relative overflow-x-hidden">
-      {renderContent()}
-    </div>
+    <>
+      <Header page={page} />
+      <main id="main" tabIndex={-1} className="tv-main">
+        <Suspense
+          fallback={
+            <div className="tv-message" role="status">
+              {t('loading')}
+            </div>
+          }
+        >
+          {View ? (
+            <View />
+          ) : (
+            <div className="tv-message">
+              <h1>404 · {t('missing')}</h1>
+              <a href={href('/')}>{t('home')}</a>
+            </div>
+          )}
+          <Anchor hash={hash} />
+        </Suspense>
+      </main>
+      <Footer />
+    </>
   );
 }

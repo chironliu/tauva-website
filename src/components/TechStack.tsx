@@ -6,51 +6,51 @@
 import React, { useState } from 'react';
 import { Cpu, Server, Network, Thermometer, Radio, Zap } from 'lucide-react';
 
-interface TechStackProps {
-  lang: 'zh' | 'en';
-}
+import { useSite } from '../i18n';
 
-export default function TechStack({ lang }: TechStackProps) {
+export default function TechStack() {
+  const { locale, chinese, href } = useSite();
+  const lang = locale === 'en' ? 'en' : 'zh';
   const [activeTab, setActiveTab] = useState<'infrastructure' | 'algorithms' | 'telemetry'>('infrastructure');
 
   const tabsInfo = {
     infrastructure: {
-      title: lang === 'zh' ? '高性能金融计算底座' : 'High Performance Financial Compute Node',
+      title: lang === 'zh' ? chinese('高性能金融計算底座', '高性能金融计算底座') : 'High Performance Financial Compute Node',
       icon: Server,
       specs: [
-        { name: lang === 'zh' ? '算力集群总核数' : 'Total TPU/GPU Kernels', value: '41,200+ Core Arrays' },
-        { name: lang === 'zh' ? '光纤骨干跳数' : 'Direct Exchange Hops', value: '1 Node Hop To HKEX' },
-        { name: lang === 'zh' ? '物理备份可用性' : 'Network Hot Uptime', value: '99.9999% SLA' },
+        { name: lang === 'zh' ? chinese('算力集羣總核數', '算力集群总核数') : 'Total TPU/GPU Kernels', value: '41,200+ Core Arrays' },
+        { name: lang === 'zh' ? chinese('光纖骨幹跳數', '光纤骨干跳数') : 'Direct Exchange Hops', value: '1 Node Hop To HKEX' },
+        { name: lang === 'zh' ? chinese('物理備份可用性', '物理备份可用性') : 'Network Hot Uptime', value: '99.9999% SLA' },
         { name: lang === 'zh' ? '每秒算力包吞吐' : 'Packet Process Speed', value: '3,200 Million Pkt/sec' },
       ],
       desc: lang === 'zh' 
-        ? '在香港尖沙咀总部弥敦道机柜与葵涌主力机群，我们托管了数以万计的超高频神经网络处理单元。配备直连光纤通信与智能硬件自整定网格，过滤微秒级极端滑点噪声。'
+        ? chinese('在香港尖沙咀總部彌敦道機櫃與葵涌主力機羣，我們託管了數以萬計的超高頻神經網絡處理單元。配備直連光纖通信與智能硬件自整定網格，過濾微秒級極端滑點噪聲。', '在香港尖沙咀总部弥敦道机柜与葵涌主力机群，我们托管了数以万计的超高频神经网络处理单元。配备直连光纤通信与智能硬件自整定网格，过滤微秒级极端滑点噪声。')
         : 'Sovereign financial grade hardware array residing directly in high-density Hong Kong datacenters. Equipped with InfiniBand network interfaces and ultra-fast optical pipelines.'
     },
     algorithms: {
-      title: lang === 'zh' ? '高深度神经网络模型' : 'Temporal Neural Architectures',
+      title: lang === 'zh' ? chinese('高深度神經網絡模型', '高深度神经网络模型') : 'Temporal Neural Architectures',
       icon: Cpu,
       specs: [
-        { name: lang === 'zh' ? '主模型参数量' : 'FinLLM Parameters', value: '34B Optimized Vectors' },
-        { name: lang === 'zh' ? '学习参数类型' : 'Supervised Train Inputs', value: '1.2 Trillion Financial Tokens' },
-        { name: lang === 'zh' ? '模型反应时间' : 'Model State Shift Rate', value: '0.04 ms Dynamic Delay' },
-        { name: lang === 'zh' ? '实时评判变量' : 'Simultaneous Stress Variables', value: '180,000 Dimensions' },
+        { name: lang === 'zh' ? chinese('主模型參數量', '主模型参数量') : 'FinLLM Parameters', value: '34B Optimized Vectors' },
+        { name: lang === 'zh' ? chinese('學習參數類型', '学习参数类型') : 'Supervised Train Inputs', value: '1.2 Trillion Financial Tokens' },
+        { name: lang === 'zh' ? chinese('模型反應時間', '模型反应时间') : 'Model State Shift Rate', value: '0.04 ms Dynamic Delay' },
+        { name: lang === 'zh' ? chinese('即時評判變量', '实时评判变量') : 'Simultaneous Stress Variables', value: '180,000 Dimensions' },
       ],
       desc: lang === 'zh'
-        ? '基于高维时间序列 Transformer 核心的对冲与因子预测架构。模型针对低信噪比的金融时序进行高强度对数降噪，实现真正的概率极限拟合。'
+        ? chinese('基於高維時間序列 Transformer 核心的對沖與因子預測架構。模型針對低信噪比的金融時序進行高強度對數降噪，實現真正的概率極限擬合。', '基于高维时间序列 Transformer 核心的对冲与因子预测架构。模型针对低信噪比的金融时序进行高强度对数降噪，实现真正的概率极限拟合。')
         : 'Temporal transformers trained on extensive cross-border tick data files to provide dynamic non-linear trend evaluations and automated portfolio hedging ratios.'
     },
     telemetry: {
-      title: lang === 'zh' ? '液冷与绿色计算监测' : 'Real-time Telemetry & Optimization',
+      title: lang === 'zh' ? chinese('液冷與綠色計算監測', '液冷与绿色计算监测') : 'Real-time Telemetry & Optimization',
       icon: Thermometer,
       specs: [
-        { name: lang === 'zh' ? '平均冷却系数' : 'PUE Grid Score', value: '1.14 Global Superb Class' },
-        { name: lang === 'zh' ? '运行舱室平均温度' : 'Liquid Core Core Temp', value: '18.4°C Hydro-cooling' },
-        { name: lang === 'zh' ? '断电设备延时' : 'UPS Swap-In Delta', value: '0.00 ms (True Seamless)' },
-        { name: lang === 'zh' ? '系统防漏阈值' : 'Dynamic Flow Guard', value: 'Automated Micro-leak Intercept' },
+        { name: lang === 'zh' ? chinese('平均冷卻係數', '平均冷却系数') : 'PUE Grid Score', value: '1.14 Global Superb Class' },
+        { name: lang === 'zh' ? chinese('運行艙室平均温度', '运行舱室平均温度') : 'Liquid Core Core Temp', value: '18.4°C Hydro-cooling' },
+        { name: lang === 'zh' ? chinese('斷電設備延時', '断电设备延时') : 'UPS Swap-In Delta', value: '0.00 ms (True Seamless)' },
+        { name: lang === 'zh' ? chinese('系統防漏閾值', '系统防漏阈值') : 'Dynamic Flow Guard', value: 'Automated Micro-leak Intercept' },
       ],
       desc: lang === 'zh'
-        ? 'Tauva Limited 致力于打造环境友好型的低碳算力金融。我们的香港自建算力排柜全面支持先进的双重液态循环散热，热交换功率高达 94%，比常规风冷机房能耗降低 40%。'
+        ? chinese('Tauva Limited 致力於打造環境友好型的低碳算力金融。我們的香港自建算力排櫃全面支持先進的雙重液態循環散熱，熱交換功率高達 94%，比常規風冷機房能耗降低 40%。', 'Tauva Limited 致力于打造环境友好型的低碳算力金融。我们的香港自建算力排柜全面支持先进的双重液态循环散热，热交换功率高达 94%，比常规风冷机房能耗降低 40%。')
         : 'Hydro-cooling mechanisms keeping hyper-clocked GPUs at absolute peak efficacy. Integrated dynamic power phase shifting to maintain sustainability and lower operational footprints.'
     }
   };
@@ -69,10 +69,10 @@ export default function TechStack({ lang }: TechStackProps) {
           {/* Text panel (Left: 5 columns equivalent) */}
           <div className="w-full lg:w-5/12">
             <div className="inline-block text-nv-primary font-mono text-xs font-bold uppercase tracking-[0.2em] mb-4">
-              {lang === 'zh' ? '智算硬件与技术硬核' : 'PHYSICAL HARDWARE COMPLEX'}
+              {lang === 'zh' ? chinese('智算硬件與技術硬核', '智算硬件与技术硬核') : 'PHYSICAL HARDWARE COMPLEX'}
             </div>
             <h2 className="text-3xl sm:text-[36px] font-bold tracking-tight text-nv-ink mb-8 leading-[1.25]">
-              {lang === 'zh' ? '致敬巔峰算力底座' : 'Powering Tomorrow with Supercomputing'}
+              {lang === 'zh' ? chinese('致敬巔峯算力底座', '致敬巅峰算力底座') : 'Powering Tomorrow with Supercomputing'}
             </h2>
 
             {/* Tab Switches */}
@@ -94,8 +94,8 @@ export default function TechStack({ lang }: TechStackProps) {
                       {tab === 'infrastructure' 
                         ? (lang === 'zh' ? '硬件物理底座' : 'Physical Compute Node')
                         : tab === 'algorithms'
-                        ? (lang === 'zh' ? '时间序列算法层' : 'Temporal Logic Models')
-                        : (lang === 'zh' ? '绿色液态冷却监测' : 'Hydro Thermal Telemetry')}
+                        ? (lang === 'zh' ? chinese('時間序列算法層', '时间序列算法层') : 'Temporal Logic Models')
+                        : (lang === 'zh' ? chinese('綠色液態冷卻監測', '绿色液态冷却监测') : 'Hydro Thermal Telemetry')}
                     </span>
                     <Zap className={`w-4 h-4 ${isCurrent ? 'opacity-100 text-nv-primary' : 'opacity-20 text-nv-mute'}`} />
                   </button>

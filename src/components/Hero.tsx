@@ -1,130 +1,203 @@
-/**
- * @license
- * SPDX-License-Identifier: Apache-2.0
- */
+import { useEffect, useRef, useState } from 'react';
+import { ArrowDown, ArrowUpRight, Pause, Play } from 'lucide-react';
+import { useSite, type Locale } from '../i18n';
+import { animateSequence } from './home/sequence';
+import './home/hero.css';
 
-import React from 'react';
-import { ShieldCheck, Activity, Cpu, ArrowDown } from 'lucide-react';
+const en = {
+  tagline: 'Full-stack AI infrastructure and solutions provider',
+  title: 'Dedicated to AI.\nBuilt around your workflows.',
+  intro: 'We help teams bring AI to the work they do every day.',
+  discuss: 'Discuss your workflow',
+  explore: 'Explore our capabilities',
+  scroll: 'Scroll to explore',
+  pause: 'Pause video',
+  play: 'Play video',
+  unavailable: 'Video unavailable',
+  start: 'We start with the work,\nnot the model.',
+  startText:
+    'We map a process with the people who run it. Together we identify where time is lost and agree on the rules an AI assistant must follow.',
+  field: 'Tested on your own data',
+  prove: 'Nothing goes live until it’s proven.',
+  proveText:
+    'First we check the AI against past cases. Then your team compares its suggestions with their own decisions before using it in production.',
+  steps: 'How a first project runs',
+  people: 'People stay accountable',
+  choose: 'AI reads.\nYour people decide.',
+  chooseText:
+    'Let AI review documents and flag exceptions at scale. The people responsible for each decision keep control of approvals.',
+  next: 'See where to start',
+};
+const copy: Record<Locale, typeof en> = {
+  en,
+  'zh-HK': {
+    tagline: '全棧 AI 基礎設施與解決方案提供商',
+    title: '專注 AI，\n從你的工作流程出發。',
+    intro: '讓人工智能融入團隊每天的實際工作。',
+    discuss: '與我們討論需求',
+    explore: '探索解決方案',
+    scroll: '向下探索',
+    pause: '暫停影片',
+    play: '播放影片',
+    unavailable: '影片暫時無法播放',
+    start: '先了解工作，再選擇模型。',
+    startText: '我們與前線同事一起梳理整個流程，找出最耗時的環節，再由資深同事確認 AI 必須遵守的業務規則。',
+    field: '用你的數據驗證',
+    prove: '驗證有效，才投入服務。',
+    proveText: '先以過往個案測試，再讓 AI 在日常工作中提出建議。團隊比較實際結果，確認有幫助才正式採用。',
+    steps: '了解首個項目流程',
+    people: '決策權留給團隊',
+    choose: 'AI 閱讀，\n由你決定。',
+    chooseText: 'AI 可批量核對文件、標示異常，審批和最終決定依然由負責的同事掌握。',
+    next: '選擇第一個應用場景',
+  },
+  'zh-CN': {
+    tagline: '全栈 AI 基础设施与解决方案提供商',
+    title: '专注 AI，\n从你的工作流程出发。',
+    intro: '让人工智能融入团队每天的实际工作。',
+    discuss: '与我们讨论需求',
+    explore: '探索解决方案',
+    scroll: '向下探索',
+    pause: '暂停视频',
+    play: '播放视频',
+    unavailable: '视频暂时无法播放',
+    start: '先了解工作，再选择模型。',
+    startText: '我们与一线同事一起梳理整个流程，找出最耗时的环节，再由资深同事确认 AI 必须遵守的业务规则。',
+    field: '用你的数据验证',
+    prove: '验证有效，再正式上线。',
+    proveText: '先用历史案例测试，再让 AI 在日常工作中提出建议。团队比较实际结果，确认有帮助才正式采用。',
+    steps: '了解首个项目流程',
+    people: '决策权留给团队',
+    choose: 'AI 阅读，\n由你决定。',
+    chooseText: 'AI 可批量核对文件、标出异常，审批和最终决定依然由负责的同事掌握。',
+    next: '选择第一个应用场景',
+  },
+};
 
-interface HeroProps {
-  lang: 'zh' | 'en';
-}
-
-export default function Hero({ lang }: HeroProps) {
-  const stats = [
-    { title: '0.14 ms', desc: lang === 'zh' ? '平均指令推理時延' : 'Average Inference Latency', icon: Cpu },
-    { title: '99.999%', desc: lang === 'zh' ? '骨幹計算系統可用性' : 'Backbone System Uptime', icon: ShieldCheck },
-    { title: 'HK$ 12.8B+', desc: lang === 'zh' ? '日均模擬量化處理容量' : 'Daily Simulated Vol', icon: Activity },
-  ];
-
+export default function Hero() {
+  const { locale } = useSite();
+  const c = copy[locale];
+  const root = useRef<HTMLElement>(null);
+  const video = useRef<HTMLVideoElement>(null);
+  const [paused, setPaused] = useState(matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const [error, setError] = useState(false);
+  useEffect(() => {
+    const media = video.current!;
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    function onMotion() {
+      if (motion.matches) media.pause();
+    }
+    onMotion();
+    motion.addEventListener('change', onMotion);
+    const dispose = animateSequence(root.current!);
+    return () => {
+      dispose();
+      motion.removeEventListener('change', onMotion);
+    };
+  }, []);
+  const toggleVideo = () => {
+    const media = video.current!;
+    if (!media.paused) return media.pause();
+    if (error) {
+      media.load();
+      setError(false);
+    }
+    media.play().catch(() => setError(true));
+  };
   return (
-    <section className="relative min-h-screen flex flex-col justify-center items-center overflow-hidden bg-[#000000] pt-28 pb-16 px-6">
-      
-      {/* Video Background */}
-      <div className="absolute inset-0 w-full h-full z-0 pointer-events-none">
-        <video 
-          className="absolute top-1/2 left-1/2 min-w-full min-h-full w-auto h-auto -translate-x-1/2 -translate-y-1/2 object-cover opacity-50" 
-          autoPlay 
-          loop 
-          muted 
-          playsInline
+    <section className="tv-sequence" ref={root} aria-label="Tauva">
+      <div className="tv-stage">
+        <svg width="0" height="0" aria-hidden="true">
+          <filter id="tv-contours" colorInterpolationFilters="sRGB">
+            <feColorMatrix type="saturate" values="0" />
+            <feConvolveMatrix order="3" kernelMatrix="-1 -1 -1 -1 8 -1 -1 -1 -1" preserveAlpha="true" />
+            <feColorMatrix values="0 0 0 0 .7 0 0 0 0 .9 0 0 0 0 .67 1.4 0 0 0 0" />
+          </filter>
+        </svg>
+        <div className="tv-film" aria-hidden="true">
+          <canvas className="tv-echo tv-back" width="800" height="640" />
+          <video
+            ref={video}
+            poster="/sites/home/hk-poster.jpg"
+            autoPlay={!matchMedia('(prefers-reduced-motion: reduce)').matches}
+            loop
+            muted
+            playsInline
+            onPause={() => setPaused(true)}
+            onPlay={() => setPaused(false)}
+            onError={() => setError(true)}
+          >
+            <source
+              src="https://www.confluxfortune.com/media/cg_hk_bg.mp4"
+              type="video/mp4"
+              onError={() => setError(true)}
+            />
+          </video>
+          <canvas className="tv-echo tv-front" width="800" height="640" />
+        </div>
+        <div className="tv-word">
+          <canvas aria-hidden="true" className="tv-stars" />
+          <span className="tv-static-name">Tauva</span>
+          <p>{c.tagline}</p>
+        </div>
+        <header className="tv-caption tv-intro">
+          <h1>
+            <span className="sr-only">Tauva — </span>
+            {c.title}
+          </h1>
+          <p>{c.intro}</p>
+          <div>
+            <a className="tv-link" href="#contact">
+              {c.discuss}
+              <ArrowUpRight />
+            </a>
+            <a className="tv-link tv-outline" href="#approach">
+              {c.explore}
+              <ArrowUpRight />
+            </a>
+          </div>
+        </header>
+        <div className="tv-caption tv-first">
+          <h2>{c.start}</h2>
+          <p>{c.startText}</p>
+        </div>
+        <div className="tv-caption tv-second">
+          <p className="tv-kicker">{c.field}</p>
+          <h2>{c.prove}</h2>
+          <p>{c.proveText}</p>
+          <a className="tv-link tv-outline" href="#how-it-works">
+            {c.steps}
+            <ArrowUpRight />
+          </a>
+        </div>
+        <div className="tv-caption tv-third">
+          <p className="tv-kicker">{c.people}</p>
+          <h2>{c.choose}</h2>
+          <p>{c.chooseText}</p>
+          <a className="tv-link tv-outline" href="#industries">
+            {c.next}
+            <ArrowUpRight />
+          </a>
+        </div>
+        <button
+          type="button"
+          className="tv-cue"
+          onClick={() =>
+            window.scrollTo({ top: root.current!.offsetTop + innerHeight * 1.25 - 68, behavior: 'smooth' })
+          }
         >
-          <source src="https://www.confluxfortune.com/media/cg_hk_bg.mp4" type="video/mp4" />
-        </video>
-        {/* Dark gradient overlay to ensure text readability */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#000000]/60 via-[#000000]/40 to-[#000000]"></div>
-      </div>
-
-      {/* Decorative vertical hairline coordinate lines (NVIDIA technical style) */}
-      <div className="absolute right-12 top-0 w-px h-full bg-nv-hairline-strong/20 pointer-events-none z-10"></div>
-      <div className="absolute left-12 bottom-0 w-full h-px bg-nv-hairline-strong/20 pointer-events-none z-10"></div>
-
-      <div className="relative z-10 max-w-5xl text-center flex flex-col items-center">
-        {/* Status indicator */}
-        <div className="inline-flex items-center space-x-2 px-3 py-1 bg-[#1a1a1a] border border-[#5e5e5e] rounded-[2px] mb-8" id="hero-badge">
-          <span className="flex h-2 w-2 relative">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-nv-primary opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-nv-primary"></span>
-          </span>
-          <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-nv-primary flex items-center gap-1">
-            {lang === 'zh' ? '香港尖沙咀總部連線' : 'HONG KONG TSIM SHA TSUI HQ ONLINE'}
-          </span>
-        </div>
-
-        {/* Catchy headline */}
-        <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[48px] font-bold tracking-tight text-white mb-6 select-none leading-[1.25]">
-          {lang === 'zh' ? (
-            <>
-              為金融注入 <span className="text-nv-primary">智能算力之魂</span>
-            </>
-          ) : (
-            <>
-              Injecting AI into <span className="text-nv-primary">The Soul of Finance</span>
-            </>
-          )}
-        </h1>
-
-        {/* Sub-description */}
-        <p className="text-zinc-400 text-sm sm:text-base max-w-3xl leading-relaxed mb-12 px-2 text-center">
-          {lang === 'zh'
-            ? '無界雲彗有限公司 (Tauva Limited) 是一家總部設立於香港尖沙咀核心區位的先鋒金融科技公司。我們憑藉世界領先的神經網絡並行解算基座、FinLLM技術與超低延遲硬件架構，為全球專業投資機構提供無可匹敵的智能決策、極端風控與量化賦能。'
-            : 'Tauva Limited is a premier financial & AI technology powerhouse based on Nathan Road, Tsim Sha Tsui, Hong Kong. We orchestrate microsecond-level quantitative networks, FinLLM research models, and bank-grade risks architecture to redefine capital efficiency worldwide.'}
-        </p>
-
-        {/* CTAs */}
-        <div className="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-6 w-full sm:w-auto px-6 mb-20">
-          <a
-            href="#terminal"
-            className="px-8 py-3.5 bg-nv-primary hover:bg-nv-primary-dark text-black font-bold text-xs uppercase tracking-wider transition-colors duration-200 text-center flex items-center justify-center space-x-2 rounded-[2px]"
-          >
-            <span>{lang === 'zh' ? '交互式 AI 算力終端' : 'LAUNCH INTERACTIVE TERMINAL'}</span>
-          </a>
-          <a
-            href="#solutions"
-            className="px-8 py-3.5 border border-white hover:border-nv-primary hover:text-nv-primary bg-transparent text-white font-bold text-xs uppercase tracking-wider transition-all duration-200 text-center rounded-[2px]"
-          >
-            {lang === 'zh' ? '了解核心業務' : 'EXPLORE SYSTEM SOLUTIONS'}
-          </a>
-        </div>
-
-        {/* Grid Statistics inspired by high-end tech cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 w-full text-left" id="hero-metrics">
-          {stats.map((stat, i) => {
-            const Icon = stat.icon;
-            return (
-              <div
-                key={i}
-                className="bg-[#000000] p-6 rounded-[2px] relative overflow-hidden flex flex-col justify-between border border-nv-hairline-strong min-h-[160px]"
-              >
-                {/* Signature Decorative Corner Square */}
-                <div className="nv-corner-square top-0 left-0"></div>
-                
-                {/* Decorative background grid element */}
-                <div className="absolute top-2 right-2 text-white/[0.03] font-mono text-7xl font-bold select-none pointer-events-none">
-                  0{i + 1}
-                </div>
-                <div>
-                  <div className="p-2 w-10 h-10 bg-nv-primary/10 rounded-[2px] flex items-center justify-center mb-4">
-                    <Icon className="text-nv-primary w-5 h-5" />
-                  </div>
-                  <div className="text-2xl sm:text-3xl font-bold text-white tracking-tight font-mono mb-1">
-                    {stat.title}
-                  </div>
-                  <div className="text-xs text-zinc-400 font-bold uppercase tracking-wider">
-                    {stat.desc}
-                  </div>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </div>
-
-      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 text-zinc-600 animate-bounce hidden md:block">
-        <a href="#solutions" className="flex flex-col items-center space-y-1">
-          <span className="text-[11px] font-mono tracking-widest uppercase">{lang === 'zh' ? '向下瀏覽' : 'SCROLL DOWN'}</span>
-          <ArrowDown className="w-3.5 h-3.5 text-nv-primary" />
-        </a>
+          {c.scroll}
+          <ArrowDown size={16} />
+        </button>
+        <button
+          type="button"
+          className="tv-pause"
+          onClick={toggleVideo}
+          aria-label={paused || error ? c.play : c.pause}
+        >
+          {error && <span>{c.unavailable}</span>}
+          {paused || error ? <Play size={14} /> : <Pause size={14} />}
+        </button>
       </div>
     </section>
   );

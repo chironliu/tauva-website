@@ -5,14 +5,15 @@
 
 import React, { useState, useEffect } from 'react';
 import { Play, RotateCcw, AlertTriangle, Cpu, TrendingUp, Info, Activity } from 'lucide-react';
-import { SIMULATION_ASSETS } from '../data';
+import { getAssets } from '../data';
 import { SimulationAsset, SimulationResult } from '../types';
 
-interface InteractiveTerminalProps {
-  lang: 'zh' | 'en';
-}
+import { useSite } from '../i18n';
 
-export default function InteractiveTerminal({ lang }: InteractiveTerminalProps) {
+export default function InteractiveTerminal() {
+  const { locale, chinese } = useSite();
+  const lang = locale === 'en' ? 'en' : 'zh';
+  const SIMULATION_ASSETS = getAssets(chinese);
   const [selectedAsset, setSelectedAsset] = useState<SimulationAsset>(SIMULATION_ASSETS[0]);
   const [selectedStrategy, setSelectedStrategy] = useState<'neural-momentum' | 'adaptive-risk' | 'predictive-hft'>('neural-momentum');
   const [timeHorizon, setTimeHorizon] = useState<30 | 90 | 180>(90);
@@ -30,15 +31,15 @@ export default function InteractiveTerminal({ lang }: InteractiveTerminalProps) 
 
   const strategyDescriptions = {
     'neural-momentum': {
-      cn: '神经网络趋势策略：基于大参数量时间序列模型，寻找多因子协同动能，适合中短期捕捉高上行极值。',
+      cn: chinese('神經網絡趨勢策略：基於大參數量時間序列模型，尋找多因子協同動能，適合中短期捕捉高上行極值。', '神经网络趋势策略：基于大参数量时间序列模型，寻找多因子协同动能，适合中短期捕捉高上行极值。'),
       en: 'Neural Momentum: Leverages deep temporal transformers to unlock absolute multi-factor momentum indicators.'
     },
     'adaptive-risk': {
-      cn: '资产自适应对冲策略：实时跟踪宏观利率、汇率波动，自适应改变配比防御暴跌踩踏。',
+      cn: chinese('資產自適應對沖策略：即時跟蹤宏觀利率、匯率波動，自適應改變配比防禦暴跌踩踏。', '资产自适应对冲策略：实时跟踪宏观利率、汇率波动，自适应改变配比防御暴跌踩踏。'),
       en: 'Adaptive Risk Hedging: Autonomously maps micro-variables & correlations to form ultra-robust drawdown defense shields.'
     },
     'predictive-hft': {
-      cn: '微秒级高频预测策略：追踪香港本地HKEX与海外交易所订单簿不均衡度，进行微毫秒差价套益。',
+      cn: chinese('微秒級高頻預測策略：追蹤香港本地HKEX與海外交易所訂單簿不均衡度，進行微毫秒差價套益。', '微秒级高频预测策略：追踪香港本地HKEX与海外交易所订单簿不均衡度，进行微毫秒差价套益。'),
       en: 'Predictive HFT Arbitrage: Decodes limit order book (LOB) dynamics to execute sub-millisecond spread arbitrage.'
     }
   };
@@ -71,7 +72,7 @@ export default function InteractiveTerminal({ lang }: InteractiveTerminalProps) 
 
     // Generate coordinate lines for SVG drawing
     const pointsCount = 10;
-    const chartData = [];
+    const chartData: SimulationResult['chartData'] = [];
     let prevBaseline = 100;
     let prevSimulated = 100;
 
@@ -163,14 +164,14 @@ export default function InteractiveTerminal({ lang }: InteractiveTerminalProps) 
         {/* Title */}
         <div className="text-center max-w-3xl mx-auto mb-16">
           <div className="inline-block text-nv-primary font-mono text-xs font-bold uppercase tracking-[0.2em] mb-4">
-            {lang === 'zh' ? '交互式高階應用沙盒' : 'INTERACTIVE QUANT SANDBOX'}
+            {lang === 'zh' ? chinese('交互式高階應用沙盒', '交互式高阶应用沙盒') : 'INTERACTIVE QUANT SANDBOX'}
           </div>
           <h2 className="text-3xl sm:text-[36px] font-bold tracking-tight text-nv-ink mb-4 leading-[1.25]">
-            {lang === 'zh' ? '智算金融決策終端' : 'Smart AI Quant Terminal'}
+            {lang === 'zh' ? chinese('智算金融決策終端', '智算金融决策终端') : 'Smart AI Quant Terminal'}
           </h2>
           <p className="text-nv-mute text-sm sm:text-base leading-relaxed">
             {lang === 'zh' 
-              ? '實時運行由 Tauva Limited (無界雲彗有限公司) 部署的高維量化測算策略，並在真實的測試環境下評估香港與全球資產的預計增值區間。' 
+              ? chinese('實時運行由 Tauva Limited (無界雲彗有限公司) 部署的高維量化測算策略，並在真實的測試環境下評估香港與全球資產的預計增值區間。', '实时运行由 Tauva Limited (无界云彗有限公司) 部署的高维量化测算策略，并在真实的测试环境下评估香港与全球资产的预计增值区间。')
               : 'Directly launch our cloud backtesting model client-side to forecast index pathways and system parameters.'}
           </p>
         </div>
@@ -187,13 +188,13 @@ export default function InteractiveTerminal({ lang }: InteractiveTerminalProps) 
                 <span className="p-1 rounded-[2px] bg-nv-primary/10 text-nv-primary border border-nv-primary/20">
                   <Cpu className="w-4 h-4" />
                 </span>
-                <span>{lang === 'zh' ? '模型輸入參數配置' : 'Simulation Configurations'}</span>
+                <span>{lang === 'zh' ? chinese('模型輸入參數配置', '模型输入参数配置') : 'Simulation Configurations'}</span>
               </div>
 
               {/* Asset choice */}
               <div className="mb-6">
                 <label className="block text-[11px] font-bold text-nv-mute uppercase tracking-widest mb-3">
-                  {lang === 'zh' ? '1. 測算標的資產' : '1. Target Asset / Index'}
+                  {lang === 'zh' ? chinese('1. 測算標的資產', '1. 测算标的资产') : '1. Target Asset / Index'}
                 </label>
                 <div className="grid grid-cols-2 gap-2">
                   {SIMULATION_ASSETS.map((asset) => (
@@ -217,7 +218,7 @@ export default function InteractiveTerminal({ lang }: InteractiveTerminalProps) 
               {/* Strategy Choice */}
               <div className="mb-6">
                 <label className="block text-[11px] font-bold text-nv-mute uppercase tracking-widest mb-3">
-                  {lang === 'zh' ? '2. 執行 AI 演算法策略' : '2. Executable AI Strategy'}
+                  {lang === 'zh' ? chinese('2. 執行 AI 演算法策略', '2. 执行 AI 演算法策略') : '2. Executable AI Strategy'}
                 </label>
                 <div className="space-y-2">
                   {(['neural-momentum', 'adaptive-risk', 'predictive-hft'] as const).map((strat) => (
@@ -249,7 +250,7 @@ export default function InteractiveTerminal({ lang }: InteractiveTerminalProps) 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
                 <div>
                   <label className="block text-[11px] font-bold text-nv-mute uppercase tracking-widest mb-3">
-                    {lang === 'zh' ? '3. 模擬測算時間跨度' : '3. Forecasting Horizon'}
+                    {lang === 'zh' ? chinese('3. 模擬測算時間跨度', '3. 模拟测算时间跨度') : '3. Forecasting Horizon'}
                   </label>
                   <div className="flex space-x-1 p-1 bg-nv-surface-soft rounded-[2px] border border-nv-hairline">
                     {([30, 90, 180] as const).map((hor) => (
@@ -271,7 +272,7 @@ export default function InteractiveTerminal({ lang }: InteractiveTerminalProps) 
 
                 <div>
                   <label className="block text-[11px] font-bold uppercase tracking-widest mb-3 text-nv-mute">
-                    {lang === 'zh' ? '4. 波動風險承受閾值' : '4. Adaptive Risk Level'}
+                    {lang === 'zh' ? chinese('4. 波動風險承受閾值', '4. 波动风险承受阈值') : '4. Adaptive Risk Level'}
                   </label>
                   <div className="px-1 text-center">
                     <input
@@ -305,7 +306,7 @@ export default function InteractiveTerminal({ lang }: InteractiveTerminalProps) 
               id="run-calculation-btn"
             >
               <Play className="w-4 h-4 fill-current" />
-              <span>{isRunning ? (lang === 'zh' ? `並行計算引擎加載中 ${currentProgress}%` : `COMPUTING TENSORS ${currentProgress}%`) : (lang === 'zh' ? '運行 AI 量化回溯測算' : 'RUN AI BACKTEST COMPILING')}</span>
+              <span>{isRunning ? (lang === 'zh' ? chinese(`並行計算引擎加載中 ${currentProgress}%`, `并行计算引擎加载中 ${currentProgress}%`) : `COMPUTING TENSORS ${currentProgress}%`) : (lang === 'zh' ? chinese('運行 AI 量化回溯測算', '运行 AI 量化回溯测算') : 'RUN AI BACKTEST COMPILING')}</span>
             </button>
           </div>
 
@@ -322,7 +323,7 @@ export default function InteractiveTerminal({ lang }: InteractiveTerminalProps) 
                     <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-nv-primary"></span>
                   </span>
                   <span className="text-xs font-mono text-nv-mute font-bold uppercase tracking-widest">
-                    {lang === 'zh' ? '超大規模機群算力回顯' : 'TAUVA CLOUD REPORT SUMMARY'}
+                    {lang === 'zh' ? chinese('超大規模機羣算力回顯', '超大规模机群算力回显') : 'TAUVA CLOUD REPORT SUMMARY'}
                   </span>
                 </div>
                 <div className="text-[11px] font-mono text-nv-mute">
@@ -356,7 +357,7 @@ export default function InteractiveTerminal({ lang }: InteractiveTerminalProps) 
                       <>
                         {/* Projected return */}
                         <div className="bg-nv-surface-soft p-4 rounded-[2px] border border-nv-hairline flex flex-col justify-center">
-                          <span className="text-[10px] text-nv-mute uppercase font-bold tracking-wider">{lang === 'zh' ? '預測超額收益率' : 'Alpha Return'}</span>
+                          <span className="text-[10px] text-nv-mute uppercase font-bold tracking-wider">{lang === 'zh' ? chinese('預測超額收益率', '预测超额收益率') : 'Alpha Return'}</span>
                           <span className="text-3xl font-bold text-nv-primary font-mono mt-1">
                             +{simulationResult.projectedReturn}%
                           </span>
@@ -364,7 +365,7 @@ export default function InteractiveTerminal({ lang }: InteractiveTerminalProps) 
 
                         {/* Confidence score */}
                         <div className="bg-nv-surface-soft p-4 rounded-[2px] border border-nv-hairline flex flex-col justify-center">
-                          <span className="text-[10px] text-nv-mute uppercase font-bold tracking-wider">{lang === 'zh' ? '系統決策置信度' : 'AI Confidence'}</span>
+                          <span className="text-[10px] text-nv-mute uppercase font-bold tracking-wider">{lang === 'zh' ? chinese('系統決策置信度', '系统决策置信度') : 'AI Confidence'}</span>
                           <span className="text-2xl font-bold text-nv-ink font-mono mt-1 flex items-center space-x-1.5">
                             <Activity className="w-4 h-4 text-nv-primary animate-pulse" />
                             <span>{simulationResult.confidence}%</span>
@@ -373,7 +374,7 @@ export default function InteractiveTerminal({ lang }: InteractiveTerminalProps) 
 
                         {/* Inference latency */}
                         <div className="bg-nv-surface-soft p-4 rounded-[2px] border border-nv-hairline flex flex-col justify-center">
-                          <span className="text-[10px] text-nv-mute uppercase font-bold tracking-wider">{lang === 'zh' ? 'GPU 推理算力耗時' : 'Inference Latency'}</span>
+                          <span className="text-[10px] text-nv-mute uppercase font-bold tracking-wider">{lang === 'zh' ? chinese('GPU 推理算力耗時', 'GPU 推理算力耗时') : 'Inference Latency'}</span>
                           <span className="text-xl font-bold text-nv-body font-mono mt-1">
                             {simulationResult.executionTimeMs} ms
                           </span>
@@ -381,7 +382,7 @@ export default function InteractiveTerminal({ lang }: InteractiveTerminalProps) 
 
                         {/* Institutional recommendation */}
                         <div className="bg-nv-surface-soft p-4 rounded-[2px] border border-nv-hairline flex flex-col justify-center">
-                          <span className="text-[10px] text-nv-mute uppercase font-bold tracking-wider">{lang === 'zh' ? '戰術決策建議' : 'Action Signal'}</span>
+                          <span className="text-[10px] text-nv-mute uppercase font-bold tracking-wider">{lang === 'zh' ? chinese('戰術決策建議', '战术决策建议') : 'Action Signal'}</span>
                           <span className="text-sm font-bold text-nv-primary uppercase tracking-widest mt-1">
                             ◇ {simulationResult.recommendation}
                           </span>
@@ -397,11 +398,11 @@ export default function InteractiveTerminal({ lang }: InteractiveTerminalProps) 
                       <div className="flex space-x-2">
                         <span className="flex items-center space-x-1">
                           <span className="w-2 h-0.5 bg-nv-stone inline-block"></span>
-                          <span>{lang === 'zh' ? '大市基準' : 'Baseline'}</span>
+                          <span>{lang === 'zh' ? chinese('大市基準', '大市基准') : 'Baseline'}</span>
                         </span>
                         <span className="flex items-center space-x-1">
                           <span className="w-2 h-0.5 bg-nv-primary inline-block"></span>
-                          <span>{lang === 'zh' ? 'AI 擬合' : 'AI Mode'}</span>
+                          <span>{lang === 'zh' ? chinese('AI 擬合', 'AI 拟合') : 'AI Mode'}</span>
                         </span>
                       </div>
                     </div>
@@ -463,7 +464,7 @@ export default function InteractiveTerminal({ lang }: InteractiveTerminalProps) 
               <Info className="w-4 h-4 text-nv-primary flex-shrink-0 mt-0.5" />
               <span>
                 {lang === 'zh'
-                  ? '重要披露：上述擬合訊號旨在展示由 Tauva Limited (無界雲彗有限公司) 承製的專有並行演算法在數學回溯時的加速驗證性能。並不對未來實際資本交易提供任何剛性保證聲明。'
+                  ? chinese('重要披露：上述擬合訊號旨在展示由 Tauva Limited (無界雲彗有限公司) 承製的專有並行演算法在數學回溯時的加速驗證性能。並不對未來實際資本交易提供任何剛性保證聲明。', '重要披露：上述拟合讯号旨在展示由 Tauva Limited (无界云彗有限公司) 承制的专有并行演算法在数学回溯时的加速验证性能。并不对未来实际资本交易提供任何刚性保证声明。')
                   : 'SFC Regulatory Disclosure: The signals generated from this terminal client demonstrate the structural calculation framework of Tauva Limited and should be used strictly for sandbox research, not direct solicitation.'}
               </span>
             </div>

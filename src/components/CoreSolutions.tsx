@@ -5,7 +5,7 @@
 
 import React, { useState } from 'react';
 import { Cpu, Database, ShieldCheck, Zap, Check, ArrowRight } from 'lucide-react';
-import { SOLUTIONS_DATA } from '../data';
+import { getSolutions } from '../data';
 import { Solution } from '../types';
 
 const IconMap: Record<string, React.ComponentType<any>> = {
@@ -15,11 +15,12 @@ const IconMap: Record<string, React.ComponentType<any>> = {
   Zap,
 };
 
-interface CoreSolutionsProps {
-  lang: 'zh' | 'en';
-}
+import { useSite } from '../i18n';
 
-export default function CoreSolutions({ lang }: CoreSolutionsProps) {
+export default function CoreSolutions() {
+  const { locale, chinese, href } = useSite();
+  const lang = locale === 'en' ? 'en' : 'zh';
+  const SOLUTIONS_DATA = getSolutions(chinese);
   const [activeSolution, setActiveSolution] = useState<string>('nq-engine');
 
   const selectedSolution = SOLUTIONS_DATA.find((s) => s.id === activeSolution) || SOLUTIONS_DATA[0];
@@ -36,15 +37,15 @@ export default function CoreSolutions({ lang }: CoreSolutionsProps) {
         <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end mb-16 gap-4">
           <div>
             <div className="text-nv-primary font-mono text-xs font-bold uppercase tracking-[0.2em] mb-3">
-              {lang === 'zh' ? '創新科技堆棧' : 'TECHNOLOGY STACK'}
+              {lang === 'zh' ? chinese('創新科技堆棧', '创新科技堆栈') : 'TECHNOLOGY STACK'}
             </div>
             <h2 className="text-3xl sm:text-[36px] font-bold tracking-tight text-nv-ink leading-[1.25]">
-              {lang === 'zh' ? '核心前沿業務矩陣' : 'Core Technological Foundations'}
+              {lang === 'zh' ? chinese('核心前沿業務矩陣', '核心前沿业务矩阵') : 'Core Technological Foundations'}
             </h2>
           </div>
           <p className="text-nv-mute font-medium text-sm sm:text-base max-w-md leading-relaxed">
             {lang === 'zh'
-              ? '結合香港深厚金融資本沉澱，我們全力構建了四大世界級 AI 理性金融科技。'
+              ? chinese('結合香港深厚金融資本沉澱，我們全力構建了四大世界級 AI 理性金融科技。', '结合香港深厚金融资本沉淀，我们全力构建了四大世界级 AI 理性金融科技。')
               : 'Orchestrating state-of-the-art computational mechanics for sovereign family offices and multinational quant funds.'}
           </p>
         </div>
@@ -117,7 +118,7 @@ export default function CoreSolutions({ lang }: CoreSolutionsProps) {
               <div className="h-px bg-nv-hairline mb-8"></div>
 
               <h4 className="text-xs font-bold text-nv-mute uppercase tracking-widest mb-4">
-                {lang === 'zh' ? '關鍵技術指標與特色' : 'Critical System Frameworks'}
+                {lang === 'zh' ? chinese('關鍵技術指標與特色', '关键技术指标与特色') : 'Critical System Frameworks'}
               </h4>
 
               <div className="space-y-4">
@@ -137,10 +138,10 @@ export default function CoreSolutions({ lang }: CoreSolutionsProps) {
                 STATUS: COMPLIANT WITH HK SFC REGULATIONS // 2026
               </span>
               <a
-                href="#contact"
+                href={href('/#contact')}
                 className="text-xs text-nv-primary font-bold hover:text-nv-primary-dark transition-colors flex items-center space-x-2 uppercase tracking-wide group"
               >
-                <span>{lang === 'zh' ? '索取產品白皮書' : 'Request Technical Specifications'}</span>
+                <span>{lang === 'zh' ? chinese('索取產品白皮書', '索取产品白皮书') : 'Request Technical Specifications'}</span>
                 <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
               </a>
             </div>
