@@ -1,0 +1,84 @@
+.partner {
+  --wrapper: 1120px;
+  --sky: #f3f8fa;
+  --leaf: #f2f8e9;
+  --mint: #eff9f6;
+}
+.part-water { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; background-position: center; background-size: cover; filter: hue-rotate(-66deg) saturate(.8); }
+.partner .biz-heading { margin-bottom: 36px; }
+.partner .biz-heading h2 { line-height: 1.4; }
+.partner .biz-heading p { max-width: 820px; }
+.partner .biz-impact .biz-heading { margin-bottom: 0; }
+.part-audience { padding: 64px 0 88px; }
+.part-audience ul { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin-top: 40px; }
+.part-audience li { padding: 24px 12px; text-align: center; border-radius: 12px; background: var(--sky); line-height: 1.6; overflow-wrap: anywhere; }
+.part-audience li:nth-child(even) { background: var(--leaf); transform: translateY(14px); }
+.part-audience li:nth-child(3n) { background: var(--mint); }
+.part-audience li span { display: block; font-size: 12px; line-height: 1.7; color: #61655e; margin-top: 6px; }
+.partner .biz-impact ~ section { padding-top: 88px; }
+.part-programs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.part-programs article { display: flex; flex-direction: column; align-items: flex-start; padding: 36px; border-radius: 20px; background: var(--sky); transition: transform .28s, box-shadow .28s; }
+.part-programs article:nth-child(2) { background: var(--leaf); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .part-programs article:hover { transform: translateY(-6px); box-shadow: 0 12px 26px #0001; }
+}
+.part-programs small { color: #62665d; margin-bottom: 14px; font-size: 12px; }
+.part-programs h3 { margin-bottom: 12px; }
+.part-programs article > div { font-size: 38px; line-height: 1.4; letter-spacing: -1px; padding: 32px 0; font-weight: 500; overflow-wrap: anywhere; max-width: 100%; }
+.part-programs article span { display: block; color: #0f7870; }
+.part-programs article:nth-child(2) span { color: var(--accent-text); }
+.part-programs ul { display: flex; flex-wrap: wrap; gap: 8px 20px; border-top: 1px solid #0001; width: 100%; padding-top: 20px; margin-bottom: 28px; color: #555; }
+.part-programs .biz-btn { margin-top: auto; }
+.part-methods { display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 20px; }
+.part-methods article { min-width: 0; border-radius: 16px; overflow: hidden; padding: 28px; background: var(--mint); }
+.part-methods h3, .part-process h3 { margin-bottom: 10px; }
+.part-methods article:first-child { grid-row: span 2; background: #f9f9f1; display: flex; flex-direction: column; }
+.part-methods article:nth-child(2) { grid-column: span 2; background: var(--sky); }
+.part-methods article:last-child { background: var(--leaf); }
+.part-methods ul { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 30px; }
+.part-methods li { background: #fffb; padding: 6px 12px; border-radius: 99px; color: #53695d; font-size: 12px; }
+.part-methods article:last-child li { border-radius: 8px; }
+.part-methods article:last-child li:nth-child(2) { transform: translateY(-7px); }
+.part-flow { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 28px 0 8px; font-size: 12px; color: #555; }
+.part-flow span { display: inline-flex; align-items: center; gap: 6px; padding: 14px 20px; background: white; border-radius: 8px; white-space: nowrap; }
+.part-flow b { color: var(--accent-text); font-size: 14px; }
+.part-flow i { height: 1px; background: #ccdbd9; flex: 1; min-width: 16px; }
+.part-document { width: 100%; max-width: 360px; aspect-ratio: 4 / 3; position: relative; margin: auto auto 0; }
+.part-document div { position: absolute; inset: 30% 23% 2%; border-radius: 10px; background: linear-gradient(#c2e1fe, #e6f2ff); box-shadow: 0 10px 25px #8fc4ff1c; }
+.part-document div::after { content: ''; position: absolute; inset: 12% 14%; background: repeating-linear-gradient(transparent 0 9%, #91c2f9 9% 16%); mask-image: linear-gradient(black, transparent); }
+.part-document div:first-child { transform: translate(-38%, 12%) rotate(-17deg) scale(.84); opacity: .6; }
+.part-document div:nth-child(2) { transform: translate(38%, 20%) rotate(17deg) scale(.84); opacity: .6; }
+.part-document span { position: absolute; top: 50%; left: 6%; padding: 8px 15px; color: #495970; font-size: 11px; font-weight: 600; background: white; border-radius: 8px; box-shadow: 0 6px 20px #90b2d560; }
+.part-document span:last-child { top: 68%; left: auto; right: 8%; color: var(--accent-text); }
+.part-process { text-align: center; }
+.part-process ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.part-process li { padding: 36px 24px; border-radius: 20px; background: #f7f9f2; }
+.part-process li span { display: block; font-size: 72px; line-height: 1.1; font-weight: 600; margin-bottom: 28px; }
+.part-process .biz-btn { margin-top: 26px; width: min(240px, 100%); }
+@media (max-width: 900px) {
+  .part-audience ul { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 24px; }
+  .part-audience li:nth-child(even) { transform: none; }
+  .part-methods, .part-process ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .part-methods article:first-child { grid-row: auto; }
+  .part-methods article:nth-child(2) { grid-column: auto; }
+  .part-programs article { padding: 28px; }
+  .part-programs article > div { font-size: 32px; }
+  .part-flow { flex-direction: column; gap: 6px; }
+  .part-flow i { min-width: 0; width: 1px; flex: none; height: 12px; }
+  .part-flow span { padding: 10px; }
+}
+@media (max-width: 600px) {
+  .partner .biz-width { width: calc(100% - 40px); }
+  .part-audience { padding: 36px 0 52px; }
+  .part-audience ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 28px; }
+  .part-audience li { padding: 18px 10px; }
+  .partner .biz-heading { margin-bottom: 28px; }
+  .partner .biz-heading p { margin-top: 18px; }
+  .partner .biz-impact ~ section { padding-top: 52px; }
+  .part-programs, .part-methods { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .part-programs article > div { font-size: 34px; padding: 26px 0; }
+  .part-methods article { padding: 24px; }
+  .part-process ol { gap: 16px; }
+  .part-process li { padding: 28px 16px; }
+  .part-process li span { font-size: 56px; margin-bottom: 20px; }
+}
