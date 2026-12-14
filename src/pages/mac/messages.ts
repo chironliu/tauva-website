@@ -1,4 +1,3 @@
-import { macLocations } from '../../i18n/locations';
 import type { Locale } from '../../i18n';
 
 type Entry = [title: string, body: string];
@@ -51,7 +50,7 @@ interface RentalCopy {
 const cn: RentalCopy = {
   label: 'Mac mini 与 Claude 套餐',
   title: '远程租用方案',
-  intro: `Mac mini 部署在${macLocations('zh-CN')}。独享一台设备和配套的 Claude 订阅，从自己的电脑远程连接。下单前请确认各地的可用名额。`,
+  intro: '租用一台独享的 Mac mini，套餐包含 Claude 订阅。下单前请向 Tauva 确认设备所在地、配置和可用名额。',
   browse: '查看租用套餐',
   learn: '了解租用流程',
   diagram: 'Mac mini 外观与连接',
@@ -59,7 +58,7 @@ const cn: RentalCopy = {
   connection: ['你的电脑', '远程桌面', '远程 Mac mini'],
   caption: '无需接收实体机器，在自己的电脑上远程使用。',
   facts: [
-    ['四个部署地区', '下单前确认设备所在地及当地宽带'],
+    ['远程桌面连接', '从自己的电脑访问 macOS'],
     ['一人一机独享', '设备与账号按套餐整体租用'],
     ['预计 1–2 天交付', '订单确认并完成付款后开始部署'],
   ],
@@ -108,7 +107,7 @@ const cn: RentalCopy = {
   disclaimer: 'Mac、macOS、Claude 为各自权利人的商标。Tauva 独立提供租用服务，并非 Anthropic 官方。',
   dismiss: '关闭',
   openMail: '撰写咨询邮件',
-  mailBody: '你好，Tauva！我想了解以下租用套餐，请确认部署地区、可用名额、设备配置、月租及交付时间。',
+  mailBody: '你好，Tauva！我想了解以下租用套餐，请确认设备所在地、可用名额、设备配置、月租及交付时间。',
   mailHint: '邮件草稿将带上所选套餐。也可以直接联系下方邮箱，确认库存、租期与正式报价。',
   conditions: [
     ['套餐内容', '下列人民币参考月租包含一台独享 Mac mini、当地宽带及指定 Claude 订阅。仅含订阅自带的使用额度，不包含 API 或额外用量。'],
@@ -138,7 +137,7 @@ const cn: RentalCopy = {
 const hk: RentalCopy = {
   label: 'Mac mini 與 Claude 套餐',
   title: '遙距租用方案',
-  intro: `Mac mini 設於${macLocations('zh-HK')}。獨享一部裝置及配套的 Claude 訂閱，從自己的電腦遙距連線。下單前請確認各地的可用名額。`,
+  intro: '租用一部獨享的 Mac mini，套餐包括 Claude 訂閱。下單前請向 Tauva 確認裝置所在地、配置及可用名額。',
   browse: '查看租用套餐',
   learn: '了解租用流程',
   diagram: 'Mac mini 外觀與連線',
@@ -146,7 +145,7 @@ const hk: RentalCopy = {
   connection: ['你的電腦', '遙距桌面', '遙距 Mac mini'],
   caption: '毋須收取實體裝置，直接用自己的電腦遙距操作。',
   facts: [
-    ['四個部署地區', '下單前確認裝置所在地及當地寬頻'],
+    ['遙距桌面連線', '從自己的電腦使用 macOS'],
     ['一人一機獨享', '裝置與帳戶按套餐一併租用'],
     ['預計 1–2 天交付', '確認訂單及完成付款後開始部署'],
   ],
@@ -195,7 +194,7 @@ const hk: RentalCopy = {
   disclaimer: 'Mac、macOS、Claude 為各自權利人的商標。Tauva 獨立提供租用服務，並非 Anthropic 官方。',
   dismiss: '關閉',
   openMail: '撰寫查詢電郵',
-  mailBody: '你好，Tauva！我想了解以下租用套餐，請確認部署地區、可用名額、裝置配置、月租及交付時間。',
+  mailBody: '你好，Tauva！我想了解以下租用套餐，請確認裝置所在地、可用名額、裝置配置、月租及交付時間。',
   mailHint: '電郵草稿會列明所選套餐。你亦可直接聯絡以下電郵地址，確認存貨、租期與正式報價。',
   conditions: [
     ['套餐內容', '下列人民幣參考月租包括一部獨享 Mac mini、當地寬頻及指定 Claude 訂閱。只包括訂閱本身的使用額度，不包括 API 或額外用量。'],
@@ -225,7 +224,7 @@ const hk: RentalCopy = {
 const en: RentalCopy = {
   label: 'Mac mini and Claude rental',
   title: 'Remote rental',
-  intro: `Tauva hosts Mac mini rentals in ${macLocations('en')}. Connect remotely to a dedicated Mac with a Claude subscription. Confirm availability in your preferred location before ordering.`,
+  intro: 'Rent a dedicated Mac mini with a Claude subscription. Confirm the device location, specifications and availability with Tauva before ordering.',
   browse: 'View rental plans',
   learn: 'How it works',
   diagram: 'Mac mini and remote access',
@@ -233,7 +232,7 @@ const en: RentalCopy = {
   connection: ['Your computer', 'Remote desktop', 'Remote Mac mini'],
   caption: 'Work remotely from your own computer. No hardware delivery needed.',
   facts: [
-    ['Four locations', 'Confirm your host location before ordering'],
+    ['Remote desktop', 'Access macOS from your computer'],
     ['Yours alone', 'One device and account per customer'],
     ['Estimated setup in 1–2 days', 'Deployment starts after order confirmation and payment'],
   ],

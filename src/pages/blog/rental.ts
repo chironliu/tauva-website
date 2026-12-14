@@ -1,4 +1,3 @@
-import { macLocations } from '../../i18n/locations';
 import type { Locale } from '../../i18n/routes';
 import type { Article } from './types';
 
@@ -12,7 +11,7 @@ export const rental: Record<Locale, Article> = {
   'zh-HK': {
     topic: '遙距租用',
     alt: '一部小型電腦與顯示遙距畫面的螢幕',
-    summary: `比較${macLocations('zh-HK')}的 Mac mini 遙距租用方案時，先用辦公室網絡試做一次日常工作，再核對硬件、月租、訂閱及退租安排。附可複製的驗機清單。`,
+    summary: '遙距租用 Mac mini 前，先用日常網絡測試打字、編譯及重新連線，再核對硬件、月租、訂閱及退租安排。附可複製的驗機清單。',
     sections: [
       {
         id: 'quote', heading: '比較月租時，哪些項目要分開問？',
@@ -30,7 +29,7 @@ export const rental: Record<Locale, Article> = {
         sources: [['Apple 如何查看 Mac 型號及配置', model]],
       },
       {
-        id: 'trial', heading: '如何比較不同部署地點的連線？',
+        id: 'trial', heading: '如何測試繁忙時段的連線表現？',
         text: [
           '用準備長期使用的裝置及網絡，分別在日常和繁忙時段做相同測試。Apple 說明螢幕共享的顯示選項會受網絡連線及螢幕大小影響。若使用其他遙距工具，請記下版本和解像度，方便重試。',
         ],
@@ -45,21 +44,21 @@ export const rental: Record<Locale, Article> = {
         id: 'return', heading: '退租前要確認哪些資料處理安排？',
         text: [
           '簽約前問清楚最後可登入的日期與時區、匯出期限及誰負責清除資料。Apple 的轉交指引說明清除前要備份。租用設備須按雙方約定交還，未經授權不要自行重設。',
-          '假設越南主機按河內時間下午 6 時交還，香港的截止時間便是同日下午 7 時。預留時間核對匯出檔案、登出個人帳戶，並索取終止存取和處理備份的書面紀錄。',
+          '假設合約列明交還期限為上午 10 時（UTC），即香港時間同日下午 6 時。預留時間核對匯出檔案、登出個人帳戶，並索取終止存取和處理備份的書面紀錄。',
         ],
         sources: [['Apple 轉交 Mac 前的準備', handover], ['香港天文台世界時間', zones]],
       },
       {
         id: 'template', heading: '可複製的 Mac mini 驗機清單',
         text: ['可在查詢時附上這段文字。把試用是否可行、交付時間和支援安排寫進訂單，避免將示範視為承諾。'],
-        example: '我會從［城市］使用［裝置及網絡］連線，主要工作是［任務］。請確認［部署地區］的可用名額、主機配置、可用空間、軟件安裝權限及訂閱資格。\n\n能否安排繁忙時段試用，測試中文輸入、編譯及重新連線？請分列首月及續租費用、支援時段、退租通知期、匯出期限和資料清除安排。',
+        example: '我會從［城市］使用［裝置及網絡］連線，主要工作是［任務］。請確認裝置所在地、可用名額、主機配置、可用空間、軟件安裝權限及訂閱資格。\n\n能否安排繁忙時段試用，測試中文輸入、編譯及重新連線？請分列首月及續租費用、支援時段、退租通知期、匯出期限和資料清除安排。',
       },
     ],
   },
   'zh-CN': {
     topic: '远程租用',
     alt: '一台小型电脑和显示远程画面的屏幕',
-    summary: `比较${macLocations('zh-CN')}的 Mac mini 远程租用方案时，先用办公室网络试做一次日常工作，再核对硬件、月租、订阅和退租安排。附可复制的验机清单。`,
+    summary: '远程租用 Mac mini 前，先用日常网络测试打字、编译和断线重连，再核对硬件、月租、订阅和退租安排。附可复制的验机清单。',
     sections: [
       {
         id: 'quote', heading: '比较月租时，哪些项目需要单独确认？',
@@ -77,7 +76,7 @@ export const rental: Record<Locale, Article> = {
         sources: [['Apple 如何查看 Mac 型号和配置', model]],
       },
       {
-        id: 'trial', heading: '如何比较不同部署地点的连接？',
+        id: 'trial', heading: '如何测试高峰时段的连接表现？',
         text: [
           '用日常办公的设备和网络，在普通时段和高峰期分别做同一组测试。Apple 说明屏幕共享的显示选项会受网络连接和屏幕大小影响。如果使用其他远程工具，请记下版本和分辨率，方便复测。',
         ],
@@ -92,21 +91,21 @@ export const rental: Record<Locale, Article> = {
         id: 'return', heading: '退租时如何交接数据？',
         text: [
           '签约前问清最后可登录的日期和时区、导出期限以及谁负责清除数据。Apple 的设备交接指南说明清除前要备份。租赁设备请按双方约定交还，未经授权不要自行重置。',
-          '假设越南主机按河内时间下午 6 点交还，香港的截止时间就是当天下午 7 点。预留时间核对导出的文件、退出个人账户，并索取终止访问和处理备份的书面记录。',
+          '假设合同约定的交还期限是上午 10 点（UTC），即香港时间当天下午 6 点。预留时间核对导出的文件、退出个人账户，并索取终止访问和处理备份的书面记录。',
         ],
         sources: [['Apple 转交 Mac 前的准备工作', handover], ['香港天文台世界时间', zones]],
       },
       {
         id: 'template', heading: '可复制的 Mac mini 验机清单',
         text: ['询价时可以附上这段文字。把能否试用、交付时间和支持安排写进订单，避免把演示当成承诺。'],
-        example: '我会从［城市］使用［设备和网络］连接，主要工作是［任务］。请确认［部署地区］的可用名额、主机配置、可用空间、软件安装权限和订阅资格。\n\n能否安排高峰期试用，测试中文输入、编译和断线重连？请分列首月及续租费用、支持时段、退租通知期、导出期限和数据清除安排。',
+        example: '我会从［城市］使用［设备和网络］连接，主要工作是［任务］。请确认设备所在地、可用名额、主机配置、可用空间、软件安装权限和订阅资格。\n\n能否安排高峰期试用，测试中文输入、编译和断线重连？请分列首月及续租费用、支持时段、退租通知期、导出期限和数据清除安排。',
       },
     ],
   },
   en: {
     topic: 'Remote rental',
     alt: 'A compact desktop and a screen showing a remote session',
-    summary: `Renting a Mac mini in ${macLocations('en')}? Use this checklist to test your connection and compare costs and handover terms.`,
+    summary: 'Before renting a remote Mac mini, test typing, builds and reconnection on your usual network. Use this checklist to compare hardware, fees and return terms.',
     sections: [
       {
         id: 'quote', heading: 'What does the monthly fee cover?',
@@ -124,7 +123,7 @@ export const rental: Record<Locale, Article> = {
         sources: [['Apple guide to checking Mac specifications', model]],
       },
       {
-        id: 'trial', heading: 'How can you compare connections across locations?',
+        id: 'trial', heading: 'How do you test the connection at peak times?',
         text: [
           'Repeat the same task on your usual device and network, once during a typical session and once at peak time. Apple explains that the network and screen size affect Screen Sharing display options. If you use another client, record its version and resolution so you can repeat the trial.',
         ],
@@ -139,14 +138,14 @@ export const rental: Record<Locale, Article> = {
         id: 'return', heading: 'Who handles data at the end of the rental?',
         text: [
           'Before signing, confirm the final login time and time zone, the export deadline and who clears the device. Apple’s handover guidance recommends backing up before erasing a Mac. Follow the rental agreement and leave any reset to the authorised party.',
-          'For example, a 6 pm deadline in Hanoi means 7 pm the same day in Hong Kong. Allow time to check the exported files, sign out of personal accounts and request a written record of access removal and backup handling.',
+          'For example, a 10 am UTC deadline means 6 pm the same day in Hong Kong. Allow time to check the exported files, sign out of personal accounts and request a written record of access removal and backup handling.',
         ],
         sources: [['Apple guidance on handing over a Mac', handover], ['Hong Kong Observatory time zones', zones]],
       },
       {
         id: 'template', heading: 'Copy this Mac mini rental checklist',
         text: ['Use this request to arrange a trial. Ask the supplier to record agreed tests, delivery dates and support terms in the order.'],
-        example: 'I plan to connect from [city] using [device and network] for [task]. Please confirm availability in [hosting location], hardware, free storage, installation permissions and subscription eligibility.\n\nCan I test typing, builds and reconnection at peak time? Please separate first-month and renewal costs and specify support hours, cancellation notice, the export deadline and the data removal process.',
+        example: 'I plan to connect from [city] using [device and network] for [task]. Please confirm the device location, availability, hardware specifications, free storage, installation permissions and subscription eligibility.\n\nCan I test typing, builds and reconnection at peak time? Please separate first-month and renewal costs and specify support hours, cancellation notice, the export deadline and the data removal process.',
       },
     ],
   },

@@ -27,11 +27,27 @@ test('production HTML, sitemap and permanent redirects agree on every public URL
     const map = home.match(/<svg class="tv-map"[^>]*>.*?<\/svg>/s)?.[0] ?? '';
     for (const label of locations) assert.ok(map.includes('>' + label + '</text>'), 'map label ' + label);
     assert.equal(map.match(/data-region=/g)?.length, 6);
-    for (const page of ['mac-rental', 'blog/remote-mac-mini-checklist', 'about']) {
+    const branches = {
+      en: 'Operations and branch offices',
+      'zh-HK': '業務及分公司所在地',
+      'zh-CN': '业务及分公司所在地',
+    }[lang];
+    const author = prefixes[lang] + '/about/';
+    const profile = read(author + 'index.html');
+    const caption = home.match(/<div class="tv-location">(.*?)<\/div>/s)?.[1] ?? '';
+    assert.ok(caption.includes(branches), lang + ' company locations heading');
+    assert.doesNotMatch(caption, /mac-rental|Mac mini/i);
+    const link = caption.split('href="' + author + '"')[1]?.split('</a>')[0] ?? '';
+    const intro = profile.match(/<header class="blog-heading">.*?<p>(.*?)<\/p>/s)?.[1] ?? '';
+    assert.match(intro, /開展業務並設有分公司|开展业务并设有分公司|operations and branch offices/);
+    for (const place of locations.slice(1, 5)) {
+      assert.ok(link.includes(place) && intro.includes(place), lang + ' branch office ' + place);
+    }
+    assert.ok(!link.includes(locations[5]) && !intro.includes(locations[5]), 'Brazil only on the map');
+    for (const page of ['mac-rental', 'blog', 'blog/remote-mac-mini-checklist']) {
       const html = read(prefixes[lang] + '/' + page + '/index.html');
-      for (const place of locations.slice(1, 5)) assert.ok(html.includes(place), page + ' ' + place);
-      assert.ok(!html.includes(locations[5]), 'Brazil is not a rental location');
-      assert.doesNotMatch(html, /韓國|韩国|Korea|Seoul|首尔|首爾/i);
+      for (const place of locations.slice(1)) assert.ok(!html.includes(place), page + ' mentions ' + place);
+      assert.doesNotMatch(html, /韓國|韩国|Korea|Seoul|首尔|首爾|河內|河内|Hanoi|四[個个]部署|Four locations/i);
     }
     const prefix = prefixes[lang] + '/blog/';
     const list = read(prefix + 'index.html');
@@ -45,9 +61,7 @@ test('production HTML, sitemap and permanent redirects agree on every public URL
     for (const required of ['api-invoice-reconciliation', 'remote-mac-mini-checklist']) {
       assert.ok(list.includes('href="' + prefix + required + '/"'), required);
     }
-    const author = prefixes[lang] + '/about/';
     assert.ok(list.includes('href="' + author + '#editorial"'));
-    const profile = read(author + 'index.html');
     assert.match(profile, /"@type":"AboutPage"/);
     assert.ok(profile.includes('id="editorial"') && profile.includes('id="corrections"'));
     for (const page of articlePages) {

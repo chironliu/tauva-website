@@ -6,10 +6,10 @@ export const placeNames = {
   en: { hk: 'Hong Kong', vn: 'Vietnam', my: 'Malaysia', ph: 'Philippines', mx: 'Mexico', br: 'Brazil' },
 } satisfies Record<Locale, Record<string, string>>;
 
-// The company map also includes Hong Kong and Brazil. Only these four host rental Macs.
-export const macRegions = ['vn', 'my', 'mx', 'ph'] as const;
-export function macLocations(locale: Locale) {
-  const names = macRegions.map(key => placeNames[locale][key]);
+// Branch offices are a subset of the company map, independent of where hardware is hosted.
+const branchRegions = ['vn', 'my', 'mx', 'ph'] as const;
+export function branchLocations(locale: Locale) {
+  const names = branchRegions.map(key => placeNames[locale][key]);
   if (locale === 'en') return names.slice(0, -1).join(', ') + ' and the ' + names.at(-1);
   return names.join('、');
 }

@@ -1,11 +1,11 @@
-import { macLocations } from '../i18n/locations';
+import { branchLocations } from '../i18n/locations';
 import { ArrowUpRight } from 'lucide-react';
 import { contactEmail, useSite } from '../i18n';
 
 const copy = {
   'zh-HK': {
     heading: '關於無界雲彗有限公司',
-    intro: `Tauva Limited 位於香港。企業團隊可向我們查詢 AI 模型 API 的採購及接入安排，或了解設於${macLocations('zh-HK')}的 Mac mini 遙距租用方案。`,
+    intro: `Tauva Limited 總部位於香港，在${branchLocations('zh-HK')}開展業務並設有分公司。我們協助企業採購及接入 AI 模型 API。`,
     editorial: '採購指南的編採原則',
     authorship: '本站的採購指南由 Tauva Lab 署名，Tauva Limited 發布。Tauva 同時提供相關服務，讀者可從文末進入查詢或租用頁面。文中的比較只適用於列明的條件。',
     rules: [
@@ -19,7 +19,7 @@ const copy = {
   },
   'zh-CN': {
     heading: '关于无界云彗有限公司',
-    intro: `Tauva Limited 位于香港。企业团队可以向我们咨询 AI 模型 API 的采购和接入安排，或了解位于${macLocations('zh-CN')}的 Mac mini 远程租用方案。`,
+    intro: `Tauva Limited 总部位于香港，在${branchLocations('zh-CN')}开展业务并设有分公司。我们协助企业采购和接入 AI 模型 API。`,
     editorial: '采购指南的编辑规范',
     authorship: '本站采购指南由 Tauva Lab 署名，Tauva Limited 发布。Tauva 同时提供相关服务，读者可从文末进入询价或租用页面。文中的比较只适用于列明的条件。',
     rules: [
@@ -33,7 +33,7 @@ const copy = {
   },
   en: {
     heading: 'About Tauva Limited',
-    intro: `Tauva Limited is based in Hong Kong. We help teams plan AI model API purchases and integration. We also handle enquiries about remote Mac mini rentals in ${macLocations('en')}.`,
+    intro: `Tauva Limited is headquartered in Hong Kong, with operations and branch offices in ${branchLocations('en')}. We help teams purchase and integrate AI model APIs.`,
     editorial: 'How we write our buying guides',
     authorship: 'Tauva Lab writes these guides. Tauva Limited publishes them and offers services in the areas they cover. Each guide links to an enquiry or rental page. Comparisons apply only to the assumptions shown.',
     rules: [

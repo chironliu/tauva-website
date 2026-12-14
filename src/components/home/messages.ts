@@ -3,7 +3,7 @@ import { navMessages } from '../../i18n/navigation';
 
 const en = {
   where: 'Where we are',
-  hosting: 'Mac mini locations',
+  branches: 'Operations and branch offices',
   reach: 'Based in Hong Kong.\nBuilt for global teams.',
   about:
     'Tauva Limited brings AI infrastructure and financial technology together in Tsim Sha Tsui. Our engineers work with teams from their first model evaluation through to production.',
@@ -111,7 +111,7 @@ const en = {
 
 const hk: typeof en = {
   where: '我們的位置',
-  hosting: 'Mac mini 部署地區',
+  branches: '業務及分公司所在地',
   reach: '立足香港，\n服務全球企業。',
   about:
     '無界雲彗有限公司（Tauva Limited）總部設於香港尖沙咀，提供 AI 基礎設施與金融科技服務。從模型評估、系統整合到正式部署，我們與企業團隊共同完成。',
@@ -210,7 +210,7 @@ const hk: typeof en = {
 
 const cn: typeof en = {
   where: '我们的位置',
-  hosting: 'Mac mini 部署地区',
+  branches: '业务及分公司所在地',
   reach: '立足香港，\n服务全球企业。',
   about:
     '无界云彗有限公司（Tauva Limited）总部设于香港尖沙咀，提供 AI 基础设施与金融科技服务。从模型评估、系统整合到正式部署，我们与企业团队共同完成。',

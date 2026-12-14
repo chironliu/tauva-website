@@ -18,7 +18,7 @@ import {
 import { useSite } from '../../i18n';
 import { useHome } from './messages';
 import { PresenceMap } from './PresenceMap';
-import { macLocations } from '../../i18n/locations';
+import { branchLocations } from '../../i18n/locations';
 
 function Flow({ d, index }: { d: string; index: number }) {
   return (
@@ -58,8 +58,8 @@ export function Architecture() {
           >
             {t('address')} <ArrowUpRight size={15} aria-hidden />
           </a>
-          <strong>{m.hosting}</strong>
-          <a href={href('/mac-rental')}>{macLocations(locale)} <ArrowUpRight size={15} aria-hidden /></a>
+          <strong>{m.branches}</strong>
+          <a href={href('/about')}>{branchLocations(locale)} <ArrowUpRight size={15} aria-hidden /></a>
         </div>
         <div className="tv-office">
           <div>
