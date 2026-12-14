@@ -1,11 +1,25 @@
 export const prefixes = { 'zh-CN': '/zh', 'zh-HK': '/zh-HK', en: '/en' } as const;
 export type Locale = keyof typeof prefixes;
+export const defaultLocale: Locale = 'zh-HK';
+export const siteOrigin = 'https://www.tauva.hk';
 export const locales = Object.keys(prefixes) as Locale[];
 export const languageNames = { 'zh-CN': '简体中文', 'zh-HK': '繁體中文（香港）', en: 'English' };
 export const businessPages = ['enterprise', 'partner', 'monitor', 'mac-rental'] as const;
+export const articlePages = [
+  'blog/api-cost-calculator', 'blog/api-procurement-checklist', 'blog/api-invoice-reconciliation',
+  'blog/api-rate-limits', 'blog/remote-mac-mini-checklist',
+] as const;
+export type ArticlePage = (typeof articlePages)[number];
+export type BlogPage = 'blog' | ArticlePage;
+export function isBlogPage(page: Page | null): page is BlogPage {
+  return page === 'blog' || !!page?.startsWith('blog/');
+}
 export const pages = [
   '',
+  'blog',
+  ...articlePages,
   ...businessPages,
+  'about',
   'finance',
   'castdice',
   'castdice/privacy',
@@ -16,7 +30,15 @@ export const pages = [
 export type Page = (typeof pages)[number];
 
 export function localizedPath(locale: Locale, path: string) {
-  return prefixes[locale] + path.replace(/^\/(?=#|$)/, '');
+  // Directory index files are served at trailing-slash URLs by Workers.
+  const split = path.search(/[?#]/);
+  const pathname = split < 0 ? path : path.slice(0, split);
+  const suffix = split < 0 ? '' : path.slice(split);
+  return prefixes[locale] + (pathname.endsWith('/') ? pathname : pathname + '/') + suffix;
+}
+
+export function pageUrl(locale: Locale, page: Page) {
+  return siteOrigin + localizedPath(locale, '/' + page);
 }
 
 export function readRoute(path: string, hash: string, fallback: Locale) {

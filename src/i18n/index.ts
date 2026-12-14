@@ -1,7 +1,7 @@
 import i18n from 'i18next';
 import { initReactI18next, useTranslation } from 'react-i18next';
 import { common } from './common';
-import { localizedPath, locales, readRoute, type Locale } from './routes';
+import { defaultLocale, isBlogPage, localizedPath, locales, readRoute, type Locale } from './routes';
 
 export type { Locale } from './routes';
 export { contactEmail } from './common';
@@ -13,28 +13,15 @@ declare module 'i18next' {
   }
 }
 
-function preference(): Locale {
-  try {
-    const saved = localStorage.getItem('tauva.language');
-    if (locales.some((locale) => locale === saved)) return saved as Locale;
-  } catch {
-    /* The language in the URL also works with storage disabled. */
-  }
-  const lang = navigator.languages?.[0] || navigator.language;
-  if (/^zh-(CN|Hans|SG)/i.test(lang)) return 'zh-CN';
-  if (/^en\b/i.test(lang)) return 'en';
-  return 'zh-HK';
-}
-
 export function currentRoute() {
-  return readRoute(location.pathname, location.hash, preference());
+  return readRoute(location.pathname, location.hash, defaultLocale);
 }
 
 void i18n.use(initReactI18next).init({
   showSupportNotice: false,
-  lng: currentRoute().locale,
+  lng: typeof location === 'undefined' ? defaultLocale : currentRoute().locale,
   supportedLngs: locales,
-  fallbackLng: 'zh-HK',
+  fallbackLng: defaultLocale,
   load: 'currentOnly',
   initAsync: false,
   interpolation: { escapeValue: false },
@@ -53,14 +40,11 @@ export function useSite() {
 }
 
 export function selectLanguage(locale: Locale) {
-  try {
-    localStorage.setItem('tauva.language', locale);
-  } catch {
-    /* URL remains authoritative. */
-  }
   const path = currentRoute().page;
   if (path === null) return location.assign(localizedPath(locale, '/'));
-  const url = localizedPath(locale, '/' + path);
-  history.replaceState(history.state, '', url + location.search + location.hash);
+  const url = localizedPath(locale, '/' + path) + location.search + location.hash;
+  // Blog posts have independent static documents with localized metadata.
+  if (isBlogPage(path)) return location.assign(url);
+  history.replaceState(history.state, '', url);
   void i18n.changeLanguage(locale);
 }

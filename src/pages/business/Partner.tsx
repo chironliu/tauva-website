@@ -5,7 +5,6 @@ import Inquiry, { type Field } from './Inquiry';
 import { partnerCopy } from './partnerCopy';
 import { HeroCopy, Metrics, Reveal, SectionTitle, type Pair } from './shared';
 import WaterGrid from './WaterGrid';
-import './partner.css';
 
 const kinds = ['developer', 'creator'] as const;
 type Kind = typeof kinds[number];
@@ -78,7 +77,7 @@ export default function Partner() {
   const { locale, href } = useSite();
   const copy = partnerCopy[locale];
   const [title, accent, description] = copy.hero;
-  const apply = new URLSearchParams(location.search).get('apply');
+  const apply = typeof location === 'undefined' ? null : new URLSearchParams(location.search).get('apply');
   const applicationUrl = (index = 0) => href('/partner?apply=' + kinds[index]);
   if (apply === 'developer' || apply === 'creator') return <Application kind={apply} />;
 

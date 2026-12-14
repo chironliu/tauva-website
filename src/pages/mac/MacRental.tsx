@@ -1,8 +1,8 @@
+import { signal } from '../../interactions';
 import { useEffect, useRef, useState } from 'react';
 import { Mail, X } from 'lucide-react';
 import { contactEmail, useSite } from '../../i18n';
 import { catalog } from './messages';
-import './mac.css';
 
 type Copy = typeof catalog.en;
 type Modal = 'terms' | 'guide' | 'enquire';
@@ -47,8 +47,10 @@ function RentalHero({ copy }: { copy: Copy }) {
         </div>
         <figure>
           <div className="mac-diagram"><span>{copy.diagram}</span><span>macOS</span></div>
-          <img src="/sites/mac/mac-mini.webp" alt={copy.deviceAlt}
-            width="5120" height="3280" fetchPriority="high" />
+          <img src="/sites/mac/mac-mini-960.webp" alt={copy.deviceAlt}
+            srcSet="/sites/mac/mac-mini-480.webp 480w, /sites/mac/mac-mini-960.webp 960w, /sites/mac/mac-mini-1440.webp 1440w"
+            sizes="(max-width: 700px) calc(87.5vw - 40px), (max-width: 1417px) calc(42.7vw - 60px), 527px"
+            width="960" height="615" fetchPriority="high" />
           <div className="mac-connection">
             <span><Icon name="monitor" />{copy.connection[0]}</span>
             <span>{copy.connection[1]}</span>
@@ -86,6 +88,7 @@ interface PlanProps {
 }
 
 function RentalPlans({ copy, selected, choose, open }: PlanProps) {
+  const { t, href } = useSite();
   return (
     <section id="rental-plans" className="mac-wrap mac-plans">
       <h2 data-mac-reveal>{copy.choose[0]}<em>{copy.choose[1]}</em></h2>
@@ -122,6 +125,7 @@ function RentalPlans({ copy, selected, choose, open }: PlanProps) {
               {copy.price}<Price plan={selected} copy={copy} />
             </div>
           </div>
+          <a className="mac-button mail-fallback" href={'mailto:' + contactEmail}>{copy.contact}</a>
           <button className="mac-button" onClick={() => open('enquire')}>{copy.enquire}</button>
         </aside>
       </div>
@@ -131,6 +135,7 @@ function RentalPlans({ copy, selected, choose, open }: PlanProps) {
         <div>
           <button onClick={() => open('terms')}>{copy.terms}</button>
           <button onClick={() => open('guide')}>{copy.guide}</button>
+          <a href={href('/blog/remote-mac-mini-checklist')}>{t('title.blog/remote-mac-mini-checklist')}</a>
         </div>
       </div>
     </section>
@@ -213,8 +218,8 @@ function RentalDialog({ copy, selected, modal, close }: Pick<PlanProps, 'copy' |
           <div className="mac-inquiry">
             <strong>{packageName}</strong>
             <p>{copy.mailHint}</p>
-            <a href={mailto}>{contactEmail}</a>
-            <a href={mailto} className="mac-button"><Mail size={17} />{copy.openMail}</a>
+            <a data-plan={selected.tier} href={mailto}>{contactEmail}</a>
+            <a data-plan={selected.tier} href={mailto} className="mac-button"><Mail size={17} />{copy.openMail}</a>
           </div>
         ) : (
           <div className="mac-document" tabIndex={0}>
@@ -251,6 +256,11 @@ export default function MacRental() {
   const [modal, open] = useState<Modal | null>(null);
   const root = useRef<HTMLDivElement>(null);
 
+  function showModal(next: Modal) {
+    if (next === 'enquire') signal('rental_inquiry', selected.tier);
+    open(next);
+  }
+
   useEffect(() => {
     if (!window.IntersectionObserver || !Element.prototype.animate) return;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -273,8 +283,8 @@ export default function MacRental() {
   return (
     <div className="mac-rental" ref={root}>
       <RentalHero copy={copy} />
-      <RentalPlans copy={copy} selected={selected} choose={choose} open={open} />
-      <RentalInfo copy={copy} enquire={() => open('enquire')} />
+      <RentalPlans copy={copy} selected={selected} choose={choose} open={showModal} />
+      <RentalInfo copy={copy} enquire={() => showModal('enquire')} />
       {modal && <RentalDialog copy={copy} selected={selected} modal={modal} close={() => open(null)} />}
     </div>
   );

@@ -1,10 +1,9 @@
-import { useReducedMotion } from 'motion/react';
-import { Plus } from 'lucide-react';
-import { useSite } from '../../i18n';
+import { useEffect, useState } from 'react';
+import { ArrowUpRight, Plus } from 'lucide-react';
+import { contactEmail, useSite } from '../../i18n';
 import { enterpriseCopy } from './enterpriseCopy';
-import { HeroCopy, Metrics, Reveal, SectionTitle, type Pair } from './shared';
+import { HeroCopy, Reveal, SectionTitle, type Pair } from './shared';
 import Inquiry from './Inquiry';
-import './enterprise.css';
 
 const artwork = ['concurrency', 'security', 'billing', 'management'];
 
@@ -31,32 +30,40 @@ function Process({ steps }: { steps: Pair[] }) {
 }
 
 export default function Enterprise() {
-  const { locale, href } = useSite();
-  const reduced = useReducedMotion();
+  const { locale, href, t } = useSite();
+  const [playFilm, setPlayFilm] = useState(false);
+  useEffect(() => {
+    const media = matchMedia('(min-width: 761px) and (prefers-reduced-motion: no-preference)');
+    const update = () => setPlayFilm(media.matches);
+    update();
+    media.addEventListener('change', update);
+    return () => media.removeEventListener('change', update);
+  }, []);
   const copy = enterpriseCopy[locale];
+  const { example } = copy;
   const [back, subject, intro, company, email, needs] = copy.inquiry;
   const [accent, title, description] = copy.hero;
   const form = href('/enterprise?inquiry=1');
 
-  if (new URLSearchParams(location.search).get('inquiry') === '1') {
+  if (typeof location !== 'undefined' && new URLSearchParams(location.search).get('inquiry') === '1') {
     return (
       <Inquiry back={[back, href('/enterprise')]} title={copy.consult} subject={subject} intro={intro}
         fields={[
           { name: 'company', label: company, type: 'text' },
           { name: 'email', label: email, type: 'email' },
-          { name: 'needs', label: needs, type: 'textarea' },
+          { name: 'needs', label: needs, type: 'textarea', hint: example.hint },
         ]} />
     );
   }
   return (
     <div className="biz enterprise">
       <section className="biz-hero">
-        {!reduced && (
+        {playFilm && (
           <video src="/sites/business/enterprise.mp4" poster="/sites/business/hero-motion-poster.jpg"
             autoPlay muted loop playsInline disablePictureInPicture tabIndex={-1} aria-hidden />
         )}
         <HeroCopy title={<><span>{accent}</span><br />{title}</>} description={description}
-          primary={[copy.consult, form]} secondary={[copy.models, href('/monitor')]} />
+          primary={[copy.consult, form]} secondary={[t('history'), href('/monitor')]} />
       </section>
       <section className="biz-width">
         <Reveal>
@@ -64,7 +71,26 @@ export default function Enterprise() {
           <Process steps={copy.steps} />
         </Reveal>
       </section>
-      <Metrics title={copy.impact} items={copy.metrics} />
+      <section className="biz-impact ent-example" id="usage-example">
+        <div className="biz-width">
+          <div>
+            <h2>{example.title}</h2>
+            <p>{example.context}</p>
+            <p>{example.note}</p>
+          </div>
+          <table>
+            <thead><tr>{example.columns.map(label => <th scope="col" key={label}>{label}</th>)}</tr></thead>
+            <tbody>{example.rows.map(([metric, formula, value]) => (
+              <tr key={metric}><th scope="row">{metric}</th><td>{formula}</td><td>{value}</td></tr>
+            ))}</tbody>
+          </table>
+          <div className="ent-resources">
+            {['/blog/api-cost-calculator', '/blog/api-rate-limits', '/blog/api-procurement-checklist#template', '/blog/api-invoice-reconciliation'].map((path, i) => (
+              <a href={href(path)} key={path}>{example.links[i]} <ArrowUpRight size={16} aria-hidden /></a>
+            ))}
+          </div>
+        </div>
+      </section>
       <section className="biz-width">
         <Reveal>
           <SectionTitle copy={copy.offer} />
@@ -89,6 +115,7 @@ export default function Enterprise() {
             </details>
           ))}
           <a className="biz-btn" href={form}>{copy.consult}</a>
+          <p className="ent-note">{intro} <a href={'mailto:' + contactEmail}>{contactEmail}</a></p>
         </Reveal>
       </section>
     </div>

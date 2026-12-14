@@ -10,7 +10,7 @@ export function animateSequence(root: HTMLElement) {
   const video = root.querySelector('video')!;
   const layers = [...root.querySelectorAll<HTMLCanvasElement>('.tv-echo')];
   const captions = [...root.querySelectorAll<HTMLElement>('.tv-caption')];
-  const reduced = matchMedia('(prefers-reduced-motion: reduce), (max-height:570px)');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce), (max-height:640px), (max-width:760px)');
   let render: ReturnType<typeof createWord>;
   let start = 0,
     last = -100,
@@ -51,14 +51,14 @@ export function animateSequence(root: HTMLElement) {
     const height = window.innerHeight,
       mobile = window.innerWidth <= 760;
     const distance = 68 + (mobile ? 8 : 12) - rect.top;
-    const introHeight = height * 1.4;
+    const introHeight = height * 0.6;
     const offset = progress(distance, 0, introHeight);
     const p = progress(distance, introHeight, rect.height - height + 68);
     const zoom = progress(p, 0, 0.2),
       right = progress(p, 0.36, 0.49),
       left = progress(p, 0.64, 0.77);
     const opacity = [
-      progress(offset, 0.5, 0.8) * (1 - progress(p, 0.025, 0.17)),
+      1 - progress(p, 0.025, 0.17),
       progress(p, 0.16, 0.23) * (1 - progress(p, 0.36, 0.44)),
       progress(p, 0.4, 0.5) * (1 - progress(p, 0.67, 0.75)),
       progress(p, 0.71, 0.81),
@@ -70,7 +70,7 @@ export function animateSequence(root: HTMLElement) {
     canvas.style.visibility = offset >= 1 ? 'hidden' : 'visible';
     set('veil', 1 - progress(offset, 0.36, 0.7));
     set('cue', 1 - progress(p, 0.025, 0.17));
-    cue.hidden = p > 0.17;
+    cue.hidden = p > 0.17 || reduced.matches;
     const presence = mobile ? 1 : 1 - progress(p, 0.87, 1);
     set('presence', presence);
     pin.inert = !reduced.matches && presence < 0.2;

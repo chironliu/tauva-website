@@ -1,4 +1,15 @@
 @import "tailwindcss";
+@import "./components/header.css";
+@import "./pages/blog/blog.css";
+@import "./components/home/home.css";
+@import "./components/home/hero.css";
+@import "./components/home/architecture.css";
+@import "./pages/business/business.css";
+@import "./pages/business/inquiry.css";
+@import "./pages/business/enterprise.css";
+@import "./pages/business/partner.css";
+@import "./pages/mac/mac.css";
+@import "./pages/monitor/monitor.css";
 
 @theme {
   --font-sans: "Schibsted Grotesk", "PingFang HK", Arial, ui-sans-serif, system-ui, sans-serif;
@@ -94,6 +105,8 @@ button:not(:disabled), summary { cursor: pointer; }
 .tv-footer a:hover { color:#a6db4b; }
 .tv-legal { margin-top:56px; padding-top:24px; border-top:1px solid #ffffff21; display:flex; gap:24px; flex-wrap:wrap; font-size:13px; }
 .tv-legal span { margin-right:auto; }
+.tv-analytics { display:flex; align-items:baseline; gap:10px; max-width:85ch; margin-top:20px; font-size:14px; cursor:pointer; }
+.tv-analytics input { accent-color: #96d52c; flex:none; }
 @media(max-width:1080px) {
   .tv-foot-grid { grid-template-columns:1.5fr 1fr 1fr; }
   .tv-foot-grid>div:first-child { grid-column:1/-1; }
@@ -108,4 +121,16 @@ button:not(:disabled), summary { cursor: pointer; }
 @media(prefers-reduced-motion: reduce) {
   html { scroll-behavior:auto; }
   *,*::before,*::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+}
+
+/* Without scripting, route visitors to the public address instead of an inactive form. */
+a.mail-fallback { display:none; }
+@media (scripting:none) {
+  .tv-pause, .tv-cue, .tv-contact button, .tv-header button,
+  .biz a[href*="?apply="], a[href*="?inquiry=1"], .mac-rental button,
+  .blog-example button, .blog-calculator :is(.blog-fields, button) { display:none!important; }
+  .mac-rental .mac-choices { grid-template-columns:1fr; }
+  .mac-choices .mac-summary { display:block; padding:0; background:none; }
+  .mac-summary > div { display:none; }
+  a.mail-fallback { display:inline-flex; }
 }

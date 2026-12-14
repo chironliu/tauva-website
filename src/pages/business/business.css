@@ -88,11 +88,7 @@
   to { opacity: 1; transform: none; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .biz-copy > * { animation: biz-enter .55s ease .15s backwards; }
-  .biz-copy > p { animation-delay: .25s; }
-  .biz-copy > .biz-actions { animation-delay: .35s; }
-  .biz-reveal { opacity: 0; transform: translateY(24px); transition: opacity .55s, transform .55s; }
-  .biz-reveal:is(.is-visible, :focus-within) { opacity: 1; transform: none; }
+  .biz-reveal.is-visible { animation: biz-enter .45s ease; }
 }
 @media (max-width: 1024px) {
   .biz-width { width: calc(100% - 48px); }

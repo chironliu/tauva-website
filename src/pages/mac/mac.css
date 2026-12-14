@@ -140,8 +140,8 @@
 .mac-before h3 { font-size: 17px; margin-bottom: 8px; }
 .mac-before p { font-size: 14px; line-height: 1.9; }
 .mac-before > div { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-top: 14px; }
-.mac-before button { border-bottom: 1px solid; font-size: 14px; padding-block: 3px; }
-.mac-before button:hover, .mac-faq summary:hover { color: #456f00; }
+.mac-before :is(button,a) { border-bottom: 1px solid; font-size: 14px; padding-block: 3px; }
+.mac-before :is(button,a):hover, .mac-faq summary:hover { color: #456f00; }
 
 .mac-services { padding-bottom: 64px; }
 .mac-heading { text-align: center; margin-bottom: 28px; }

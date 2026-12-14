@@ -1,7 +1,7 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 import { ArrowRight } from 'lucide-react';
+import { contactEmail, useSite } from '../../i18n';
 import { animate, useInView, useReducedMotion } from 'motion/react';
-import './business.css';
 
 export type Pair = [string, string];
 export type Heading = [string, string, string];
@@ -28,11 +28,13 @@ export function HeroCopy({ title, description, primary, secondary }: {
   primary: Pair;
   secondary: Pair;
 }) {
+  const { t } = useSite();
   return (
     <div className="biz-copy">
       <h1>{title}</h1>
       <p>{description}</p>
       <div className="biz-actions">
+        <a className="biz-btn mail-fallback" href={'mailto:' + contactEmail}>{t('contact')}</a>
         <a className="biz-btn" href={primary[1]}>{primary[0]}</a>
         <a className="biz-btn biz-outline" href={secondary[1]}>
           <span>{secondary[0]}</span><ArrowRight size={18} aria-hidden />

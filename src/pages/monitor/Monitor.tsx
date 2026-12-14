@@ -3,7 +3,6 @@ import { CheckCheck, Clock3, Gauge, SquareCheck } from 'lucide-react';
 import { useSite } from '../../i18n';
 import { catalog } from './messages';
 import snapshot from './snapshot.json';
-import './monitor.css';
 
 const clock = new Intl.DateTimeFormat('sv-SE', {
   timeZone: 'Asia/Hong_Kong', year: 'numeric', month: '2-digit', day: '2-digit',

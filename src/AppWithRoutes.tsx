@@ -1,75 +1,66 @@
-import { lazy, Suspense, useLayoutEffect, useSyncExternalStore, type ComponentType } from 'react';
-import { currentRoute, useSite } from './i18n';
-import { localizedPath, type Page } from './i18n/routes';
-import { common } from './i18n/common';
+import { useLayoutEffect, type ComponentType } from 'react';
+import { useSite } from './i18n';
+import { type BlogPage, type Page } from './i18n/routes';
 import Header from './components/Header';
 import Footer from './components/Footer';
 
+export type SitePage = Exclude<Page, BlogPage>;
+
+// Both the static build and the browser load the same view. Keep client bundles per route.
 const routes = {
-  '': lazy(() => import('./App')),
-  enterprise: lazy(() => import('./pages/business/Enterprise.tsx')),
-  partner: lazy(() => import('./pages/business/Partner.tsx')),
-  monitor: lazy(() => import('./pages/monitor/Monitor.tsx')),
-  'mac-rental': lazy(() => import('./pages/mac/MacRental.tsx')),
-  finance: lazy(() => import('./pages/Finance')),
-  castdice: lazy(() => import('./components/CastdiceProduct')),
-  'castdice/privacy': lazy(() => import('./pages/CastdicePrivacy')),
-  'castdice/terms': lazy(() => import('./pages/CastdiceTerms')),
-  privacy: lazy(() => import('./pages/TauvaPrivacy')),
-  terms: lazy(() => import('./pages/TauvaTerms')),
-} satisfies Record<Page, ComponentType>;
+  '': () => import('./App'),
+  about: () => import('./pages/About'),
+  enterprise: () => import('./pages/business/Enterprise'),
+  partner: () => import('./pages/business/Partner'),
+  monitor: () => import('./pages/monitor/Monitor'),
+  'mac-rental': () => import('./pages/mac/MacRental'),
+  finance: () => import('./pages/Finance'),
+  castdice: () => import('./components/CastdiceProduct'),
+  'castdice/privacy': () => import('./pages/CastdicePrivacy'),
+  'castdice/terms': () => import('./pages/CastdiceTerms'),
+  privacy: () => import('./pages/TauvaPrivacy'),
+  terms: () => import('./pages/TauvaTerms'),
+} satisfies Record<SitePage, () => Promise<{ default: ComponentType }>>;
 
-function subscribe(change: () => void) {
-  window.addEventListener('hashchange', change);
-  return () => window.removeEventListener('hashchange', change);
+export async function loadView(page: SitePage) {
+  return (await routes[page]()).default;
 }
 
-// Restore anchors after the lazy route's DOM exists, including old hash-only links.
-function Anchor({ hash }: { hash: string }) {
-  useLayoutEffect(() => {
-    if (!hash) return;
-    const id = hash.slice(1);
-    const target = document.getElementById(id);
-    if (target) target.scrollIntoView({ behavior: 'instant' });
-    else if (id === 'home' || /^(\/)?(privacy|terms|castdice)/.test(id)) window.scrollTo(0, 0);
-  }, [hash]);
-  return null;
-}
+type Props = { page: SitePage | null; View: ComponentType | null };
 
-export default function AppWithRoutes() {
-  const hash = useSyncExternalStore(subscribe, () => location.hash);
+export default function AppWithRoutes({ page, View }: Props) {
   const { locale, t, href } = useSite();
-  const { page } = currentRoute();
-  const View = page === null ? null : routes[page];
   useLayoutEffect(() => {
-    document.documentElement.lang = locale;
-    document.title = 'Tauva Limited | ' + (page === null ? t('missing') : common[locale].title[page]);
-    if (page !== null) {
-      const canonical = document.querySelector<HTMLLinkElement>('link[rel=canonical]');
-      if (canonical) canonical.href = 'https://www.tauva.hk' + localizedPath(locale, '/' + page);
+    if (page === null) {
+      document.documentElement.lang = locale;
+      document.title = '404 | Tauva Limited';
+      document.querySelectorAll('link[rel=canonical], link[hreflang]').forEach(link => link.remove());
+      return;
     }
-  }, [locale, page, t]);
+    if (import.meta.env.DEV || locale !== document.documentElement.lang) {
+      let active = true;
+      void import('./i18n/metadata').then(({ updatePageHead }) => {
+        if (active) updatePageHead(page, locale);
+      });
+      return () => { active = false; };
+    }
+  }, [locale, page]);
+
+  useLayoutEffect(() => {
+    // Restore the initial fragment after loading the view in development or from an old link.
+    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
+  }, []);
+
   return (
     <>
       <Header page={page} />
       <main id="main" tabIndex={-1} className="tv-main">
-        <Suspense
-          fallback={
-            <div className="tv-message" role="status">
-              {t('loading')}
-            </div>
-          }
-        >
-          {View ? (
-            <View />
-          ) : (
-            <div className="tv-message">
-              <h1>404 · {t('missing')}</h1>
-              <a href={href('/')}>{t('home')}</a>
-            </div>
-          )}
-          <Anchor hash={hash} />
-        </Suspense>
+        {View ? <View /> : (
+          <div className="tv-message">
+            <h1>404 · {t('missing')}</h1>
+            <a href={href('/')}>{t('home')}</a>
+          </div>
+        )}
       </main>
       <Footer />
     </>

@@ -12,14 +12,14 @@
 ## 首屏产品照片
 
 - [Apple 香港商店 Mac mini 购买页](https://www.apple.com/hk/shop/buy-mac/mac-mini) 的产品摘要相册提供[原始 WebP 图像](https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/mac-mini-summary-select-202608?wid=5120&hei=3280&fmt=webp&qlt=90&.v=WGZIRWwyZDVQaHBkK2N1VVlsMFNpcVhYSEpZZncrY29LOUl0SnVNSWR6V3RQaHRXQmg1Smw1K0VETVJwK2N3R3lPWjFvdU5EZVdwUnRCZ2RHSDBFS2dDVGlhMWdQMUw4Q0cxZ0ZBVlNTUjk3elJuQlNOb1hBU2ZGc01uK0d5YTU&traceId=1)。Apple 将银色 Mac mini 的正面、背面与顶部放在同一张图中。
-- 直接保存为 `public/sites/mac/mac-mini.webp`。尺寸 5120 × 3280，文件大小 498,530 字节。页面直接加载本地静态文件，按原始宽高比展示完整图片。未生成、拼接、转码或重绘。
+- 直接保存为 `public/sites/mac/mac-mini.webp`。尺寸 5120 × 3280，文件大小 498,530 字节。页面按原始宽高比使用 480、960、1440 像素宽的本地 WebP 衍生版本。
 - 下载文件、本地页面返回的文件和生产构建副本的 SHA-256 均为 `4cdf9e0eaf04ebedf1528c2fd06a8381410548d3770574e4460ad4945a18cfb2`。
 
 ## 行为与业务边界
 
 首屏按钮定位至 `#rental-plans` 和 `#rental-process`。内容进入视口时从下方 20px 淡入，历时 560ms，服务卡片交错 80ms。每段只播放一次，遵循系统减少动态效果设置。单选套餐同步更新摘要、月租与两处咨询入口，常见问题每次展开一项。弹窗可使用关闭按钮、Esc 或点击遮罩关闭。
 
-两档人民币参考月租、韩国部署、Mac mini M6 和预计交付时间沿用参考页。上线前应由 Tauva 核实供应、订阅授权、定价、交付与售后政策。租用须知保留 11 个主题，使用流程保留 8 个步骤，具体退款和维修条件以 Tauva 订单为准。咨询弹窗生成包含所选套餐的电邮草稿，收件人为 `Contact@tauva.hk`。网页不会自动发送邮件、扣款或开通账号。
+2026-12-14 站点负责人确认 Mac mini 部署在越南、马来西亚、墨西哥和菲律宾。四地名称统一由 src/i18n/locations.ts 管理。两档人民币参考月租、Mac mini M6 和预计交付时间沿用参考页。上线前应由 Tauva 核实供应、订阅授权、定价、交付与售后政策。租用须知保留 11 个主题，使用流程保留 8 个步骤，具体退款和维修条件以 Tauva 订单为准。咨询弹窗生成包含所选套餐的电邮草稿，收件人为 `Contact@tauva.hk`。网页不会自动发送邮件、扣款或开通账号。
 
 ## 比对与复测
 

@@ -1,6 +1,7 @@
 import { useRef, useState, type FormEvent } from 'react';
 import { ArrowUpRight, Check, Copy, X } from 'lucide-react';
 import { contactEmail, useSite } from '../i18n';
+import { signal } from '../interactions';
 import { businessPages } from '../i18n/routes';
 import { useHome } from './home/messages';
 
@@ -35,6 +36,7 @@ export default function ContactSection() {
     ]
       .filter((line) => line !== null)
       .join('\r\n');
+    signal('mail_click');
     location.href =
       'mailto:' +
       contactEmail +

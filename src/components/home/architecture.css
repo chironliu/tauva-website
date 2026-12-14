@@ -1,8 +1,11 @@
 .tv-presence { width:min(92%,1420px); margin:auto; padding:64px 0 100px; display:grid; align-items:center; grid-template-columns: .7fr 1fr; gap:36px; }
-.tv-map { background:#0d1a14 url(/sites/home/asia.svg) center/cover; position:relative; aspect-ratio:1000/683; border-radius:10px; border:1px solid #374b3e; margin-bottom:20px; }
-.tv-map span { position:absolute; top:38.22%; left:51.2%; transform:translateY(-50%); display:flex; align-items:center; gap:8px; font-size:14px; color:#f2f8ef; }
-.tv-map span:before { content:''; width:7px; height:7px; margin-left:-3px; background:#dffeac; border-radius:50%; animation:tv-ripple 2.6s ease-out infinite; }
-@keyframes tv-ripple { from {box-shadow:0 0 0 1px #cdff9a9e;} to {box-shadow:0 0 0 17px #cdff9a00;} }
+.tv-location { min-width:0; container-type:inline-size; }
+.tv-map { display:block; width:100%; height:auto; background:#0c201a; border-radius:10px; border:1px solid #374b3e; margin-bottom:22px; color:#e0f6eb; }
+.tv-map [data-region=hk] { color:#c1ff69; }
+.tv-map text { fill:currentColor; stroke:#0d2119; stroke-width:9px; stroke-linejoin:round; paint-order:stroke; font:600 30px var(--font-sans); }
+@container (max-width:460px) { .tv-map text { font-size:38px; } }
+.tv-location a+strong { display:block; margin-top:18px; }
+.tv-location a svg { flex-shrink:0; }
 .tv-location strong { font-size:13px; text-transform:uppercase; letter-spacing:.14em; font-weight:500; }
 .tv-location a { display:flex; align-items:center; gap:8px; font-size:14px; margin:5px 0; color:#bdcbbd; text-decoration:underline; text-underline-offset:4px; }
 .tv-office { background:#1d382b; border-radius:12px; padding:clamp(24px,3.2vw,50px); }

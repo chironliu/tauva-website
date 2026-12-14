@@ -59,7 +59,7 @@ export default function Industries() {
   const [visible, show] = useState(false);
   const [chosen, choose] = useState<number | null>(null);
   const compactQuery = '(max-width:760px), (prefers-reduced-motion:reduce)';
-  const [compact, setCompact] = useState(() => matchMedia(compactQuery).matches);
+  const [compact, setCompact] = useState(true);
   const index = hover ?? step % sectors.length;
   useEffect(() => {
     function followCaseLink() {

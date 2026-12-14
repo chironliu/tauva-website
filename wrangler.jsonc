@@ -1,0 +1,11 @@
+{
+  // Preserve the existing Workers Builds target. Serve Vite's prerendered pages directly.
+  "name": "tauva-website",
+  "compatibility_date": "2026-12-08",
+  "observability": { "enabled": true },
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

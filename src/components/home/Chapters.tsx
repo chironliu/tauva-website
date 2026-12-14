@@ -62,7 +62,7 @@ export function Api() {
           </a>
           <div>
             <a className="tv-text-link" href={href('/monitor')}>
-              {t('monitor')}
+              {t('history')}
               <ArrowUpRight />
             </a>
             <a className="tv-text-link" href={href('/finance#terminal')}>

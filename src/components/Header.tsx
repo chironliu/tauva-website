@@ -2,8 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, ChevronDown, Globe2, Menu, X } from 'lucide-react';
 import { useSite, selectLanguage } from '../i18n';
 import { apiPlatform, navigationFor, type NavGroup, type NavLink } from '../i18n/navigation';
-import { locales, languageNames, type Page } from '../i18n/routes';
-import './header.css';
+import { isBlogPage, locales, languageNames, type Page } from '../i18n/routes';
 
 export function Wordmark() {
   const { href } = useSite();
@@ -81,7 +80,7 @@ function MobileNavigation({
   useLayoutEffect(() => {
     const menu = dialog.current!;
     menu.showModal();
-    const desktop = matchMedia('(min-width: 961px)');
+    const desktop = matchMedia('(min-width: 1041px)');
     const close = () => {
       if (desktop.matches) menu.close();
     };
@@ -134,6 +133,10 @@ function MobileNavigation({
                 <ArrowRight size={21} />
               </button>
             ))}
+            <a href={href('/blog')} aria-current={isBlogPage(page) ? 'page' : undefined}>
+              {t('blog')}
+              <ArrowRight size={21} />
+            </a>
             <a href={href(nav.company.path)}>
               {nav.company.title}
               <ArrowUpRight size={20} />
@@ -202,7 +205,7 @@ export default function Header({ page }: { page: Page | null }) {
         setOpen(null);
       }
     }
-    const narrow = matchMedia('(max-width: 960px)');
+    const narrow = matchMedia('(max-width: 1040px)');
     const reset = () => setOpen(null);
     document.addEventListener('pointerdown', outside);
     document.addEventListener('keydown', escape);
@@ -280,6 +283,14 @@ export default function Header({ page }: { page: Page | null }) {
               </div>
             </div>
           ))}
+          <a
+            href={href('/blog')}
+            aria-current={isBlogPage(page) ? 'page' : undefined}
+            onPointerEnter={() => hoverPanel(null)}
+            onFocus={() => setOpen(null)}
+          >
+            {t('blog')}
+          </a>
           <a
             href={href(nav.company.path)}
             onPointerEnter={(e) => {

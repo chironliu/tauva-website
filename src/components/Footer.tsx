@@ -1,6 +1,7 @@
 import { ArrowUpRight } from 'lucide-react';
 import { contactEmail, useSite } from '../i18n';
 import { businessPages } from '../i18n/routes';
+import AnalyticsChoice from './AnalyticsChoice';
 import { Wordmark } from './Header';
 
 export default function Footer() {
@@ -35,19 +36,21 @@ export default function Footer() {
         </div>
         <div>
           <h2>{t('company')}</h2>
-          <a href={href('/#approach')}>{t('approach')}</a>
+          <a href={href('/about')}>{t('approach')}</a>
+          <a href={href('/blog')}>{t('blog')}</a>
           <a href={href('/#contact')}>{t('contact')}</a>
           <a href={'mailto:' + contactEmail}>
             {contactEmail} <ArrowUpRight size={14} />
           </a>
-          <a href="https://www.tauva.hk/">www.tauva.hk</a>
+          <a href={href('/')}>www.tauva.hk</a>
         </div>
       </div>
       <div className="tv-legal">
-        <span>© {new Date().getFullYear()} Tauva Limited</span>
+        <span suppressHydrationWarning>© {new Date().getFullYear()} Tauva Limited</span>
         <a href={href('/privacy')}>{t('title.privacy')}</a>
         <a href={href('/terms')}>{t('title.terms')}</a>
       </div>
+      <AnalyticsChoice />
     </footer>
   );
 }

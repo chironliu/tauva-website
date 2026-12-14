@@ -7,12 +7,16 @@ test('all localized routes round-trip and override language preferences', () => 
   for (const locale of locales) {
     for (const page of pages) {
       const path = localizedPath(locale, '/' + page);
-      assert.deepEqual(readRoute(path + '/', '', 'en'), { page, locale });
+      assert.ok(path.endsWith('/') && !path.includes('//'));
+      assert.deepEqual(readRoute(path, '', 'en'), { page, locale });
+      assert.deepEqual(readRoute(path.slice(0, -1), '', 'en'), { page, locale });
       assert.ok(common[locale].title[page]);
     }
   }
-  assert.equal(localizedPath('zh-CN', '/enterprise?inquiry=1'), '/zh/enterprise?inquiry=1');
-  assert.equal(localizedPath('zh-HK', '/#contact'), '/zh-HK#contact');
+  assert.equal(localizedPath('zh-CN', '/enterprise?inquiry=1'), '/zh/enterprise/?inquiry=1');
+  assert.equal(localizedPath('zh-HK', '/#contact'), '/zh-HK/#contact');
+  assert.equal(localizedPath('en', '/partner/?apply=creator#form'), '/en/partner/?apply=creator#form');
+  assert.equal(localizedPath('en', '/finance#terminal'), '/en/finance/#terminal');
   assert.equal(readRoute('/zh_HK/mac-rental', '#rental-plans', 'en').locale, 'zh-HK');
   assert.equal(readRoute('/en/missing', '', 'zh-HK').page, null);
 });

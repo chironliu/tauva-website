@@ -2,14 +2,13 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowDown, ArrowUpRight, Pause, Play } from 'lucide-react';
 import { useSite, type Locale } from '../i18n';
 import { animateSequence } from './home/sequence';
-import './home/hero.css';
 
 const en = {
-  tagline: 'Full-stack AI infrastructure and solutions provider',
-  title: 'Dedicated to AI.\nBuilt around your workflows.',
-  intro: 'We help teams bring AI to the work they do every day.',
-  discuss: 'Discuss your workflow',
-  explore: 'Explore our capabilities',
+  tagline: 'Hong Kong · AI infrastructure',
+  title: 'AI model APIs for enterprise teams',
+  intro: 'Plan model access, estimate API costs and integrate AI into the tools your team uses.',
+  discuss: 'Enterprise API pricing',
+  explore: 'Remote Mac mini',
   scroll: 'Scroll to explore',
   pause: 'Pause video',
   play: 'Play video',
@@ -31,11 +30,11 @@ const en = {
 const copy: Record<Locale, typeof en> = {
   en,
   'zh-HK': {
-    tagline: '全棧 AI 基礎設施與解決方案提供商',
-    title: '專注 AI，\n從你的工作流程出發。',
-    intro: '讓人工智能融入團隊每天的實際工作。',
-    discuss: '與我們討論需求',
-    explore: '探索解決方案',
+    tagline: '香港 · AI 基礎設施',
+    title: '企業 AI 模型 API 接入與部署',
+    intro: 'Tauva 立足香港，協助團隊選擇模型、估算 API 費用，將 AI 接入現有業務系統。',
+    discuss: '企業 AI 採購',
+    explore: 'Mac mini 遙距租用',
     scroll: '向下探索',
     pause: '暫停影片',
     play: '播放影片',
@@ -52,11 +51,11 @@ const copy: Record<Locale, typeof en> = {
     next: '選擇第一個應用場景',
   },
   'zh-CN': {
-    tagline: '全栈 AI 基础设施与解决方案提供商',
-    title: '专注 AI，\n从你的工作流程出发。',
-    intro: '让人工智能融入团队每天的实际工作。',
-    discuss: '与我们讨论需求',
-    explore: '探索解决方案',
+    tagline: '香港 · AI 基础设施',
+    title: '企业 AI 模型 API 接入与部署',
+    intro: 'Tauva 立足香港，协助团队选择模型、估算 API 费用，将 AI 接入现有业务系统。',
+    discuss: '企业 AI 采购',
+    explore: 'Mac mini 远程租用',
     scroll: '向下探索',
     pause: '暂停视频',
     play: '播放视频',
@@ -74,12 +73,14 @@ const copy: Record<Locale, typeof en> = {
   },
 };
 
+const filmUrl = 'https://www.confluxfortune.com/media/cg_hk_bg.mp4';
+
 export default function Hero() {
-  const { locale } = useSite();
+  const { locale, href, t } = useSite();
   const c = copy[locale];
   const root = useRef<HTMLElement>(null);
   const video = useRef<HTMLVideoElement>(null);
-  const [paused, setPaused] = useState(matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const [paused, setPaused] = useState(true);
   const [error, setError] = useState(false);
   useEffect(() => {
     const media = video.current!;
@@ -89,15 +90,27 @@ export default function Hero() {
     }
     onMotion();
     motion.addEventListener('change', onMotion);
+    // Keep the poster and particle animation independent of the remote film.
+    // Load it only when a desktop visitor scrolls into the sequence or chooses Play.
+    function startFilm() {
+      if (media.src || motion.matches || !matchMedia('(min-width: 761px) and (min-height: 641px)').matches) return;
+      const { top, bottom } = root.current!.getBoundingClientRect();
+      if (top >= 0 || bottom < innerHeight) return;
+      media.src = filmUrl;
+      void media.play().catch(() => setPaused(true));
+    }
+    window.addEventListener('scroll', startFilm, { passive: true });
     const dispose = animateSequence(root.current!);
     return () => {
       dispose();
+      window.removeEventListener('scroll', startFilm);
       motion.removeEventListener('change', onMotion);
     };
   }, []);
   const toggleVideo = () => {
     const media = video.current!;
     if (!media.paused) return media.pause();
+    if (!media.src) media.src = filmUrl;
     if (error) {
       media.load();
       setError(false);
@@ -118,21 +131,15 @@ export default function Hero() {
           <canvas className="tv-echo tv-back" width="800" height="640" />
           <video
             ref={video}
-            poster="/sites/home/hk-poster.jpg"
-            autoPlay={!matchMedia('(prefers-reduced-motion: reduce)').matches}
+            poster="/sites/home/hk-poster.webp"
+            preload="none"
             loop
             muted
             playsInline
             onPause={() => setPaused(true)}
             onPlay={() => setPaused(false)}
             onError={() => setError(true)}
-          >
-            <source
-              src="https://www.confluxfortune.com/media/cg_hk_bg.mp4"
-              type="video/mp4"
-              onError={() => setError(true)}
-            />
-          </video>
+          />
           <canvas className="tv-echo tv-front" width="800" height="640" />
         </div>
         <div className="tv-word">
@@ -147,14 +154,15 @@ export default function Hero() {
           </h1>
           <p>{c.intro}</p>
           <div>
-            <a className="tv-link" href="#contact">
+            <a className="tv-link" href={href('/enterprise')}>
               {c.discuss}
               <ArrowUpRight />
             </a>
-            <a className="tv-link tv-outline" href="#approach">
+            <a className="tv-link tv-outline" href={href('/mac-rental')}>
               {c.explore}
               <ArrowUpRight />
             </a>
+            <a className="tv-text-link" href="#contact">{t('contact')} <ArrowUpRight /></a>
           </div>
         </header>
         <div className="tv-caption tv-first">
@@ -183,7 +191,7 @@ export default function Hero() {
           type="button"
           className="tv-cue"
           onClick={() =>
-            window.scrollTo({ top: root.current!.offsetTop + innerHeight * 1.25 - 68, behavior: 'smooth' })
+            window.scrollTo({ top: root.current!.offsetTop + innerHeight * 1.3 - 68, behavior: 'smooth' })
           }
         >
           {c.scroll}

@@ -39,9 +39,9 @@ export default function CastdiceProduct() {
             </span>
           </div>
 
-          <h2 className="text-5xl md:text-7xl font-bold tracking-tighter text-zinc-900 mb-6 drop-shadow-sm">
+          <h1 className="text-5xl md:text-7xl font-bold tracking-tighter text-zinc-900 mb-6 drop-shadow-sm">
             CastDice
-          </h2>
+          </h1>
           <p className="text-xl md:text-2xl text-zinc-500 max-w-2xl mx-auto mb-10 font-medium tracking-tight">
             {isZh 
               ? chinese('智能信用卡消費決策助手。', '智能信用卡消费决策助手。')
@@ -70,9 +70,9 @@ export default function CastdiceProduct() {
           <div className="md:col-span-8 group relative rounded-[2rem] bg-white shadow-[0_8px_40px_rgb(0,0,0,0.03)] ring-1 ring-zinc-100 overflow-hidden transition-all duration-500 hover:shadow-[0_20px_60px_rgb(0,0,0,0.06)]">
             <div className="p-10 md:p-12 h-full flex flex-col justify-between relative z-10">
               <div className="mb-12">
-                <h3 className="text-3xl font-bold text-zinc-900 tracking-tight mb-4">
+                <h2 className="text-3xl font-bold text-zinc-900 tracking-tight mb-4">
                   {isZh ? chinese('您的專屬消費大腦', '您的专属消费大脑') : 'Your Spending Brain'}
-                </h3>
+                </h2>
                 <p className="text-zinc-500 max-w-md leading-relaxed">
                   {isZh 
                     ? chinese('只需拍攝收據，AI 即可自動提取消費類別與金額，並為您推薦當前情境下回饋最高的信用卡。', '只需拍摄收据，AI 即可自动提取消费类别与金额，并为您推荐当前情境下回馈最高的信用卡。')
@@ -83,12 +83,12 @@ export default function CastdiceProduct() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-auto">
                 <div className="bg-zinc-50/80 rounded-2xl p-6 ring-1 ring-zinc-100 backdrop-blur-sm">
                   <Camera className="w-6 h-6 text-zinc-700 mb-4" />
-                  <h4 className="text-base font-bold text-zinc-900 mb-1">{isZh ? chinese('毫秒級收據識別', '毫秒级收据识别') : 'Instant Recognition'}</h4>
+                  <h3 className="text-base font-bold text-zinc-900 mb-1">{isZh ? chinese('毫秒級收據識別', '毫秒级收据识别') : 'Instant Recognition'}</h3>
                   <p className="text-sm text-zinc-500">{isZh ? chinese('基於端側 ML Kit，離線安全處理', '基于端侧 ML Kit，离线安全处理') : 'On-device ML Kit, offline & secure'}</p>
                 </div>
                 <div className="bg-[#76b900]/5 rounded-2xl p-6 ring-1 ring-[#76b900]/10 backdrop-blur-sm">
                   <BarChart3 className="w-6 h-6 text-[#76b900] mb-4" />
-                  <h4 className="text-base font-bold text-[#76b900] mb-1">{isZh ? chinese('回饋收益最大化', '回馈收益最大化') : 'Maximize Returns'}</h4>
+                  <h3 className="text-base font-bold text-[#76b900] mb-1">{isZh ? chinese('回饋收益最大化', '回馈收益最大化') : 'Maximize Returns'}</h3>
                   <p className="text-sm text-zinc-600">{isZh ? chinese('智能匹配數百張卡片權益', '智能匹配数百张卡片权益') : 'Smart matching with hundreds of card benefits'}</p>
                 </div>
               </div>
@@ -104,9 +104,9 @@ export default function CastdiceProduct() {
               <div className="w-16 h-16 bg-zinc-50 rounded-2xl flex items-center justify-center mx-auto mb-6 ring-1 ring-zinc-100">
                 <Lock className="w-8 h-8 text-zinc-800" />
               </div>
-              <h3 className="text-2xl font-bold text-zinc-900 mb-4 tracking-tight">
+              <h2 className="text-2xl font-bold text-zinc-900 mb-4 tracking-tight">
                 {isZh ? chinese('隱私與數據安全', '隐私与数据安全') : 'Privacy & Data Security'}
-              </h3>
+              </h2>
               <p className="text-zinc-500 text-sm leading-relaxed mb-8">
                 {isZh 
                   ? chinese('所有敏感消費數據與信用卡資訊均在本地採用 AES-256 加密存儲。我們無法讀取您的數據。', '所有敏感消费数据与信用卡资讯均在本地采用 AES-256 加密存储。我们无法读取您的数据。')

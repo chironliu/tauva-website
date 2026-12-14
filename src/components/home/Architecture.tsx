@@ -17,7 +17,8 @@ import {
 } from 'lucide-react';
 import { useSite } from '../../i18n';
 import { useHome } from './messages';
-import './architecture.css';
+import { PresenceMap } from './PresenceMap';
+import { macLocations } from '../../i18n/locations';
 
 function Flow({ d, index }: { d: string; index: number }) {
   return (
@@ -31,7 +32,7 @@ function Flow({ d, index }: { d: string; index: number }) {
 }
 
 export function Architecture() {
-  const { t } = useSite();
+  const { t, locale, href } = useSite();
   const m = useHome();
   const [active, change] = useState(0);
   const layers = [
@@ -48,17 +49,17 @@ export function Architecture() {
     <>
       <section className="tv-presence" id="approach">
         <div className="tv-location">
-          <div className="tv-map" role="img" aria-label={t('address')}>
-            <span>{m.location}</span>
-          </div>
+          <PresenceMap />
           <strong>{t('hq')}</strong>
           <a
             href="https://www.google.com/maps/search/?api=1&query=Nathan+Road%2C+Tsim+Sha+Tsui%2C+Kowloon%2C+Hong+Kong"
             target="_blank"
             rel="noreferrer"
           >
-            {t('address')} <ArrowUpRight size={15} />
+            {t('address')} <ArrowUpRight size={15} aria-hidden />
           </a>
+          <strong>{m.hosting}</strong>
+          <a href={href('/mac-rental')}>{macLocations(locale)} <ArrowUpRight size={15} aria-hidden /></a>
         </div>
         <div className="tv-office">
           <div>
