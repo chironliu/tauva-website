@@ -47,9 +47,16 @@ export default function AppWithRoutes({ page, View }: Props) {
   }, [locale, page]);
 
   useLayoutEffect(() => {
-    // Restore the initial fragment after loading the view in development or from an old link.
-    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
-  }, []);
+    const { hash } = location;
+    const target = hash && document.getElementById(hash.slice(1));
+    if (!target) return;
+    const restore = () => {
+      if (target.isConnected && location.hash === hash) target.scrollIntoView({ behavior: 'instant' });
+    };
+    // The home page replaces the static industry list with a shorter desktop carousel.
+    if (page === '') void document.fonts.ready.then(restore);
+    else restore();
+  }, [page]);
 
   return (
     <>

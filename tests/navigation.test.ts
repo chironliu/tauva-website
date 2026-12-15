@@ -3,7 +3,7 @@ import test from 'node:test';
 import { apiPlatform, navigationFor, sectorIndex } from '../src/i18n/navigation';
 import { locales, localizedPath, readRoute } from '../src/i18n/routes';
 
-test('the four navigation categories retain every existing header destination', () => {
+test('the header keeps the platform shortcut separate from the business menus', () => {
   for (const locale of locales) {
     const nav = navigationFor(locale);
     assert.deepEqual(
@@ -12,9 +12,18 @@ test('the four navigation categories retain every existing header destination', 
     );
     assert.equal(nav.company.path, '/#approach');
     assert.equal(apiPlatform, 'https://api.castrouter.net/');
+    assert.equal(nav.platform.path, apiPlatform);
+    assert.deepEqual(nav.groups[0].items.map(item => item.path), [
+      '/#assistants', '/finance', '/mac-rental', '/enterprise',
+    ]);
+    for (const group of nav.groups) {
+      assert.doesNotMatch(group.heading, /\bAPI\b/i);
+      assert.ok([group.overview, ...group.items, ...group.related].every(item => item.path !== apiPlatform));
+    }
     const items = [
       nav.company,
       nav.contact,
+      nav.platform,
       ...nav.groups.flatMap((g) => [g.overview, ...g.items, ...g.related]),
     ];
     const paths = new Set(items.map((i) => i.path));

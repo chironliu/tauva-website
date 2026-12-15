@@ -25,13 +25,12 @@ const en = {
   related: 'More from Tauva',
   solutionsTitle: 'AI for your team’s daily work.',
   industryTitle: 'How eight industries use AI.',
-  devTitle: 'One API for multiple models.',
+  devTitle: 'Developer tools and partnerships',
   project: 'How a project works',
   procure: 'Compare model access and plan your team’s usage.',
-  mac: 'Choose a remote Mac mini and a monthly plan.',
+  mac: 'Rent a dedicated Mac mini by the month and connect remotely.',
   assistant: 'Gemini Enterprise and Microsoft 365 Copilot.',
-  finance: 'Explore payments and financial infrastructure.',
-  access: 'Manage API keys and track usage.',
+  finance: 'Explore tools for financial reporting, risk analysis and strategy simulation.',
   monitor: 'Review sample results and response times.',
   terminal: 'Try out commands in the interactive terminal.',
   partner: 'Join as a developer or creator.',
@@ -57,20 +56,19 @@ const en = {
   ],
 };
 const hk: typeof en = {
-  platform: 'API平台',
+  platform: 'API 平台',
   industry: '產業',
   developers: '開發者',
   back: '返回',
   related: '更多服務',
   solutionsTitle: '讓 AI 融入團隊的日常工作。',
   industryTitle: '八個行業的 AI 應用。',
-  devTitle: '一個 API，\n連接多個模型。',
+  devTitle: '開發工具與合作計劃',
   project: '了解項目流程',
   procure: '比較模型方案，規劃團隊用量。',
-  mac: '選擇遙距 Mac mini 及月租計劃。',
+  mac: '按月租用專屬 Mac mini，從自己的電腦遙距連線。',
   assistant: 'Gemini Enterprise 與 Microsoft 365 Copilot。',
-  finance: '了解支付服務與金融基礎設施。',
-  access: '管理 API 密鑰及查看用量。',
+  finance: '了解財報分析、風險評估及策略模擬工具。',
   monitor: '查看模型測試結果與回應時間。',
   terminal: '在互動終端試用指令。',
   partner: '以開發者或創作者身份參與合作。',
@@ -87,20 +85,19 @@ const hk: typeof en = {
   ],
 };
 const cn: typeof en = {
-  platform: 'API平台',
+  platform: 'API 平台',
   industry: '产业',
   developers: '开发者',
   back: '返回',
   related: '更多服务',
   solutionsTitle: '让 AI 融入团队的日常工作。',
   industryTitle: '八个行业的 AI 应用。',
-  devTitle: '一个 API，\n连接多个模型。',
+  devTitle: '开发工具与合作计划',
   project: '了解项目流程',
   procure: '比较模型方案，规划团队用量。',
-  mac: '选择远程 Mac mini 和月租套餐。',
+  mac: '按月租用独享的 Mac mini，用自己的电脑远程连接。',
   assistant: 'Gemini Enterprise 与 Microsoft 365 Copilot。',
-  finance: '了解支付服务与金融基础设施。',
-  access: '管理 API 密钥和查看用量。',
+  finance: '了解财报分析、风险评估和策略模拟工具。',
   monitor: '查看模型测试结果与响应时间。',
   terminal: '在交互终端试用命令。',
   partner: '以开发者或创作者身份参与合作。',
@@ -121,12 +118,21 @@ export const navMessages = { en, 'zh-CN': cn, 'zh-HK': hk };
 const link = (title: string, path: string, description?: string) => ({ title, path, description });
 export type NavLink = ReturnType<typeof link>;
 
+export function relatedServices(locale: Locale) {
+  const t = common[locale];
+  const m = navMessages[locale];
+  return [
+    link(t.finance, '/finance', m.finance),
+    link(t['mac-rental'], '/mac-rental', m.mac),
+  ];
+}
+
 export function navigationFor(locale: Locale) {
   const t = common[locale];
   const m = navMessages[locale];
   const company = link(t.company, '/#approach');
   const contact = link(t.contact, '/#contact');
-  const platform = link(m.platform, apiPlatform, m.access);
+  const platform = link(m.platform, apiPlatform);
   const partner = link(t.partner, '/partner', m.partner);
   const groups = [
     {
@@ -135,13 +141,11 @@ export function navigationFor(locale: Locale) {
       heading: m.solutionsTitle,
       overview: link(m.project, '/#how-it-works'),
       items: [
-        link(t.enterprise, '/enterprise', m.procure),
-        link(t['mac-rental'], '/mac-rental', m.mac),
         link(t.assistants, '/#assistants', m.assistant),
-        link(t.finance, '/finance', m.finance),
+        ...relatedServices(locale),
+        link(t.enterprise, '/enterprise', m.procure),
       ],
       related: [
-        link(t.stack, '/#architecture'),
         link('CastDice', '/castdice'),
         link(t.approach, company.path),
       ],
@@ -158,9 +162,8 @@ export function navigationFor(locale: Locale) {
       id: 'developers',
       title: m.developers,
       heading: m.devTitle,
-      overview: link('Tauva API', '/#api'),
+      overview: link(t.stack, '/#architecture'),
       items: [
-        platform,
         link(t.monitor, '/monitor', m.monitor),
         link(t.terminal, '/finance#terminal', m.terminal),
         partner,

@@ -2,7 +2,7 @@ import type { Locale, Page } from './routes';
 
 const en = {
   title: {
-    '': 'Hong Kong AI infrastructure and enterprise APIs',
+    '': 'Enterprise AI and financial technology in Hong Kong',
     blog: 'AI API buying guides and remote Mac rentals',
     'blog/api-invoice-reconciliation': 'How to reconcile an AI API invoice with usage reports',
     'blog/remote-mac-mini-checklist': 'How to test a remote Mac mini before renting',
@@ -37,7 +37,7 @@ const en = {
   terminal: 'AI terminal',
   technology: 'Technology',
   hq: 'Hong Kong HQ',
-  assistants: 'AI for teams',
+  assistants: 'AI assistants',
   industries: 'Industries',
   approach: 'Our approach',
   stack: 'Product architecture',
@@ -56,7 +56,7 @@ const en = {
 };
 const hk: typeof en = {
   title: {
-    '': '香港企業 AI 基礎設施與模型 API 接入',
+    '': '香港企業 AI 應用與金融科技',
     blog: '企業 AI API 採購與 Mac 租用指南',
     'blog/api-invoice-reconciliation': 'AI API 月結對賬指南，如何核對用量與發票？',
     'blog/remote-mac-mini-checklist': '遙距租用 Mac mini，簽約前如何驗機？',
@@ -110,7 +110,7 @@ const hk: typeof en = {
 };
 const cn: typeof en = {
   title: {
-    '': '香港企业 AI 基础设施与模型 API 接入',
+    '': '香港企业 AI 应用与金融科技',
     blog: '企业 AI API 采购与 Mac 租用指南',
     'blog/api-invoice-reconciliation': 'AI API 月末对账指南，如何核对用量与发票？',
     'blog/remote-mac-mini-checklist': '远程租用 Mac mini，签约前如何验机？',

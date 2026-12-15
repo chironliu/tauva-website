@@ -1,3 +1,5 @@
+/* Let incoming fragments settle before enabling animated in-page navigation. */
+html:has(.tv-sequence:not([data-ready])) { scroll-behavior:auto; }
 .tv-sequence { height:390svh; position:relative; --scale:1; --veil:1; --depth:0; --word:1; --cue:1; margin-top:12px; }
 .tv-stage { position:sticky; top:80px; height:calc(100svh - 92px); min-height:450px; perspective:2200px; overflow:hidden; isolation:isolate; border-radius:9px; opacity:var(--presence,1); }
 .tv-film { position:absolute; inset:calc(var(--depth) * max(0px,(100% - 67vw)/2)) calc(var(--depth) * max(8%,(100% - 112svh + 115px)/2)); transform-style:preserve-3d; transform:translate(var(--pan),var(--lift)) scale(var(--scale)) rotateX(var(--pitch)) rotateY(var(--yaw)); background:linear-gradient(145deg,#13202a,#193135,#070f12); border-radius:10px; }
@@ -26,7 +28,7 @@
 .tv-intro .tv-text-link { padding:10px 14px; }
 .tv-intro>div { display:flex; flex-wrap:wrap; gap:12px; }
 .tv-caption.tv-first { left:21%; width:58%; bottom:4%; text-align:center; }
-.tv-first p:not(.tv-kicker) { max-width:56ch; margin:16px auto 0; }
+.tv-first p:not(.tv-kicker) { max-width:56ch; margin:16px auto 0; text-wrap:balance; }
 .tv-caption.tv-second,.tv-caption.tv-third { top:46%; transform:translateY(-50%); width:27%; max-width:480px; }
 .tv-second { left:5%; }
 .tv-third { right:5%; }

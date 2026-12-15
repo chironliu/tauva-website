@@ -1,11 +1,12 @@
 import { ArrowUpRight } from 'lucide-react';
 import { contactEmail, useSite } from '../i18n';
-import { businessPages } from '../i18n/routes';
+import { navigationFor } from '../i18n/navigation';
 import AnalyticsChoice from './AnalyticsChoice';
 import { Wordmark } from './Header';
 
 export default function Footer() {
-  const { t, href } = useSite();
+  const { locale, t, href } = useSite();
+  const [solutions, industries, developers] = navigationFor(locale).groups;
   return (
     <footer className="tv-footer">
       <div className="tv-foot-grid">
@@ -19,20 +20,17 @@ export default function Footer() {
           </p>
         </div>
         <div>
-          <h2>{t('services')}</h2>
-          {businessPages.map((page) => (
-            <a key={page} href={href('/' + page)}>
-              {t(page)}
-            </a>
+          <h2>{solutions.title}</h2>
+          {[industries.overview, ...solutions.items].map(item => (
+            <a key={item.path} href={href(item.path)}>{item.title}</a>
           ))}
+          <a href={href('/castdice')}>CastDice</a>
         </div>
         <div>
-          <h2>{t('products')}</h2>
-          <a href={href('/#architecture')}>{t('stack')}</a>
-          <a href={href('/#industries')}>{t('industries')}</a>
-          <a href={href('/finance')}>{t('finance')}</a>
-          <a href={href('/finance#terminal')}>{t('terminal')}</a>
-          <a href={href('/castdice')}>CastDice</a>
+          <h2>{developers.title}</h2>
+          {[developers.overview, ...developers.items].map(item => (
+            <a key={item.path} href={href(item.path)}>{item.title}</a>
+          ))}
         </div>
         <div>
           <h2>{t('company')}</h2>

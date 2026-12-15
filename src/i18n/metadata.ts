@@ -6,7 +6,7 @@ import { locales, pageUrl, siteOrigin, type Locale } from './routes';
 const descriptions = {
   'zh-HK': {
     about: `無界雲彗有限公司（Tauva Limited）總部位於香港，在${branchLocations('zh-HK')}開展業務並設有分公司。查看聯絡方式、採購指南的編採原則及更正渠道。`,
-    '': '無界雲彗有限公司（Tauva Limited）位於香港，協助企業評估 AI 模型、接入 API 及整合業務流程。查看採購步驟、估算用量，或比較 Mac mini 遙距租用方案。',
+    '': '無界雲彗有限公司（Tauva Limited）位於香港，協助企業部署 AI 助手及整合業務系統。探索八個行業的應用實例、金融科技方案、Mac mini 遙距租用服務及項目試行流程。',
     enterprise: '準備企業 AI 模型 API 報價所需的每月用量、繁忙時段 RPM 和 TPM。查看詢價示例、團隊權限、資料處理及發票安排，向 Tauva 索取接入方案。',
     partner: '了解 Tauva 的開發者與內容創作者合作方式，按專案或內容渠道選擇合適的申請入口，準備合作資料及聯絡方式。',
     monitor: '查看模型生成測試的歷史樣本、輸出速度、耗時及檢查方法。資料為指定時段的公開快照，實際可用模型及容量請另行查詢。',
@@ -20,7 +20,7 @@ const descriptions = {
   },
   'zh-CN': {
     about: `无界云彗有限公司（Tauva Limited）总部位于香港，在${branchLocations('zh-CN')}开展业务并设有分公司。查看联系方式、采购指南的编辑规范及更正渠道。`,
-    '': '无界云彗有限公司（Tauva Limited）位于香港，协助企业评估 AI 模型、接入 API 及整合业务流程。查看采购步骤、估算用量，或比较 Mac mini 远程租用方案。',
+    '': '无界云彗有限公司（Tauva Limited）位于香港，帮助企业部署 AI 助手、整合业务系统。了解八个行业的应用场景、金融科技方案、Mac mini 远程租用服务和项目试点流程。',
     enterprise: '准备企业 AI 模型 API 报价所需的每月用量、高峰时段 RPM 和 TPM。查看询价示例、团队权限、数据处理及开票安排，向 Tauva 获取接入方案。',
     partner: '了解 Tauva 的开发者与内容创作者合作方式，按项目或内容渠道选择合适的申请入口，准备合作资料和联系方式。',
     monitor: '查看模型生成测试的历史样本、输出速度、耗时和检查方法。数据为指定时段的公开快照，实际可用模型和容量请另行咨询。',
@@ -34,7 +34,7 @@ const descriptions = {
   },
   en: {
     about: `Tauva Limited has its headquarters in Hong Kong and branch offices in ${branchLocations('en')}. Find contact details and editorial standards.`,
-    '': 'Explore AI model integration, enterprise API procurement and remote Mac mini rental with Hong Kong-based Tauva Limited. Estimate costs and plan a deployment.',
+    '': 'Explore AI workflows in eight industries. See how Hong Kong-based Tauva Limited helps teams pilot AI assistants, evaluate fintech tools and rent remote Mac mini computers.',
     enterprise: 'Prepare a request for an AI API quote. Estimate monthly usage and peak RPM and TPM, review access and billing needs, and ask Tauva for a deployment plan.',
     partner: 'Compare developer and creator partnerships with Tauva, choose an application route and prepare your project or audience details.',
     monitor: 'Explore historical AI generation samples, output speed, timings and validation methods. Contact Tauva separately about current availability and limits.',

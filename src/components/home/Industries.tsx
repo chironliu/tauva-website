@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ArrowUpRight, X } from 'lucide-react';
 import { useSite } from '../../i18n';
-import { sectorIndex, sectors } from '../../i18n/navigation';
+import { navMessages, sectorIndex, sectors } from '../../i18n/navigation';
 import { useHome } from './messages';
 
 const image = (i: number, small = true) => '/sites/home/sectors/' + sectors[i] + (small ? '-sm' : '') + '.webp';
@@ -51,6 +51,7 @@ export function Details({
 }
 
 export default function Industries() {
+  const { locale } = useSite();
   const m = useHome();
   const section = useRef<HTMLElement>(null);
   const [step, move] = useState(0);
@@ -74,7 +75,7 @@ export default function Industries() {
     window.addEventListener('hashchange', followCaseLink);
     return () => window.removeEventListener('hashchange', followCaseLink);
   }, []);
-  useEffect(() => {
+  useLayoutEffect(() => {
     const observer = new IntersectionObserver(([entry]) => show(entry.isIntersecting));
     observer.observe(section.current!);
     const media = matchMedia(compactQuery);
@@ -95,16 +96,22 @@ export default function Industries() {
     <section id="industries" className="tv-band tv-industries" ref={section} data-compact={compact}>
       <div className="tv-orbit">
         <div className="tv-orbit-head">
-          <h2>
-            {m.industry}
-            <br />
-            <span>{m.sectors[index]}</span>
-          </h2>
-          <button className="tv-link" onClick={() => choose(index)}>
-            {m.explore}
-            <ArrowUpRight />
-          </button>
-          <p>{hover !== null && m.cases[index]}</p>
+          {compact ? (
+            <h2>{navMessages[locale].industryTitle}</h2>
+          ) : (
+            <>
+              <h2>
+                {m.industry}
+                <br />
+                <span>{m.sectors[index]}</span>
+              </h2>
+              <p>{m.cases[index]}</p>
+              <button className="tv-link" onClick={() => choose(index)}>
+                {m.explore}
+                <ArrowUpRight />
+              </button>
+            </>
+          )}
         </div>
         <ul aria-label={m.industry}>
           {Array.from({ length: compact ? 8 : 16 }, (_, i) => {

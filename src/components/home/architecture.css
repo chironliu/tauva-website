@@ -41,6 +41,13 @@
 .tv-tier:hover .tv-core:before,.tv-tier[aria-pressed=true] .tv-core:before,.tv-node[aria-pressed=true] i { border-color:#a6c895; box-shadow:0 0 48px #87d16a55; }
 .tv-caption-line { position:absolute; bottom:6px; width:100%; font-size:13px; color:#93a497; }
 .tv-legend { border-top:1px solid #263228; padding-top:14px; margin-top:10px; justify-content:space-around; }
+.tv-integration { border-top:1px solid #263228; margin-top:16px; font-size:14px; }
+.tv-integration summary { display:flex; align-items:center; justify-content:space-between; min-height:48px; margin-bottom:-10px; }
+.tv-integration summary::-webkit-details-marker { display:none; }
+.tv-integration[open] summary { margin-bottom:10px; }
+.tv-integration[open] summary svg { transform:rotate(180deg); }
+.tv-integration>div { display:flex; flex-wrap:wrap; gap:12px 28px; padding:20px 0 4px; }
+.tv-integration :is(summary,a):hover { color:#bcde8a; }
 .tv-api-diagram { background-image:repeating-linear-gradient(30deg,#ffffff04 0 1px,transparent 1px 24px),repeating-linear-gradient(-30deg,#ffffff04 0 1px,transparent 1px 24px); }
 .tv-nodes { width:min(100%,960px); height:450px; position:relative; margin:32px auto; }
 .tv-nodes .tv-wires { height:100%; }

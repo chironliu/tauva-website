@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, ChevronDown, Globe2, Menu, X } from 'lucide-react';
 import { useSite, selectLanguage } from '../i18n';
-import { apiPlatform, navigationFor, type NavGroup, type NavLink } from '../i18n/navigation';
+import { navigationFor, type NavGroup, type NavLink } from '../i18n/navigation';
 import { isBlogPage, locales, languageNames, type Page } from '../i18n/routes';
 
 export function Wordmark() {
@@ -20,13 +20,10 @@ type PanelId = NavGroup['id'];
 function MenuPanel({ group, page, related }: { group: NavGroup; page: Page | null; related: string }) {
   const { href } = useSite();
   function item(link: NavLink, describe = false) {
-    const external = link.path === apiPlatform;
     return (
       <a
         key={link.path}
-        href={external ? link.path : href(link.path)}
-        target={external ? '_blank' : undefined}
-        rel={external ? 'noopener noreferrer' : undefined}
+        href={href(link.path)}
         aria-current={link.path === '/' + page ? 'page' : undefined}
       >
         <span>
@@ -52,14 +49,6 @@ function MenuPanel({ group, page, related }: { group: NavGroup; page: Page | nul
         </div>
       )}
     </div>
-  );
-}
-
-function ApiButton({ label }: { label: string }) {
-  return (
-    <a href={apiPlatform} className="tv-api-link" target="_blank" rel="noopener noreferrer">
-      {label}
-    </a>
   );
 }
 
@@ -163,7 +152,6 @@ function MobileNavigation({
               ))}
             </select>
           </label>
-          <ApiButton label={nav.platform.title} />
           <a className="tv-contact-link" href={href(nav.contact.path)}>
             {t('contact')} <ArrowUpRight size={16} />
           </a>
@@ -339,7 +327,9 @@ export default function Header({ page }: { page: Page | null }) {
               ))}
             </div>
           </div>
-          <ApiButton label={nav.platform.title} />
+          <a href={nav.platform.path} className="tv-api-link" target="_blank" rel="noopener noreferrer">
+            {nav.platform.title}
+          </a>
           <a className="tv-contact-link" href={href(nav.contact.path)}>
             {nav.contact.title} <ArrowUpRight size={16} />
           </a>

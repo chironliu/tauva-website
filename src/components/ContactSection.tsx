@@ -2,7 +2,6 @@ import { useRef, useState, type FormEvent } from 'react';
 import { ArrowUpRight, Check, Copy, X } from 'lucide-react';
 import { contactEmail, useSite } from '../i18n';
 import { signal } from '../interactions';
-import { businessPages } from '../i18n/routes';
 import { useHome } from './home/messages';
 
 export default function ContactSection() {
@@ -92,7 +91,7 @@ export default function ContactSection() {
           <label>
             {m.subject}
             <select name="subject">
-              {(['ai', ...businessPages, 'finance', 'assistants'] as const).map((key) => (
+              {(['ai', 'assistants', 'finance', 'mac-rental', 'monitor', 'partner', 'enterprise'] as const).map((key) => (
                 <option key={key}>{t(key)}</option>
               ))}
             </select>

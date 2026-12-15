@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 import { build } from 'vite';
+import { apiPlatform } from '../src/i18n/navigation';
 import { articlePages, locales, pages, prefixes } from '../src/i18n/routes';
 
 test('production HTML, sitemap and permanent redirects agree on every public URL', async (t) => {
@@ -24,6 +25,30 @@ test('production HTML, sitemap and permanent redirects agree on every public URL
       'zh-CN': ['香港', '越南', '马来西亚', '墨西哥', '菲律宾', '巴西'],
     }[lang];
     const home = read(prefixes[lang] + '/index.html');
+    const hero = home.match(/<header class="tv-caption tv-intro">(.*?)<\/header>/s)![1];
+    assert.doesNotMatch(home.split('</head>')[0], /\bAPIs?\b/i, lang + ' homepage metadata');
+    const main = home.match(/<main\b[^>]*>(.*?)<\/main>/s)![1];
+    assert.doesNotMatch(main.replace(/<[^>]*>/g, ' '), /\bAPIs?\b/i, lang + ' initial homepage copy');
+    assert.doesNotMatch(hero, /\/enterprise\//);
+    assert.deepEqual([...hero.matchAll(/href="([^"]+)"/g)].map(m => m[1]), [
+      '#industries', '#assistants', '#contact',
+    ]);
+    assert.equal(home.split('href="' + apiPlatform + '"').length - 1, 1);
+    assert.ok(home.split('<main')[0].includes('href="' + apiPlatform + '"'));
+    const sections = [
+      'industries', 'assistants', 'how-it-works', 'approach', 'architecture', 'api', 'clients', 'contact',
+    ];
+    let last = -1;
+    for (const id of sections) {
+      const position = main.indexOf('id="' + id + '"');
+      assert.ok(position > last, lang + ' section order at ' + id);
+      last = position;
+    }
+    assert.match(main, /<details id="api"(?![^>]*\bopen\b)[^>]*><summary>/);
+    const services = main.slice(main.indexOf('id="assistants"'), main.indexOf('id="how-it-works"'));
+    for (const path of ['/finance/', '/mac-rental/']) {
+      assert.ok(services.includes('href="' + prefixes[lang] + path + '"'), lang + path);
+    }
     const map = home.match(/<svg class="tv-map"[^>]*>.*?<\/svg>/s)?.[0] ?? '';
     for (const label of locations) assert.ok(map.includes('>' + label + '</text>'), 'map label ' + label);
     assert.equal(map.match(/data-region=/g)?.length, 6);

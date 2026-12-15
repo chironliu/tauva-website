@@ -1,10 +1,11 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   ArrowUpRight,
   BookOpen,
   Boxes,
   Cable,
   Check,
+  ChevronDown,
   Cloud,
   Code2,
   Cpu,
@@ -42,7 +43,7 @@ export function Architecture() {
       outputs: ['Tauva Flow', 'Tauva Agent / Tools'],
       icons: [Code2, Smartphone, BookOpen, Network, Boxes],
     },
-    { name: 'Tauva Lab', inputs: ['Tauva API'], outputs: [m.models], icons: [Cable, Server] },
+    { name: 'Tauva Lab', inputs: [m.requests], outputs: [m.models], icons: [Cable, Server] },
     { name: 'Tauva Hub', inputs: [m.clouds], outputs: [m.dc], icons: [Cloud, Database] },
   ];
   return (
@@ -168,12 +169,40 @@ export function Architecture() {
           <span>◇　{m.hover}</span>
           <span>─ ● ─　{m.signals}</span>
         </div>
+        <IntegrationDetails />
       </section>
     </>
   );
 }
 
-export function ApiDiagram() {
+function IntegrationDetails() {
+  const { href, t } = useSite();
+  const m = useHome();
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    // Keep published #api links working without loading the diagram on a normal visit.
+    function followLink() {
+      if (location.hash === '#api') setOpen(true);
+    }
+    followLink();
+    window.addEventListener('hashchange', followLink);
+    return () => window.removeEventListener('hashchange', followLink);
+  }, []);
+  return (
+    <details id="api" className="tv-integration" open={open} onToggle={event => setOpen(event.currentTarget.open)}>
+      <summary>{m.integration}<ChevronDown size={18} aria-hidden /></summary>
+      {open && <ApiDiagram />}
+      <div>
+        <a href={href('/monitor')}>{t('monitor')}</a>
+        <a href={href('/finance#terminal')}>{t('terminal')}</a>
+        <a href={href('/enterprise')}>{t('enterprise')}</a>
+        <a href="#contact">{t('contact')}</a>
+      </div>
+    </details>
+  );
+}
+
+function ApiDiagram() {
   const m = useHome();
   const [focus, setFocus] = useState<number | null>(null);
   function part(i: number, children: React.ReactNode) {

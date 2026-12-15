@@ -1,18 +1,19 @@
 import { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { useSite } from '../../i18n';
+import { navMessages, relatedServices } from '../../i18n/navigation';
 import { useHome } from './messages';
-import { ApiDiagram } from './Architecture';
 import { Details } from './Industries';
 
 const assistants = ['Gemini Enterprise', 'Microsoft 365 Copilot'];
 
 export function Assistants() {
+  const { locale, href, t } = useSite();
   const m = useHome();
   const [tool, open] = useState<number | null>(null);
   return (
     <section id="assistants" className="tv-band tv-assistants">
-      <p className="tv-kicker">{m.ready}</p>
+      <p className="tv-kicker">{t('assistants')}</p>
       <h2>{m.readyTitle}</h2>
       <div className="tv-tools">
         {assistants.map((title, i) => (
@@ -32,51 +33,22 @@ export function Assistants() {
         ))}
       </div>
       <a className="tv-text-link" href="#how-it-works">
-        {m.start}
+        {navMessages[locale].project}
         <ArrowUpRight />
       </a>
+      <div className="tv-more-services">
+        <h3>{navMessages[locale].related}</h3>
+        {relatedServices(locale).map(service => (
+          <a key={service.path} href={href(service.path)}>
+            <strong>{service.title}</strong>
+            <ArrowUpRight size={20} aria-hidden />
+            <span>{service.description}</span>
+          </a>
+        ))}
+      </div>
       {tool !== null && (
         <Details title={assistants[tool]} body={m.toolDetail[tool]} dismiss={() => open(null)} />
       )}
-    </section>
-  );
-}
-
-export function Api() {
-  const { href, t } = useSite();
-  const m = useHome();
-  return (
-    <section className="tv-band tv-api" id="api">
-      <p className="tv-kicker">{m.dev}</p>
-      <div className="tv-api-copy">
-        <h2>
-          Tauva API
-          <br />
-          <span>{m.apiTitle}</span>
-        </h2>
-        <div>
-          <p>{m.apiText}</p>
-          <a href={href('/enterprise')} className="tv-link">
-            {m.access}
-            <ArrowUpRight />
-          </a>
-          <div>
-            <a className="tv-text-link" href={href('/monitor')}>
-              {t('history')}
-              <ArrowUpRight />
-            </a>
-            <a className="tv-text-link" href={href('/finance#terminal')}>
-              {m.sandbox}
-              <ArrowUpRight />
-            </a>
-            <a className="tv-text-link" href="#contact">
-              {m.docs}
-              <ArrowUpRight />
-            </a>
-          </div>
-        </div>
-      </div>
-      <ApiDiagram />
     </section>
   );
 }
