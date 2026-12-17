@@ -3,9 +3,14 @@ export type Locale = keyof typeof prefixes;
 export const defaultLocale: Locale = 'zh-HK';
 export const siteOrigin = 'https://www.tauva.hk';
 export const locales = Object.keys(prefixes) as Locale[];
+// Public language tags describe the script, while internal locale keys stay stable.
+export const alternates = [
+  ['zh-HK', 'zh-HK'], ['zh-Hans', 'zh-CN'], ['en', 'en'], ['x-default', defaultLocale],
+] as const;
 export const languageNames = { 'zh-CN': '简体中文', 'zh-HK': '繁體中文（香港）', en: 'English' };
 export const businessPages = ['enterprise', 'partner', 'monitor', 'mac-rental'] as const;
 export const articlePages = [
+  'blog/hong-kong-pdpo-ai', 'blog/gemini-vs-copilot',
   'blog/api-cost-calculator', 'blog/api-procurement-checklist', 'blog/api-invoice-reconciliation',
   'blog/api-rate-limits', 'blog/remote-mac-mini-checklist',
 ] as const;
@@ -43,8 +48,9 @@ export function pageUrl(locale: Locale, page: Page) {
 
 export function readRoute(path: string, hash: string, fallback: Locale) {
   const segments = path.split('/').filter(Boolean);
+  if (segments.at(-1) === 'index.html') segments.pop();
   const prefix = segments[0]?.replace('_', '-').toLowerCase();
-  const lang = locales.find((key) =>
+  const lang = prefix === 'zh-hans' ? 'zh-CN' : locales.find((key) =>
     [prefixes[key].slice(1).toLowerCase(), key.toLowerCase()].includes(prefix),
   );
   if (lang) segments.shift();

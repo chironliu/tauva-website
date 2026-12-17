@@ -40,6 +40,6 @@ done
 
 1. 线上前三个响应都应为 `301`（重建测试阶段为 `302`），Location 都是 `https://www.tauva.hk/zh-HK/enterprise/?inquiry=1`，查询参数只出现一次。最后一个响应应为 `200`，没有 Location。
 2. 仅限重建阶段，逐条 Edit，将状态改成 **301**，保存并再次执行。前三个应为 `301`，最后一个仍为 `200`。用无痕窗口打开上述地址，确认进入企业咨询页。
-3. 网站路径规范化部署后，访问 `/` 还可能有一次跳往 `/zh-HK/` 的 308，这是语言路径规则。博客上线后另测 `https://www.tauva.hk/zh-HK/blog/`、`/sitemap.xml` 和 `/robots.txt`。
+3. 网站路径规范化部署后，访问 `/` 还可能有一次跳往 `/zh-HK/` 的 301，这是语言路径规则。博客上线后另测 `https://www.tauva.hk/zh-HK/blog/`、`/sitemap.xml` 和 `/robots.txt`。
 
 若出现循环，在 Rules → Overview 暂时 Disable 新增的规则，用 curl 复查第二条的协议及已有跳转。若根域报解析或证书错误，回到第一步检查绑定状态。保留 www 和邮件配置。浏览器可能缓存 301，排查时以 curl 的首个响应为准。

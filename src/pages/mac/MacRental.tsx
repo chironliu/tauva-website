@@ -2,14 +2,11 @@ import { signal } from '../../interactions';
 import { useEffect, useRef, useState } from 'react';
 import { Mail, X } from 'lucide-react';
 import { contactEmail, useSite } from '../../i18n';
+import { plans } from './plans';
 import { catalog } from './messages';
 
 type Copy = typeof catalog.en;
 type Modal = 'terms' | 'guide' | 'enquire';
-const plans = [
-  { tier: 'Claude 5x', monthly: 2599 },
-  { tier: 'Claude 10x', monthly: 3499 },
-];
 type Plan = typeof plans[number];
 
 const icons = {
@@ -129,12 +126,26 @@ function RentalPlans({ copy, selected, choose, open }: PlanProps) {
           <button className="mac-button" onClick={() => open('enquire')}>{copy.enquire}</button>
         </aside>
       </div>
+      <table className="mac-comparison">
+        <caption>{copy.budget[0]}</caption>
+        <thead>
+          <tr><th scope="col">{copy.subscription}</th><th scope="col">{copy.price}</th><th scope="col">{copy.budget[1]}</th></tr>
+        </thead>
+        <tbody>{plans.map(plan => (
+          <tr key={plan.tier}>
+            <th scope="row">{plan.tier}</th>
+            <td>¥{plan.monthly.toLocaleString('en-US')}</td>
+            <td>¥{(3 * plan.monthly).toLocaleString('en-US')}</td>
+          </tr>
+        ))}</tbody>
+      </table>
       <div className="mac-before" data-mac-reveal>
         <h3>{copy.before[0]}</h3>
         <p>{copy.before[1]}</p>
         <div>
           <button onClick={() => open('terms')}>{copy.terms}</button>
           <button onClick={() => open('guide')}>{copy.guide}</button>
+          <a href={href('/#assistants')}>{t('products')}</a>
           <a href={href('/blog/remote-mac-mini-checklist')}>{t('title.blog/remote-mac-mini-checklist')}</a>
         </div>
       </div>
@@ -159,7 +170,7 @@ function RentalInfo({ copy, enquire }: { copy: Copy; enquire: () => void }) {
           ))}
         </div>
       </section>
-      <section className="mac-wrap mac-faq" data-mac-reveal>
+      <section id="faq" className="mac-wrap mac-faq" data-mac-reveal>
         <div>
           <h2>{copy.faq[0]}<br />{copy.faq[1]}<em>{copy.faq[2]}</em></h2>
           <p>{copy.faqIntro}</p>

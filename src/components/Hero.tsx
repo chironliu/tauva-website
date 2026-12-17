@@ -4,9 +4,9 @@ import { useSite, type Locale } from '../i18n';
 import { animateSequence } from './home/sequence';
 
 const en = {
-  tagline: 'Hong Kong · AI infrastructure',
-  title: 'Enterprise AI and fintech',
-  intro: 'Tauva brings AI into the tools teams use to check shipping documents and review flagged transactions.',
+  tagline: 'Hong Kong · Enterprise AI',
+  title: 'Enterprise AI integration',
+  intro: 'Tauva connects your office tools and business systems. Start with one task, such as checking a shipment against its manifest.',
   explore: 'Explore industries',
   scroll: 'Scroll to explore',
   pause: 'Pause video',
@@ -26,9 +26,9 @@ const en = {
 const copy: Record<Locale, typeof en> = {
   en,
   'zh-HK': {
-    tagline: '香港 · AI 基礎設施',
-    title: '企業 AI 應用與金融科技',
-    intro: '從核對貨運單據到覆核交易風險，Tauva 協助團隊在現有系統中使用 AI。',
+    tagline: '香港 · 企業 AI',
+    title: '企業 AI 落地與系統整合',
+    intro: 'Tauva 把 AI 接入辦公工具及業務系統。先選一項工作，例如核對貨運單據，試出能省下多少覆核時間。',
     explore: '查看行業應用',
     scroll: '向下探索',
     pause: '暫停影片',
@@ -46,9 +46,9 @@ const copy: Record<Locale, typeof en> = {
     next: '瀏覽八個行業',
   },
   'zh-CN': {
-    tagline: '香港 · AI 基础设施',
-    title: '企业 AI 应用与金融科技',
-    intro: '从核对货运单据到复核交易风险，Tauva 帮助团队在现有系统中使用 AI。',
+    tagline: '香港 · 企业 AI',
+    title: '企业 AI 落地与系统集成',
+    intro: 'Tauva 把 AI 接入办公工具和业务系统。先选一项工作，例如核对货运单据，测出能节省多少复核时间。',
     explore: '查看行业应用',
     scroll: '向下探索',
     pause: '暂停视频',
@@ -148,12 +148,12 @@ export default function Hero() {
           </h1>
           <p>{c.intro}</p>
           <div>
-            <a className="tv-link" href="#industries">
-              {c.explore}
+            <a className="tv-link" href="#assistants">
+              {t('products')}
               <ArrowDown />
             </a>
-            <a className="tv-link tv-outline" href="#assistants">
-              {t('assistants')}
+            <a className="tv-link tv-outline" href="#industries">
+              {c.explore}
               <ArrowDown />
             </a>
             <a className="tv-text-link" href="#contact">{t('contact')} <ArrowUpRight /></a>

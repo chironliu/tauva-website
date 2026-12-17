@@ -36,7 +36,7 @@ export default function TauvaTerms() {
               {isZh ? chinese('法律服務條款', '法律服务条款') : 'Terms of Service'}
             </h1>
             <p className="text-lg text-zinc-500 font-medium">
-              {isZh ? chinese('最後更新日期: 2026年7月21日', '最后更新日期: 2026年7月21日') : 'Last Updated: July 21, 2026'}
+              {isZh ? chinese('最後更新日期: 2026年12月18日', '最后更新日期: 2026年12月18日') : 'Last Updated: December 18, 2026'}
             </p>
           </div>
 
@@ -81,7 +81,7 @@ export default function TauvaTerms() {
                 <h2 className="text-2xl font-bold text-white mt-12 mb-6">{chinese("4. 服務中斷與免責聲明", "4. 服务中断与免责声明")}</h2>
                 <p className="mb-4 uppercase tracking-widest text-xs font-bold text-zinc-500">{chinese("按「現狀」提供", "按「现状」提供")}</p>
                 <p className="mb-4">
-                  {chinese("我們努力提供 99.99% 的高可用性，但服務按「現狀」提供。我們不對因不可抗力、第三方互聯網故障或硬件損壞導致的延遲或數據丟失承擔責任。", "我们努力提供 99.99% 的高可用性，但服务按「现状」提供。我们不对因不可抗力、第三方互联网故障或硬件损坏导致的延迟或数据丢失承担责任。")}
+                  {chinese("服務可用性指標以雙方簽署的服務級別協議為準。服務按「現狀」提供。我們不對因不可抗力、第三方互聯網故障或硬件損壞導致的延遲或數據丟失承擔責任。", "服务可用性指标以双方签署的服务级别协议为准。服务按「现状」提供。我们不对因不可抗力、第三方互联网故障或硬件损坏导致的延迟或数据丢失承担责任。")}
                 </p>
                 <p>
                   {chinese("在法律允許的最大範圍內，Tauva Limited 對因使用本公司計算結果或 API 造成的任何直接、間接或懲罰性損失（包括交易虧損、利潤損失）不承擔賠償責任。", "在法律允许的最大范围内，Tauva Limited 对因使用本公司计算结果或 API 造成的任何直接、间接或惩罚性损失（包括交易亏损、利润损失）不承担赔偿责任。")}
@@ -143,7 +143,7 @@ export default function TauvaTerms() {
                 <h2 className="text-2xl font-bold text-white mt-12 mb-6">4. Service Interruption & Disclaimer</h2>
                 <p className="mb-4 uppercase tracking-widest text-xs font-bold text-zinc-500">Provided "As Is"</p>
                 <p className="mb-4">
-                  While we strive for 99.99% high availability, the service is provided on an "As Is" basis. We are not liable for delays or data loss caused by force majeure, third-party internet failures, or hardware damage.
+                  Availability targets are set out in the signed service level agreement. The service is provided on an "As Is" basis. We are not liable for delays or data loss caused by force majeure, third-party internet failures, or hardware damage.
                 </p>
                 <p>
                   To the maximum extent permitted by law, Tauva Limited shall not be liable for any direct, indirect, or punitive damages (including trading losses or lost profits) arising from the use of our computing results or APIs.

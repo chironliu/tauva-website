@@ -12,7 +12,7 @@
 .blog h1, .blog h2 { line-height: 1.24; font-weight: 700; text-wrap: balance; letter-spacing: -.026em; }
 .blog:lang(en) :is(h1,h2) { letter-spacing: -.045em; line-height: 1.15; }
 .blog-heading { padding: clamp(44px, 5.1vw, 84px) 0 clamp(32px, 3.2vw, 52px); }
-.blog-heading h1:lang(zh) { word-break: keep-all; text-wrap: wrap; }
+.blog-heading h1:lang(zh) { word-break: normal; text-wrap: wrap; }
 .blog-heading h1 { font-size: clamp(34px, 4.6vw, 68px); }
 .blog-kicker, .blog-meta, .blog-link, .blog-crumb, .blog-sources, .blog-consult, .blog-example button {
   display: flex;
@@ -146,3 +146,5 @@
 }
 
 .blog :is(button, input):disabled { cursor: wait; opacity: .65; }
+
+#registration h2 span { display:inline-block; }

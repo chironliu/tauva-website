@@ -1,54 +1,42 @@
-import { useState } from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Cable, Monitor } from 'lucide-react';
 import { useSite } from '../../i18n';
-import { navMessages, relatedServices } from '../../i18n/navigation';
+import { navMessages } from '../../i18n/navigation';
 import { useHome } from './messages';
-import { Details } from './Industries';
+import { options } from './options';
 
-const assistants = ['Gemini Enterprise', 'Microsoft 365 Copilot'];
+const routes = ['/blog/gemini-vs-copilot#google', '/blog/gemini-vs-copilot#microsoft', '/enterprise', '/mac-rental'];
+const brands = ['gemini-enterprise', 'copilot-color'];
 
 export function Assistants() {
   const { locale, href, t } = useSite();
-  const m = useHome();
-  const [tool, open] = useState<number | null>(null);
+  const copy = options[locale];
   return (
     <section id="assistants" className="tv-band tv-assistants">
-      <p className="tv-kicker">{t('assistants')}</p>
-      <h2>{m.readyTitle}</h2>
-      <div className="tv-tools">
-        {assistants.map((title, i) => (
-          <button key={title} onClick={() => open(i)}>
-            <img
-              src={'/sites/home/brands/' + (i ? 'copilot-color' : 'gemini-enterprise') + '.svg'}
-              alt=""
-              width="64"
-              height="64"
-              loading="lazy"
-            />
-            <ArrowUpRight size={20} />
-            <small>{m.suites[i]}</small>
-            <strong>{title}</strong>
-            <span>{m.tools[i]}</span>
-          </button>
-        ))}
+      <h2>{copy.title}</h2>
+      <p className="ai-intro">{copy.intro}</p>
+      <table className="ai-options" aria-label={t('products')}>
+        <thead><tr>{copy.headers.map(h => <th scope="col" key={h}>{h}</th>)}</tr></thead>
+        <tbody>
+          {copy.rows.map(([name, task, check], index) => (
+            <tr key={name}>
+              <th scope="row">
+                <a href={href(routes[index])}>
+                  {index < 2 ? <img src={'/sites/home/brands/' + brands[index] + '.svg'} alt="" width="30" height="30" />
+                    : index === 2 ? <Cable aria-hidden /> : <Monitor aria-hidden />}
+                  {name}<ArrowUpRight size={17} aria-hidden />
+                </a>
+              </th>
+              <td>{task}</td>
+              <td>{check}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <div className="ai-guides">
+        <a href="#how-it-works">{navMessages[locale].project} <ArrowUpRight /></a>
+        <a href={href('/blog/gemini-vs-copilot')}>{t('title.blog/gemini-vs-copilot')} <ArrowUpRight /></a>
+        <a href={href('/blog/hong-kong-pdpo-ai')}>{t('title.blog/hong-kong-pdpo-ai')} <ArrowUpRight /></a>
       </div>
-      <a className="tv-text-link" href="#how-it-works">
-        {navMessages[locale].project}
-        <ArrowUpRight />
-      </a>
-      <div className="tv-more-services">
-        <h3>{navMessages[locale].related}</h3>
-        {relatedServices(locale).map(service => (
-          <a key={service.path} href={href(service.path)}>
-            <strong>{service.title}</strong>
-            <ArrowUpRight size={20} aria-hidden />
-            <span>{service.description}</span>
-          </a>
-        ))}
-      </div>
-      {tool !== null && (
-        <Details title={assistants[tool]} body={m.toolDetail[tool]} dismiss={() => open(null)} />
-      )}
     </section>
   );
 }
@@ -97,57 +85,19 @@ export function Delivery() {
   );
 }
 
-const logos: [string, string, number][] = [
-  ['huawei', 'Huawei', 66],
-  ['bytedance', 'ByteDance', 38],
-  ['tencent', 'Tencent', 40],
-  ['alibaba-cloud', 'Alibaba Cloud', 34],
-  ['google-color', 'Google', 46],
-  ['anker', 'Anker', 44],
-  ['microsoft-color', 'Microsoft', 41],
-  ['netease-games', 'NetEase Games', 57],
-  ['xtx', 'XTX', 60],
-  ['aws-color', 'AWS', 84],
-  ['insilico-medicine', 'Insilico Medicine', 54],
-  ['meta-color', 'Meta', 64],
-  ['telkom-indonesia', 'Telkom Indonesia', 63],
-  ['jt-express', 'J&T Express', 42],
-  ['gac', 'GAC', 65],
-  ['cr-land', 'CR Land', 52],
-  ['xbiome', 'XBiome', 63],
-  ['chervon', 'CHERVON', 42],
-  ['energy-monster', 'Energy Monster', 48],
-  ['country-garden', 'Country Garden', 63],
-  ['black-unique', 'Black Unique', 31],
-  ['yellow-symbol', 'Yellow Symbol', 64],
-  ['orange-symbol', 'Orange Symbol', 64],
-  ['pink-symbol', 'Pink Symbol', 65],
-];
-
-export function Partners() {
-  const m = useHome();
+export function Examples() {
+  const { locale, href } = useSite();
+  const copy = options[locale];
   return (
-    <section className="tv-band tv-partners" id="clients">
-      <p className="tv-kicker">{m.ecosystem}</p>
-      <h2>{m.trust}</h2>
-      <ul>
-        {logos.map(([file, name, h]) => {
-          const brand = file.endsWith('-color');
-          return (
-            <li key={file}>
-              <img
-                src={'/sites/home/' + (brand ? 'brands/' + file + '.svg' : 'logos/' + file + '.png')}
-                alt={name}
-                loading="lazy"
-                decoding="async"
-                style={{ height: h }}
-              />
-              {brand && file !== 'aws-color' && <span>{name}</span>}
-            </li>
-          );
-        })}
-      </ul>
-      <small>{m.note}</small>
+    <section className="tv-band ai-evidence" id="clients">
+      <h2>{copy.evidence}</h2>
+      {copy.observations.map(([title, text], i) => (
+        <a key={title} href={href(i ? '/blog/api-cost-calculator' : '/monitor')}>
+          <strong>{i ? 'US$63.36' : '49 / 50'}</strong>
+          <div><h3>{title}</h3><p>{text}</p></div>
+          <ArrowUpRight aria-hidden />
+        </a>
+      ))}
     </section>
   );
 }

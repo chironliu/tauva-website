@@ -105,7 +105,7 @@ export default function Enterprise() {
           </div>
         </Reveal>
       </section>
-      <section className="biz-width">
+      <section className="biz-width" id="faq">
         <Reveal className="ent-faq">
           <SectionTitle copy={copy.faq} />
           {copy.answers.map(([question, answer]) => (
@@ -114,6 +114,10 @@ export default function Enterprise() {
               <p>{answer}</p>
             </details>
           ))}
+          <div className="ai-guides">
+            <a href={href('/#how-it-works')}>{t('ai')}<ArrowUpRight /></a>
+            <a href={href('/blog/hong-kong-pdpo-ai')}>{t('title.blog/hong-kong-pdpo-ai')}<ArrowUpRight /></a>
+          </div>
           <a className="biz-btn" href={form}>{copy.consult}</a>
           <p className="ent-note">{intro} <a href={'mailto:' + contactEmail}>{contactEmail}</a></p>
         </Reveal>

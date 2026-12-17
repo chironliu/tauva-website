@@ -53,7 +53,7 @@
   .tv-actions,.tv-links { gap:17px; font-size:13px; }
   .tv-contact-link { padding-inline:14px; }
 }
-@media (max-width:1040px) {
+@media (max-width:1160px) {
   .tv-links { display:none; }
   .tv-header .tv-mobile-trigger { display:block; padding:8px; margin-right:-8px; }
 }

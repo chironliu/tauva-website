@@ -1,7 +1,9 @@
 @import "tailwindcss";
 @import "./components/header.css";
 @import "./pages/blog/blog.css";
+@import "./pages/finance.css";
 @import "./components/home/home.css";
+@import "./components/home/integration.css";
 @import "./components/home/hero.css";
 @import "./components/home/architecture.css";
 @import "./pages/business/business.css";
@@ -126,7 +128,7 @@ button:not(:disabled), summary { cursor: pointer; }
 /* Without scripting, route visitors to the public address instead of an inactive form. */
 a.mail-fallback { display:none; }
 @media (scripting:none) {
-  .tv-pause, .tv-cue, .tv-contact button, .tv-header button,
+  .review-lab input[type=range], .tv-pause, .tv-cue, .tv-contact button, .tv-header button,
   .biz a[href*="?apply="], a[href*="?inquiry=1"], .mac-rental button,
   .blog-example button, .blog-calculator :is(.blog-fields, button) { display:none!important; }
   .mac-rental .mac-choices { grid-template-columns:1fr; }

@@ -1,3 +1,4 @@
+import { registration } from '../i18n/organization';
 import { ArrowUpRight } from 'lucide-react';
 import { contactEmail, useSite } from '../i18n';
 import { navigationFor } from '../i18n/navigation';
@@ -6,7 +7,7 @@ import { Wordmark } from './Header';
 
 export default function Footer() {
   const { locale, t, href } = useSite();
-  const [solutions, industries, developers] = navigationFor(locale).groups;
+  const [solutions, industries, finance, developers] = navigationFor(locale).groups;
   return (
     <footer className="tv-footer">
       <div className="tv-foot-grid">
@@ -18,13 +19,21 @@ export default function Footer() {
             <br />
             {t('address')}
           </p>
+          <p>
+            {registration[locale].label}<br />
+            {registration[locale].address}<br />
+            {registration[locale].number} {registration.number}
+          </p>
         </div>
         <div>
           <h2>{solutions.title}</h2>
           {[industries.overview, ...solutions.items].map(item => (
             <a key={item.path} href={href(item.path)}>{item.title}</a>
           ))}
-          <a href={href('/castdice')}>CastDice</a>
+          <h2 className="mt-6">{finance.title}</h2>
+          {[finance.overview, ...finance.items].map(item => (
+            <a key={item.path} href={href(item.path)}>{item.title}</a>
+          ))}
         </div>
         <div>
           <h2>{developers.title}</h2>

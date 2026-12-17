@@ -69,7 +69,7 @@ function MobileNavigation({
   useLayoutEffect(() => {
     const menu = dialog.current!;
     menu.showModal();
-    const desktop = matchMedia('(min-width: 1041px)');
+    const desktop = matchMedia('(min-width: 1161px)');
     const close = () => {
       if (desktop.matches) menu.close();
     };
@@ -193,7 +193,7 @@ export default function Header({ page }: { page: Page | null }) {
         setOpen(null);
       }
     }
-    const narrow = matchMedia('(max-width: 1040px)');
+    const narrow = matchMedia('(max-width: 1160px)');
     const reset = () => setOpen(null);
     document.addEventListener('pointerdown', outside);
     document.addEventListener('keydown', escape);
@@ -247,7 +247,7 @@ export default function Header({ page }: { page: Page | null }) {
               <button
                 aria-expanded={open === group.id}
                 aria-controls={group.id + '-menu'}
-                data-current={[...group.items, ...group.related].some((link) => link.path === '/' + page)}
+                data-current={[group.overview, ...group.items, ...group.related].some((link) => link.path === '/' + page)}
                 onPointerEnter={(e) => {
                   if (e.pointerType === 'mouse') hoverPanel(group.id);
                 }}

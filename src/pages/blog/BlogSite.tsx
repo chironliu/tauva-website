@@ -121,6 +121,8 @@ function Post({ page }: { page: ArticlePage }) {
   const { topic, summary, sections } = posts[page].content[locale];
   const ui = labels[locale];
   const rental = page === 'blog/remote-mac-mini-checklist';
+  const integration = page === 'blog/hong-kong-pdpo-ai' || page === 'blog/gemini-vs-copilot';
+  const action = integration ? '/#contact' : rental ? '/mac-rental#rental-plans' : '/enterprise?inquiry=1';
   return (
     <>
       <article>
@@ -145,9 +147,9 @@ function Post({ page }: { page: ArticlePage }) {
           </nav>
           <div className="blog-prose">
             {sections.map(section => <Chapter key={section.id} section={section} copyLabel={rental ? ui.checklist : ui.copy} />)}
-            {!rental && <a className="blog-consult mail-fallback" href={'mailto:' + contactEmail}>{ui.consult}</a>}
-            <a className="blog-consult" href={href(rental ? '/mac-rental#rental-plans' : '/enterprise?inquiry=1')}>
-              {rental ? ui.rent : ui.consult} <ArrowUpRight size={20} aria-hidden />
+            {!rental && !integration && <a className="blog-consult mail-fallback" href={'mailto:' + contactEmail}>{ui.consult}</a>}
+            <a className="blog-consult" href={href(action)}>
+              {integration ? t('contact') : rental ? ui.rent : ui.consult} <ArrowUpRight size={20} aria-hidden />
             </a>
             <div className="blog-sources">
               <a href={href('/about#editorial')}>{ui.editorial}</a>

@@ -55,6 +55,7 @@ export const enterpriseCopy: Record<Locale, EnterpriseCopy> = {
     ],
     faq: ['企业采购', '常见问题', '需要技术选型建议、大额采购报价或私有化部署方案？与我们的团队讨论您的计划。'],
     answers: [
+      ['4 周 API 试点怎样验收？', '示例计划为第一周用 20 条去标识化请求建立基准，第二周验证项目密钥和读取权限，第三周记录高峰延迟、错误和实际用量，第四周交付费用对照表和回退清单。实际日期和验收阈值由双方确认。'],
       ['团队采购有哪些专属支持？', '可根据调用规模评估并发需求、团队权限、结算方式与技术支持范围，并写入采购方案。'],
       ['如何开具企业发票？', '请在询价时说明开票地区、发票类型与抬头要求，商务团队将在签约前确认可提供的票据及出具时间。'],
       ['什么是对公转账？需要签署合同吗？', '对公转账是企业账户之间的付款。采购合同会列明收款主体、付款周期与服务范围，付款前请核对合同信息。'],
@@ -96,6 +97,7 @@ export const enterpriseCopy: Record<Locale, EnterpriseCopy> = {
     ],
     faq: ['企業採購', '常見問題', '需要技術選型建議、大額採購報價或私有化部署方案？歡迎與我們的團隊商討您的計劃。'],
     answers: [
+      ['4 週 API 試行如何驗收？', '示例計劃為首週以 20 筆已去識別的請求建立基準，第二週驗證項目密鑰及讀取權限，第三週記錄高峰延遲、錯誤及實際用量，第四週交付費用對照表及還原清單。實際日期及驗收門檻由雙方確認。'],
       ['團隊採購有哪些專屬支援？', '我們可按使用規模評估並發需求、團隊權限、結算方式及技術支援範圍，並列入採購方案。'],
       ['如何取得企業發票？', '請於查詢報價時說明發票地區、類別及抬頭要求，商務團隊會在簽約前確認可提供的單據及簽發時間。'],
       ['甚麼是公司轉帳？需要簽訂合約嗎？', '公司轉帳指公司銀行帳戶之間的付款。採購合約會列明收款機構、付款週期及服務範圍，付款前請核對合約資料。'],
@@ -137,6 +139,7 @@ export const enterpriseCopy: Record<Locale, EnterpriseCopy> = {
     ],
     faq: ['Enterprise procurement ', 'FAQ', 'Talk to us about model selection, volume pricing or private deployment.'],
     answers: [
+      ['How would a four-week API pilot work?', 'In this example, baseline 20 de-identified requests in week one. Verify project keys and read permissions in week two. Record peak latency, errors and usage in week three. Deliver a cost comparison and rollback checklist in week four. Agree dates and acceptance criteria for each project.'],
       ['What support is available for teams?', 'We can evaluate concurrency, permissions, billing and technical support for your workload and include them in the proposal.'],
       ['How do we get a company invoice?', 'Tell us the billing region, invoice type and legal name you need. We will confirm document availability and timing before you sign.'],
       ['How do bank transfers and contracts work?', 'A corporate transfer moves funds between business bank accounts. Check the recipient, payment schedule and scope of service in the agreement before paying.'],

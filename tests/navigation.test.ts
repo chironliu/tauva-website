@@ -8,14 +8,16 @@ test('the header keeps the platform shortcut separate from the business menus', 
     const nav = navigationFor(locale);
     assert.deepEqual(
       nav.groups.map((g) => g.id),
-      ['solutions', 'industries', 'developers'],
+      ['solutions', 'industries', 'finance', 'developers'],
     );
     assert.equal(nav.company.path, '/#approach');
     assert.equal(apiPlatform, 'https://api.castrouter.net/');
     assert.equal(nav.platform.path, apiPlatform);
     assert.deepEqual(nav.groups[0].items.map(item => item.path), [
-      '/#assistants', '/finance', '/mac-rental', '/enterprise',
+      '/#assistants', '/enterprise', '/mac-rental',
     ]);
+    assert.deepEqual(nav.groups[2].items.map(item => item.path), ['/castdice', '/finance#terminal']);
+    assert.ok(!nav.groups[0].related.some(item => item.path.includes('castdice')));
     for (const group of nav.groups) {
       assert.doesNotMatch(group.heading, /\bAPI\b/i);
       assert.ok([group.overview, ...group.items, ...group.related].every(item => item.path !== apiPlatform));

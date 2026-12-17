@@ -33,3 +33,14 @@ test('published hash routes remain available', () => {
   assert.equal(readRoute('/zh', '#contact', 'en').page, '');
   assert.equal(readRoute('/zh/partner', '#contact', 'en').page, 'partner');
 });
+
+test('index file and legacy script aliases resolve to the canonical document', () => {
+  for (const page of pages) {
+    for (const locale of locales) {
+      const path = localizedPath(locale, '/' + page);
+      assert.deepEqual(readRoute(path + 'index.html', '', 'en'), { page, locale });
+    }
+  }
+  assert.deepEqual(readRoute('/zh-Hans/finance/', '', 'en'), { locale: 'zh-CN', page: 'finance' });
+  assert.equal(readRoute('/missing/index.html', '', 'en').page, null);
+});

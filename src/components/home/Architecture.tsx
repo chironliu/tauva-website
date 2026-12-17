@@ -194,7 +194,7 @@ function IntegrationDetails() {
       {open && <ApiDiagram />}
       <div>
         <a href={href('/monitor')}>{t('monitor')}</a>
-        <a href={href('/finance#terminal')}>{t('terminal')}</a>
+        <a href={href('/mac-rental')}>{t('mac-rental')}</a>
         <a href={href('/enterprise')}>{t('enterprise')}</a>
         <a href="#contact">{t('contact')}</a>
       </div>

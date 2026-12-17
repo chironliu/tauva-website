@@ -36,7 +36,7 @@ export default function CastdicePrivacy() {
               {isZh ? chinese('私隱政策', '隐私政策') : 'Privacy Policy'}
             </h1>
             <p className="text-lg text-zinc-500 font-medium">
-              {isZh ? chinese('最後更新日期: 2026年7月21日', '最后更新日期: 2026年7月21日') : 'Last Updated: July 21, 2026'}
+              {isZh ? chinese('最後更新日期: 2026年12月18日', '最后更新日期: 2026年12月18日') : 'Last Updated: December 18, 2026'}
             </p>
           </div>
 
@@ -86,7 +86,7 @@ export default function CastdicePrivacy() {
                   {chinese("CastDice 採用「隱私設計 (Privacy by Design)」架構。我們不依賴雲端服務器存儲您的核心敏感數據。", "CastDice 采用「隐私设计 (Privacy by Design)」架构。我们不依赖云端服务器存储您的核心敏感数据。")}
                 </p>
                 <ul className="list-disc pl-6 space-y-2 mb-4">
-                  <li><strong>本地加密：</strong> {chinese("所有信用卡偏好及消費記錄均採用 AES-256 加密標準存儲在您的 iOS / Android 設備本地。", "所有信用卡偏好及消费记录均采用 AES-256 加密标准存储在您的 iOS / Android 设备本地。")}</li>
+                  <li><strong>{chinese("裝置保護", "设备保护")}</strong> {chinese("請開啟裝置鎖並檢查備份設定，以保護本機的卡片偏好及消費紀錄。", "请开启设备锁并检查备份设置，保护本机的卡片偏好和消费记录。")}</li>
                   <li><strong>{chinese("離線處理：", "离线处理：")}</strong> {chinese("收據圖像的 OCR 識別完全基於端側 (On-device) 機器學習模型，照片不會上傳至任何外部服務器。", "收据图像的 OCR 识别完全基于端侧 (On-device) 机器学习模型，照片不会上传至任何外部服务器。")}</li>
                   <li><strong>{chinese("無雲端備份：", "无云端备份：")}</strong> {chinese("除非您主動使用系統級別的備份功能（如 iCloud/Google Drive），否則我們不會自動將數據同步至雲端。", "除非您主动使用系统级别的备份功能（如 iCloud/Google Drive），否则我们不会自动将数据同步至云端。")}</li>
                 </ul>
@@ -157,7 +157,7 @@ export default function CastdicePrivacy() {
                   CastDice adopts a "Privacy by Design" architecture. We do not rely on cloud servers to store your core sensitive data.
                 </p>
                 <ul className="list-disc pl-6 space-y-2 mb-4">
-                  <li><strong>Local Encryption:</strong> All card preferences and spending records are stored locally on your iOS/Android device using AES-256 encryption.</li>
+                  <li><strong>Device protection</strong> Enable a device lock and review your backup settings to protect locally stored card preferences and spending records.</li>
                   <li><strong>Offline Processing:</strong> Receipt OCR recognition is entirely based on on-device machine learning models. Photos are never uploaded to external servers.</li>
                   <li><strong>No Cloud Backup:</strong> Unless you actively use system-level backups (e.g., iCloud/Google Drive), we do not automatically sync data to the cloud.</li>
                 </ul>

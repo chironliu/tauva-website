@@ -1,3 +1,4 @@
+import { rentRange } from './plans';
 import type { Locale } from '../../i18n';
 
 type Entry = [title: string, body: string];
@@ -25,6 +26,7 @@ interface RentalCopy {
   network: string;
   deployment: string;
   price: string;
+  budget: Entry;
   enquire: string;
   before: Entry;
   terms: string;
@@ -73,6 +75,7 @@ const cn: RentalCopy = {
   network: '部署与网络',
   deployment: '当地宽带，地区按订单确认',
   price: '参考月租（人民币）',
+  budget: ['按当前月租估算，续租前请确认价格', '3 个月预算'],
   enquire: '咨询此套餐',
   before: ['下单前，请先了解', '账号仅限本人在配套 Mac 上使用，不支持拆分租用、转租、共享或 API 中转。Claude 的使用资格、额度和账号状态由 Anthropic 决定。设备配置、报价、交付时间及售后安排以 Tauva 与你确认的订单为准。'],
   terms: '阅读完整租用须知',
@@ -88,6 +91,7 @@ const cn: RentalCopy = {
   faq: ['设备、账号与租用', '常见', '问题'],
   faqIntro: '先了解设备连接、账号使用与到期安排，再确认适合自己的套餐。',
   questions: [
+    ['在香港使用，每月预算和延迟怎样估计？', '两档参考月租为人民币 ' + rentRange + ' 元，确认订单并付款后预计 1–2 天部署。延迟取决于实际线路和设备地点。建议在办公网络的上午和晚高峰各试连 15 分钟，记录输入响应、画面停顿和重连时间，再决定是否租用。'],
     ['需要把 Mac mini 寄到我这里吗？', '不需要。设备留在订单确认的部署地，你通过自己的电脑远程连接。交付时会提供连接方式和使用说明，远程桌面的流畅度也受本地网络影响。'],
     ['可以只租设备，或只租 Claude 账号吗？', '两档套餐都包含设备和订阅，租用及续租均不拆分。账号仅限本人在配套 Mac 上使用，请勿自行修改账号、安全或付款设置。'],
     ['账号受限或封禁后，如何处理？', '请联系 Tauva 核对订阅与交付情况。第三方平台的限制与申诉由该平台决定，补救或售后安排按订单处理，详见租用须知第五条。'],
@@ -160,6 +164,7 @@ const hk: RentalCopy = {
   network: '部署與網絡',
   deployment: '當地寬頻，地區按訂單確認',
   price: '參考月租（人民幣）',
+  budget: ['按現時月租估算，續租前請確認價格', '3 個月預算'],
   enquire: '查詢此套餐',
   before: ['下單前，請先了解', '帳戶僅限本人在配套 Mac 上使用，不可分拆租用、轉租、共用或作 API 中轉。Claude 的使用資格、額度和帳戶狀態由 Anthropic 決定。裝置配置、報價、交付時間及售後安排以 Tauva 與你確認的訂單為準。'],
   terms: '閱讀完整租用須知',
@@ -175,6 +180,7 @@ const hk: RentalCopy = {
   faq: ['裝置、帳戶與租用', '常見', '問題'],
   faqIntro: '先了解裝置連線、帳戶使用與到期安排，再確認適合自己的套餐。',
   questions: [
+    ['在香港使用，怎樣估算月租和延遲？', '兩個方案的參考月租為人民幣 ' + rentRange + ' 元，確認訂單並付款後預計 1–2 天部署。延遲視乎實際線路及裝置地點。建議透過辦公室網絡在上午及傍晚繁忙時間各試連 15 分鐘，記下輸入反應、畫面停頓及重新連線時間，再決定是否租用。'],
     ['需要把 Mac mini 寄給我嗎？', '毋須寄送。裝置留在訂單確認的部署地，你可透過自己的電腦遙距連線。交付時會提供連線方式及使用說明，遙距桌面的流暢度亦受本地網絡影響。'],
     ['可以只租裝置或只租 Claude 帳戶嗎？', '兩款套餐均包括裝置及訂閱，租用及續租恕不分拆。帳戶僅限本人在配套 Mac 上使用，請勿自行更改帳戶、安全或付款設定。'],
     ['帳戶受限或停用後如何處理？', '請聯絡 Tauva 核對訂閱及交付情況。第三方平台的限制與申訴由該平台決定，補救或售後安排按訂單處理，詳見租用須知第五條。'],
@@ -247,6 +253,7 @@ const en: RentalCopy = {
   network: 'Network',
   deployment: 'Local broadband at the agreed site',
   price: 'Est. rent (CNY)',
+  budget: ['Budget at the current monthly rate. Confirm pricing before renewal.', '3-month estimate'],
   enquire: 'Ask about this plan',
   before: ['Before you order', 'Use the account only on your assigned Mac. The plan cannot be split, sublet, shared or used as an API relay. Anthropic determines Claude eligibility, usage limits and account status. Confirm specifications, pricing, delivery and support with Tauva before ordering.'],
   terms: 'Read rental terms',
@@ -262,6 +269,7 @@ const en: RentalCopy = {
   faq: ['Hardware, accounts and rentals', 'Common ', 'questions'],
   faqIntro: 'Check how to connect, use your subscription and prepare for the end of your rental.',
   questions: [
+    ['What should I budget and how do I test latency from Hong Kong?', 'Indicative monthly rent is CNY ' + rentRange + '. Allow an estimated 1–2 days for setup after confirmation and payment. Latency depends on the route and host location. Try 15 minutes on your office network in the morning and again at the evening peak. Record typing response, pauses and reconnection time.'],
     ['Will you ship the Mac mini to me?', 'No. Your Mac stays at the agreed site. We provide instructions to connect remotely from your computer. Performance also depends on your local network.'],
     ['Can I rent just the Mac or the Claude account?', 'The Mac and subscription are rented and renewed together. Use the account only on your assigned Mac. Leave account, security and payment settings unchanged.'],
     ['What if the account is restricted or suspended?', 'Contact Tauva to check the subscription against your order. The platform decides restrictions and appeals. Support follows your order terms. See section 5 of the rental terms.'],

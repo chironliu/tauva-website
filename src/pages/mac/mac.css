@@ -268,3 +268,9 @@ html:has(.mac-dialog[open]) { overflow: hidden; }
 @media (forced-colors: active) {
   .mac-choices input { appearance: auto; }
 }
+
+.mac-comparison { width:100%; text-align:left; margin-top:36px; font-size:clamp(14px,1.2vw,17px); font-variant-numeric:tabular-nums; }
+.mac-comparison caption { text-align:left; font-size:17px; font-weight:600; margin-bottom:12px; }
+.mac-comparison :is(th,td) { padding:14px 6px; border-bottom:1px solid #dae3d8; }
+.mac-comparison thead { color:#465540; }
+.mac-comparison tr :last-child { text-align:right; }

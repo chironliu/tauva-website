@@ -1,6 +1,7 @@
 import Hero from './components/Hero';
 import { Architecture } from './components/home/Architecture';
-import { Assistants, Delivery, Partners } from './components/home/Chapters';
+import { Questions } from './components/Questions';
+import { Assistants, Delivery, Examples } from './components/home/Chapters';
 import Industries from './components/home/Industries';
 import ContactSection from './components/ContactSection';
 
@@ -8,11 +9,12 @@ export default function App() {
   return (
     <div className="tv-home">
       <Hero />
-      <Industries />
       <Assistants />
+      <Industries />
       <Delivery />
+      <Examples />
       <Architecture />
-      <Partners />
+      <Questions page="" />
       <ContactSection />
     </div>
   );

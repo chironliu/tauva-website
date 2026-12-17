@@ -1,11 +1,23 @@
-import { useRef, useState, type FormEvent } from 'react';
+import { Draft, draftCopy } from './EmailDraft';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { ArrowUpRight, Check, Copy, X } from 'lucide-react';
 import { contactEmail, useSite } from '../i18n';
 import { signal } from '../interactions';
 import { useHome } from './home/messages';
 
 export default function ContactSection() {
-  const { t } = useSite();
+  const { t, locale, href } = useSite();
+  const copyText = draftCopy[locale];
+  const [preview, setPreview] = useState<{ body: string; subject: string } | null>(null);
+  const result = useRef<HTMLDivElement>(null);
+  const started = useRef(false);
+  useEffect(() => { setPreview(null); }, [locale]);
+  useEffect(() => {
+    if (preview) {
+      result.current?.focus({ preventScroll: true });
+      result.current?.scrollIntoView({ block: 'nearest' });
+    }
+  }, [preview]);
   const m = useHome();
   const dialog = useRef<HTMLDialogElement>(null);
   const [status, setStatus] = useState<'copied' | 'failed' | null>(null);
@@ -35,14 +47,8 @@ export default function ContactSection() {
     ]
       .filter((line) => line !== null)
       .join('\r\n');
-    signal('mail_click');
-    location.href =
-      'mailto:' +
-      contactEmail +
-      '?subject=' +
-      encodeURIComponent('Tauva | ' + fields.get('subject')) +
-      '&body=' +
-      encodeURIComponent(body);
+    signal('draft_prepared');
+    setPreview({ body, subject: String(fields.get('subject')) });
   }
   return (
     <section className="tv-band tv-contact" id="contact">
@@ -50,7 +56,13 @@ export default function ContactSection() {
       <h2>{m.question}</h2>
       <p>{m.invitation}</p>
       <div>
-        <button className="tv-link" onClick={() => dialog.current?.showModal()}>
+        <button
+          className="tv-link"
+          onClick={() => {
+            signal('inquiry_click');
+            dialog.current?.showModal();
+          }}
+        >
           {m.discuss}
           <ArrowUpRight />
         </button>
@@ -68,7 +80,11 @@ export default function ContactSection() {
           if (e.target === dialog.current) dialog.current.close();
         }}
       >
-        <form id="consultation-form" onSubmit={draft}>
+        <form id="consultation-form" onSubmit={draft} onInput={() => {
+          if (!started.current) signal('inquiry_start');
+          started.current = true;
+          setPreview(null);
+        }}>
           <button
             className="tv-x"
             type="button"
@@ -91,7 +107,7 @@ export default function ContactSection() {
           <label>
             {m.subject}
             <select name="subject">
-              {(['ai', 'assistants', 'finance', 'mac-rental', 'monitor', 'partner', 'enterprise'] as const).map((key) => (
+              {(['ai', 'assistants', 'enterprise', 'mac-rental', 'monitor', 'finance', 'partner'] as const).map((key) => (
                 <option key={key}>{t(key)}</option>
               ))}
             </select>
@@ -100,12 +116,13 @@ export default function ContactSection() {
             {m.message} *<textarea name="message" rows={4} required maxLength={750} />
           </label>
           <small>
-            {contactEmail} · {m.draft}
+            {contactEmail} · {copyText.note} <a href={href('/privacy')}>{copyText.privacy}</a>
           </small>
           <button className="tv-link" type="submit">
-            {m.compose}
+            {copyText.preview}
             <ArrowUpRight />
           </button>
+          <div ref={result} tabIndex={-1}>{preview && <Draft {...preview} />}</div>
         </form>
       </dialog>
     </section>
