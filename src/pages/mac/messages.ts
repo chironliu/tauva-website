@@ -1,10 +1,10 @@
-import { rentRange } from './plans';
+import { rentRange, type Duration } from './plans';
 import type { Locale } from '../../i18n';
 
 type Entry = [title: string, body: string];
 type FourEntries = [Entry, Entry, Entry, Entry];
 
-interface RentalCopy {
+export interface RentalCopy {
   label: string;
   title: string;
   intro: string;
@@ -15,18 +15,22 @@ interface RentalCopy {
   connection: [string, string, string];
   caption: string;
   facts: [Entry, Entry, Entry];
-  choose: [string, string];
-  plan: string;
-  quota: string;
+  choose: string;
   month: string;
-  included: string;
   extras: string[];
   hardware: string;
   subscription: string;
-  network: string;
-  deployment: string;
   price: string;
-  budget: Entry;
+  monthly: string;
+  quarterly: string;
+  term: string;
+  duration: Record<Duration, string>;
+  summary: string;
+  calculation: string;
+  total: string;
+  confirm: string;
+  payment: string;
+  restock: string;
   enquire: string;
   before: Entry;
   terms: string;
@@ -64,20 +68,24 @@ const cn: RentalCopy = {
     ['一人一机独享', '设备与账号按套餐整体租用'],
     ['预计 1–2 天交付', '订单确认并完成付款后开始部署'],
   ],
-  choose: ['选一个适合你的', '套餐'],
-  plan: '套餐',
-  quota: '仅含订阅额度',
+  choose: '选择 Mac mini 租赁套餐',
   month: '/ 月',
-  included: '两档套餐均包含',
-  extras: ['独享 Mac mini M6', '设备所在地的宽带网络', '远程环境部署与连接说明'],
-  hardware: '设备',
-  subscription: '账号订阅',
-  network: '部署与网络',
-  deployment: '当地宽带，地区按订单确认',
+  extras: ['独享 Mac mini M6', '当地宽带', '远程部署与连接指导'],
+  hardware: '设备型号',
+  subscription: '订阅套餐',
   price: '参考月租（人民币）',
-  budget: ['按当前月租估算，续租前请确认价格', '3 个月预算'],
-  enquire: '咨询此套餐',
-  before: ['下单前，请先了解', '账号仅限本人在配套 Mac 上使用，不支持拆分租用、转租、共享或 API 中转。Claude 的使用资格、额度和账号状态由 Anthropic 决定。设备配置、报价、交付时间及售后安排以 Tauva 与你确认的订单为准。'],
+  monthly: '参考月租',
+  quarterly: '3 个月估算',
+  term: '意向租期',
+  duration: { 1: '1 个月', 3: '3 个月' },
+  summary: '订单摘要',
+  calculation: '月租 × 租期',
+  total: '预估总额',
+  confirm: '确认支付',
+  payment: '在线支付暂未开放，点击不会扣款。',
+  restock: '正在补货,马上就好',
+  enquire: '核对租赁申请',
+  before: ['下单前，请先了解', '价格以人民币计算，仅含 Claude 订阅额度，不含 API 用量。账号仅限本人在配套 Mac 上使用，不支持拆分租用、转租、共享或 API 中转。Claude 的使用资格、额度和账号状态由 Anthropic 决定。设备配置、报价、交付时间及售后安排以 Tauva 与你确认的订单为准。'],
   terms: '阅读完整租用须知',
   guide: '查看完整使用流程',
   services: ['为远程工作', '配好环境'],
@@ -110,9 +118,9 @@ const cn: RentalCopy = {
   contact: '联系购买',
   disclaimer: 'Mac、macOS、Claude 为各自权利人的商标。Tauva 独立提供租用服务，并非 Anthropic 官方。',
   dismiss: '关闭',
-  openMail: '撰写咨询邮件',
-  mailBody: '你好，Tauva！我想了解以下租用套餐，请确认设备所在地、可用名额、设备配置、月租及交付时间。',
-  mailHint: '邮件草稿将带上所选套餐。也可以直接联系下方邮箱，确认库存、租期与正式报价。',
+  openMail: '撰写租赁邮件',
+  mailBody: '你好，Tauva！我想租用以下套餐，请确认名额、设备所在地及配置、租期、正式报价、付款方式和交付时间。',
+  mailHint: '请在邮件应用中发送申请。收到 Tauva 回复后，核对配置、租期和总价，再按约定方式付款。',
   conditions: [
     ['套餐内容', '下列人民币参考月租包含一台独享 Mac mini、当地宽带及指定 Claude 订阅。仅含订阅自带的使用额度，不包含 API 或额外用量。'],
     ['下单与交付', '请在付款前确认名额、内存与存储规格、费用、起止日期、交付时间及售后条件。预计收到款项并确认订单后 1–2 天交付，实际以订单为准。'],
@@ -153,20 +161,24 @@ const hk: RentalCopy = {
     ['一人一機獨享', '裝置與帳戶按套餐一併租用'],
     ['預計 1–2 天交付', '確認訂單及完成付款後開始部署'],
   ],
-  choose: ['選擇適合你的', '套餐'],
-  plan: '套餐',
-  quota: '僅包括訂閱額度',
+  choose: '選擇 Mac mini 租賃套餐',
   month: '/ 月',
-  included: '兩款套餐均包括',
-  extras: ['獨享 Mac mini M6', '裝置所在地的寬頻網絡', '遙距環境設定與連線說明'],
-  hardware: '裝置',
-  subscription: '帳戶訂閱',
-  network: '部署與網絡',
-  deployment: '當地寬頻，地區按訂單確認',
+  extras: ['獨享 Mac mini M6', '當地寬頻', '遙距設定與連線指導'],
+  hardware: '裝置型號',
+  subscription: '訂閱套餐',
   price: '參考月租（人民幣）',
-  budget: ['按現時月租估算，續租前請確認價格', '3 個月預算'],
-  enquire: '查詢此套餐',
-  before: ['下單前，請先了解', '帳戶僅限本人在配套 Mac 上使用，不可分拆租用、轉租、共用或作 API 中轉。Claude 的使用資格、額度和帳戶狀態由 Anthropic 決定。裝置配置、報價、交付時間及售後安排以 Tauva 與你確認的訂單為準。'],
+  monthly: '參考月租',
+  quarterly: '3 個月估算',
+  term: '預計租期',
+  duration: { 1: '1 個月', 3: '3 個月' },
+  summary: '訂單摘要',
+  calculation: '月租 × 租期',
+  total: '預計總額',
+  confirm: '確認支付',
+  payment: '網上付款暫未開放，點擊不會扣款。',
+  restock: '正在補貨，馬上就好',
+  enquire: '核對租賃申請',
+  before: ['下單前，請先了解', '價格以人民幣計算，僅包括 Claude 訂閱額度，不包括 API 用量。帳戶僅限本人在配套 Mac 上使用，不可分拆租用、轉租、共用或作 API 中轉。Claude 的使用資格、額度和帳戶狀態由 Anthropic 決定。裝置配置、報價、交付時間及售後安排以 Tauva 與你確認的訂單為準。'],
   terms: '閱讀完整租用須知',
   guide: '查看完整使用流程',
   services: ['為遙距工作', '配好環境'],
@@ -199,9 +211,9 @@ const hk: RentalCopy = {
   contact: '聯絡購買',
   disclaimer: 'Mac、macOS、Claude 為各自權利人的商標。Tauva 獨立提供租用服務，並非 Anthropic 官方。',
   dismiss: '關閉',
-  openMail: '撰寫查詢電郵',
-  mailBody: '你好，Tauva！我想了解以下租用套餐，請確認裝置所在地、可用名額、裝置配置、月租及交付時間。',
-  mailHint: '電郵草稿會列明所選套餐。你亦可直接聯絡以下電郵地址，確認存貨、租期與正式報價。',
+  openMail: '撰寫租賃電郵',
+  mailBody: '你好，Tauva！我想租用以下套餐，請確認名額、裝置所在地及配置、租期、正式報價、付款方式及交付時間。',
+  mailHint: '請用電郵傳送申請。收到 Tauva 回覆後，核對配置、租期及總額，再按約定方式付款。',
   conditions: [
     ['套餐內容', '下列人民幣參考月租包括一部獨享 Mac mini、當地寬頻及指定 Claude 訂閱。只包括訂閱本身的使用額度，不包括 API 或額外用量。'],
     ['下單與交付', '付款前請確認名額、記憶體與儲存規格、費用、起止日期、交付時間及售後條件。預計收款及確認訂單後 1–2 天交付，實際以訂單為準。'],
@@ -242,20 +254,24 @@ const en: RentalCopy = {
     ['Yours alone', 'One device and account per customer'],
     ['Estimated setup in 1–2 days', 'Deployment starts after order confirmation and payment'],
   ],
-  choose: ['Choose your ', 'plan'],
-  plan: 'plan',
-  quota: 'Subscription usage only',
+  choose: 'Choose your Mac mini rental plan',
   month: '/ mo',
-  included: 'Both plans include',
-  extras: ['Dedicated Mac mini M6', 'Local broadband at the host site', 'Remote setup and instructions'],
-  hardware: 'Hardware',
+  extras: ['Dedicated Mac mini M6', 'Local broadband', 'Remote setup and guidance'],
+  hardware: 'Device',
   subscription: 'Subscription',
-  network: 'Network',
-  deployment: 'Local broadband at the agreed site',
-  price: 'Est. rent (CNY)',
-  budget: ['Budget at the current monthly rate. Confirm pricing before renewal.', '3-month estimate'],
-  enquire: 'Ask about this plan',
-  before: ['Before you order', 'Use the account only on your assigned Mac. The plan cannot be split, sublet, shared or used as an API relay. Anthropic determines Claude eligibility, usage limits and account status. Confirm specifications, pricing, delivery and support with Tauva before ordering.'],
+  price: 'Est. monthly rent (CNY)',
+  monthly: 'Monthly',
+  quarterly: '3 months',
+  term: 'Rental term',
+  duration: { 1: '1 month', 3: '3 months' },
+  summary: 'Order summary',
+  calculation: 'Rate × term',
+  total: 'Estimated total',
+  confirm: 'Confirm payment',
+  payment: 'Online payment is unavailable. You won’t be charged.',
+  restock: 'Restocking now. Back soon!',
+  enquire: 'Review your rental request',
+  before: ['Before you order', 'Prices are in CNY. Only the included Claude subscription quota applies. API usage is not included. Use the account only on your assigned Mac. The plan cannot be split, sublet, shared or used as an API relay. Anthropic determines Claude eligibility, usage limits and account status. Confirm specifications, pricing, delivery and support with Tauva before ordering.'],
   terms: 'Read rental terms',
   guide: 'Read the full setup guide',
   services: ['Ready for ', 'remote work'],
@@ -288,9 +304,9 @@ const en: RentalCopy = {
   contact: 'Contact sales',
   disclaimer: 'Mac, macOS and Claude are trademarks of their respective owners. Tauva provides rentals independently and does not represent Anthropic.',
   dismiss: 'Close',
-  openMail: 'Draft an email',
-  mailBody: 'Hello Tauva, please confirm the hosting location, availability, hardware specifications, monthly pricing and setup time for this rental plan.',
-  mailHint: 'Your draft will include the selected plan. You can also email us directly to check availability, dates and pricing.',
+  openMail: 'Draft rental email',
+  mailBody: 'Hello Tauva, I’d like to rent the plan below. Please confirm availability, location, specifications, rental dates, final price, payment method and setup time.',
+  mailHint: 'Send the request in your email app. When Tauva replies, check the specifications, dates and final price before paying as agreed.',
   conditions: [
     ['What is included', 'The monthly estimates below are in CNY. They cover a dedicated Mac mini at the agreed site, local broadband and the selected Claude subscription. Additional usage and API credits are excluded.'],
     ['Ordering and delivery', 'Before paying, confirm availability, memory, storage, fees, rental dates, setup time and support. The estimated setup time is 1–2 days after confirmation and payment. Check your order for the agreed date.'],

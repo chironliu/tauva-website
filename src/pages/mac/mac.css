@@ -73,69 +73,83 @@
 .mac-facts strong { font-size: 17px; }
 .mac-facts p { font-size: 14px; margin-top: 3px; }
 
-.mac-plans { padding-block: var(--mac-gap) 80px; scroll-margin-top: 20px; }
-.mac-plans h2 { margin-bottom: 30px; }
-.mac-choices { display: grid; gap: 30px; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
-.mac-choices fieldset { display: grid; gap: 16px; min-width: 0; }
-.mac-choices label {
+.mac-plans { padding-block: 42px var(--mac-gap); font-family: var(--font-sans); }
+.mac-plans h2 { margin-bottom: 24px; font-weight: 600; }
+.mac-choices {
+  display: grid;
+  grid-template-columns: minmax(0, 1.75fr) minmax(345px, 1fr);
+  grid-template-rows: auto 1fr;
+  gap: 24px 32px;
+}
+.mac-table { overflow: hidden; border-radius: 14px; border: 1px solid var(--mac-line); }
+.mac-comparison { width: 100%; text-align: left; white-space: nowrap; }
+.mac-comparison :is(th, td) { padding: 0 clamp(10px, 1.4vw, 24px); }
+.mac-comparison tr > :nth-last-child(-n+2) { text-align: right; }
+.mac-comparison thead { color: var(--mac-copy); background: var(--mac-surface); font-size: 14px; }
+.mac-comparison thead th { height: 48px; font-weight: 500; }
+.mac-comparison tbody tr { cursor: pointer; border-top: 1px solid var(--mac-line); }
+.mac-comparison tbody :is(th, td) { height: 78px; font-size: 18px; font-weight: 600; }
+.mac-comparison td.mac-device { color: var(--mac-copy); font-size: 15px; font-weight: 400; }
+.mac-comparison label { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+.mac-comparison input { cursor: pointer; width: 19px; height: 19px; accent-color: #507d00; }
+.mac-comparison tbody tr:hover { background: #fafcf8; }
+.mac-comparison tr:has(:checked) { background: #f1f9e5; box-shadow: inset 4px 0 var(--mac-green); }
+.mac-comparison tr:has(:checked) th { color: #365800; }
+.mac-comparison tr:has(:focus-visible) { outline: 2px solid #456f00; outline-offset: -4px; }
+.mac-term { display: flex; gap: 12px; margin-top: 24px; min-width: 0; }
+.mac-term legend { float: left; display: flex; align-items: center; gap: 9px; min-height: 50px; margin-right: 14px; font-weight: 600; }
+.mac-term label {
+  position: relative;
+  flex: 1;
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 17px;
-  padding: 26px 24px;
-  border: 1px solid var(--mac-line);
-  border-radius: 16px;
+  justify-content: center;
   cursor: pointer;
-  transition: background-color .15s, border-color .15s;
+  border: 1px solid #c9d1c6;
+  border-radius: 9px;
+  font-weight: 500;
 }
-.mac-choices label:hover { border-color: var(--mac-green); }
-.mac-choices label:has(:checked) {
-  background: #f5faee;
-  border-color: var(--mac-accent);
-  box-shadow: inset 0 0 0 1px var(--mac-accent);
+.mac-term label:hover { border-color: var(--mac-accent); }
+.mac-term label svg { width: 18px; height: 18px; margin-right: 7px; display: none; stroke-width: 2.5; }
+.mac-term label:has(:checked) { color: #365800; background: #f1f9e5; border-color: var(--mac-accent); box-shadow: inset 0 0 0 1px var(--mac-accent); }
+.mac-term label :checked + svg { display: block; }
+.mac-term label:has(:focus-visible) { outline: 2px solid #456f00; outline-offset: 3px; }
+.mac-extras { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 22px; border-top: 1px solid var(--mac-line); padding-top: 18px; }
+.mac-extras li { display: flex; align-items: center; gap: 6px; color: var(--mac-copy); font-size: 14px; }
+.mac-extras svg { width: 17px; height: 17px; color: var(--mac-accent); stroke-width: 2.3; }
+.mac-summary { grid-area: 1 / 2 / 3; background: #122019; color: #fff; border-radius: 16px; padding: 24px 28px; }
+.mac-summary h3 { display: flex; align-items: center; gap: 10px; font-size: 21px; font-weight: 600; }
+.mac-summary h3 svg { color: #a6db4b; }
+.mac-summary dl { display: grid; gap: 9px; margin: 17px 0; font-size: 15px; }
+.mac-summary dl > div, .mac-total, .mac-recipient { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.mac-summary dt, .mac-summary p { color: #c7d2cb; }
+.mac-summary dd { text-align: right; font-weight: 500; }
+.mac-total { border-top: 1px solid #ffffff36; padding-top: 16px; font-size: 15px; }
+.mac-total strong { display: inline-flex; align-items: baseline; gap: 8px; font: 600 38px/1.25 var(--font-sans); letter-spacing: -1px; }
+.mac-total small { font-size: 13px; letter-spacing: 0; font-weight: 500; }
+.mac-summary .mac-button, .mac-inquiry .mac-button {
+  width: 100%;
+  background: var(--mac-green);
+  color: #081100;
+  min-height: 52px;
+  border-radius: 9px;
+  font-size: 18px;
+  font-weight: 650;
 }
-.mac-choices label:has(:focus-visible) { outline: 2px solid var(--mac-green); outline-offset: 4px; }
-.mac-choices input {
-  flex: none;
-  appearance: none;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  border: 1px solid #afbaaa;
-  padding: 4px;
-  background-clip: content-box;
-  outline: 0;
+.mac-summary button { margin-top: 18px; }
+.mac-summary .mac-button:hover, .mac-inquiry .mac-button:hover { background: #98d735; }
+.mac-summary p { margin-top: 12px; text-align: center; font-size: 13px; line-height: 1.6; text-wrap: balance; }
+@media (prefers-reduced-motion: no-preference) {
+  .mac-summary .mac-total strong { animation: mac-quote .3s ease-out; }
+  @keyframes mac-quote { from { transform: translateY(3px); color: #a6db4b; } }
 }
-.mac-choices input:checked { border-color: var(--mac-accent); background-color: var(--mac-accent); }
-.mac-choices input + span { display: grid; gap: 5px; max-width: calc(100% - 37px); }
-.mac-choices strong { font-size: 20px; }
-.mac-choices input + span > span { color: var(--mac-copy); font-size: 14px; }
-.mac-choices input + span small { font-size: 12px; }
-.mac-price { display: inline-flex; gap: 6px; align-items: baseline; white-space: nowrap; font-weight: 500; }
-.mac-price small { font-size: 13px; font-weight: 400; color: var(--mac-copy); }
-.mac-choices label .mac-price { font-size: 26px; margin-left: auto; }
-.mac-extras { padding: 25px 4px 0; }
-.mac-extras h3 { font-size: 15px; }
-.mac-extras ul { display: flex; flex-wrap: wrap; gap: 12px 20px; margin: 14px 0; }
-.mac-extras li { display: flex; align-items: center; gap: 6px; font-size: 14px; }
-.mac-extras svg { width: 16px; height: 16px; color: var(--mac-accent); }
-.mac-summary { border-radius: 20px; background: var(--mac-surface); padding: 28px; }
-.mac-summary h3 { font-size: 23px; }
-.mac-summary dl { display: grid; gap: 10px; margin: 21px 0; font-size: 14px; }
-.mac-summary dl > div, .mac-total { display: flex; justify-content: space-between; gap: 20px; }
-.mac-summary dt { color: var(--mac-copy); }
-.mac-summary dd { text-align: right; }
-.mac-total {
-  border-top: 1px solid var(--mac-line);
-  margin-bottom: 22px;
-  padding-top: 22px;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  font-size: 14px;
+@media (scripting: none) {
+  .mac-term, .mac-comparison input { display: none; }
+  .mac-comparison tbody tr, .mac-comparison label { cursor: auto; }
+  .mac-summary { grid-area: auto; }
+  .mac-comparison tr:has(:checked) { box-shadow: none; background: none; }
+  .mac-comparison tr:has(:checked) th { color: inherit; }
 }
-.mac-total .mac-price { font-size: 32px; }
-.mac-summary button { width: 100%; }
 .mac-before { background: #eef5e6; padding: 24px 28px; border-radius: 16px; margin-top: 30px; }
 .mac-before h3 { font-size: 17px; margin-bottom: 8px; }
 .mac-before p { font-size: 14px; line-height: 1.9; }
@@ -190,6 +204,13 @@ html:has(.mac-dialog[open]) { overflow: hidden; }
   border-radius: 14px;
   padding: 0;
 }
+.mac-dialog[data-mode="restock"] { width: min(380px, 100vw - 32px); }
+.mac-dialog[data-mode="restock"] > div { display: flex; flex-direction: column; align-items: center; }
+.mac-dialog[data-mode="restock"] h2 { text-align: center; }
+.mac-dialog[data-mode="restock"] .mac-dialog-head button { position: absolute; top: 8px; right: 8px; }
+.mac-restock { display: contents; }
+.mac-restock > svg { order: -1; margin: 8px 0 16px; color: var(--mac-accent); }
+.mac-restock button { min-width: 150px; }
 .mac-dialog[data-mode="enquire"] { width: min(480px, 100vw - 32px); }
 .mac-dialog > div { padding: 22px 24px 24px; }
 .mac-dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
@@ -203,9 +224,66 @@ html:has(.mac-dialog[open]) { overflow: hidden; }
 .mac-document table { width: 100%; margin-block: 18px; font-size: 14px; }
 .mac-document :is(th, td) { text-align: left; border: 1px solid var(--mac-line); padding: 8px 12px; }
 .mac-document th { background: var(--mac-surface); }
-.mac-inquiry { display: grid; gap: 14px; }
-.mac-inquiry strong { font-size: 21px; }
-.mac-inquiry a:first-of-type { color: #416500; text-decoration: underline; text-underline-offset: 4px; }
+.mac-inquiry { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.mac-inquiry p { text-wrap: pretty; }
+.mac-review { padding: 16px 18px; background: var(--mac-surface); border-radius: 10px; }
+.mac-review > strong { display: block; font: 600 18px/1.5 var(--font-sans); }
+.mac-review > span { font-size: 14px; color: var(--mac-copy); }
+.mac-review .mac-total { border-color: var(--mac-line); margin-top: 12px; padding-top: 12px; }
+.mac-review .mac-total strong { font-size: 26px; }
+.mac-recipient { flex-wrap: wrap; font-size: 14px; }
+.mac-recipient a { text-decoration: underline; text-underline-offset: 4px; }
+.mac-recipient button { display: flex; align-items: center; gap: 6px; padding: 8px 0; color: #416500; }
+.mac-inquiry [role="status"] { font-size: 14px; }
+.mac-inquiry [role="status"]:empty { display: none; }
+.mac-inquiry textarea { width: 100%; border: 1px solid var(--mac-line); padding: 8px; }
+
+@media (max-width: 1140px) {
+  .mac-choices { gap: 18px 20px; }
+  .mac-summary { padding: 21px; }
+  .mac-comparison :is(th, td) { padding-inline: 12px; }
+  .mac-comparison tbody :is(th, td) { font-size: 16px; }
+  .mac-comparison label { gap: 8px; }
+  .mac-extras { column-gap: 12px; }
+}
+@media (max-width: 1040px) {
+  .mac-device { display: none; }
+}
+@media (max-width: 880px) {
+  .mac-choices { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; }
+  .mac-device { display: table-cell; }
+  .mac-summary { grid-area: auto; }
+  .mac-extras { border: none; padding: 0; }
+  .mac-term { margin-top: 16px; }
+}
+@media (max-width: 620px) {
+  .mac-device { display: none; }
+  .mac-plans h2 { font-size: clamp(21px, 5.9vw, 28px); }
+  .mac-comparison :is(th, td) { padding-inline: 10px; }
+  .mac-comparison thead th { height: 40px; font-size: 13px; }
+  .mac-comparison tbody :is(th, td) { height: 60px; font-size: 15px; }
+  .mac-comparison input { width: 17px; height: 17px; }
+  .mac-term { font-size: 14px; gap: 8px; }
+  .mac-term legend { min-height: 46px; gap: 6px; margin-right: 4px; }
+  .mac-term label svg { width: 15px; margin-right: 4px; }
+  .mac-summary { padding: 18px; }
+  .mac-summary h3 { font-size: 18px; }
+  .mac-summary dl { gap: 6px; margin: 12px 0; font-size: 14px; }
+  .mac-total { padding-top: 12px; font-size: 14px; }
+  .mac-total strong { font-size: 30px; }
+  .mac-summary button.mac-button { margin-top: 14px; min-height: 48px; font-size: 17px; }
+  .mac-summary p { margin-top: 10px; }
+  .mac-extras li { font-size: 13px; }
+}
+@media (max-width: 380px) {
+  .mac-comparison :is(th, td) { padding-inline: 6px; }
+  .mac-comparison tbody :is(th, td) { font-size: 14px; }
+  .mac-comparison label { gap: 5px; }
+  .mac-term legend svg { display: none; }
+  .mac-term, .mac-summary dl { font-size: 13px; }
+  .mac-total strong { font-size: 26px; }
+  .mac-summary { padding: 16px 12px; }
+}
 
 @media (max-width: 1050px) {
   .mac-hero { gap: 28px; }
@@ -213,9 +291,6 @@ html:has(.mac-dialog[open]) { overflow: hidden; }
   .mac-hero figure { padding: 18px; }
   .mac-connection { gap: 5px; font-size: 11px; }
   .mac-connection svg { display: none; }
-  .mac-choices { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; }
-  .mac-choices label { padding: 20px; gap: 12px; }
-  .mac-choices label .mac-price { width: 100%; margin-left: 32px; }
   .mac-facts { gap: 18px; }
   .mac-facts > div { gap: 10px; }
   .mac-facts p { font-size: 13px; }
@@ -235,16 +310,8 @@ html:has(.mac-dialog[open]) { overflow: hidden; }
   .mac-facts { grid-template-columns: 1fr; gap: 16px; padding-block: 18px; }
   .mac-facts > div { gap: 18px; }
   .mac-facts p { font-size: 14px; }
-  .mac-plans { padding-bottom: 48px; }
-  .mac-plans h2 { margin-bottom: 22px; }
-  .mac-choices { grid-template-columns: minmax(0, 1fr); gap: 25px; }
-  .mac-choices label { padding: 22px 18px; gap: 13px; }
-  .mac-choices strong { font-size: 18px; }
-  .mac-choices input + span > span { font-size: 12px; }
-  .mac-choices input + span small { font-size: 11px; }
-  .mac-choices label .mac-price { width: auto; margin-left: auto; font-size: 24px; }
-  .mac-price small { font-size: 12px; }
-  .mac-summary { padding: 24px; }
+  .mac-plans { padding-block: 24px 48px; }
+  .mac-plans h2 { margin-bottom: 16px; }
   .mac-before { padding: 22px; }
   .mac-services { padding-bottom: 40px; }
   .mac-grid { grid-template-columns: 1fr; gap: 12px; }
@@ -261,16 +328,6 @@ html:has(.mac-dialog[open]) { overflow: hidden; }
   .mac-document :is(td, th) { padding: 6px; }
 }
 @media (max-width: 370px) {
-  .mac-choices label .mac-price { width: 100%; margin-left: 33px; }
   .mac-actions .mac-button { padding-inline: 13px; }
   .mac-process ol:lang(en) { grid-template-columns: 1fr; }
 }
-@media (forced-colors: active) {
-  .mac-choices input { appearance: auto; }
-}
-
-.mac-comparison { width:100%; text-align:left; margin-top:36px; font-size:clamp(14px,1.2vw,17px); font-variant-numeric:tabular-nums; }
-.mac-comparison caption { text-align:left; font-size:17px; font-weight:600; margin-bottom:12px; }
-.mac-comparison :is(th,td) { padding:14px 6px; border-bottom:1px solid #dae3d8; }
-.mac-comparison thead { color:#465540; }
-.mac-comparison tr :last-child { text-align:right; }

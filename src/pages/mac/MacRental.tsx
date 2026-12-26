@@ -1,13 +1,12 @@
 import { signal } from '../../interactions';
 import { useEffect, useRef, useState } from 'react';
-import { Mail, X } from 'lucide-react';
+import { ArrowRight, CalendarDays, Copy as CopyIcon, Mail, PackageOpen, ReceiptText, X } from 'lucide-react';
 import { contactEmail, useSite } from '../../i18n';
-import { plans } from './plans';
-import { catalog } from './messages';
+import { draftCopy } from '../../components/EmailDraft';
+import { durations, plans, rent, rentalQuote, type Duration, type Plan } from './plans';
+import { catalog, type RentalCopy as Copy } from './messages';
 
-type Copy = typeof catalog.en;
-type Modal = 'terms' | 'guide' | 'enquire';
-type Plan = typeof plans[number];
+type Modal = 'terms' | 'guide' | 'enquire' | 'restock';
 
 const icons = {
   wifi: 'M4 9a12 12 0 0 1 16 0M7 12a7 7 0 0 1 10 0m-7 3a3 3 0 0 1 4 0m-2 3h.01',
@@ -68,77 +67,88 @@ function RentalHero({ copy }: { copy: Copy }) {
   );
 }
 
-function Price({ plan, copy }: { plan: Plan; copy: Copy }) {
-  const { locale } = useSite();
-  return (
-    <span className="mac-price">
-      ¥{plan.monthly.toLocaleString(locale)}<small>{copy.month}</small>
-    </span>
-  );
-}
-
 interface PlanProps {
   copy: Copy;
   selected: Plan;
   choose: (plan: Plan) => void;
+  months: Duration;
+  setMonths: (months: Duration) => void;
   open: (modal: Modal) => void;
 }
 
-function RentalPlans({ copy, selected, choose, open }: PlanProps) {
+function RentalPlans({ copy, selected, choose, months, setMonths, open }: PlanProps) {
   const { t, href } = useSite();
+  const quote = rentalQuote(selected, months, copy);
   return (
     <section id="rental-plans" className="mac-wrap mac-plans">
-      <h2 data-mac-reveal>{copy.choose[0]}<em>{copy.choose[1]}</em></h2>
-      <div className="mac-choices" data-mac-reveal>
+      <h2>{copy.choose}</h2>
+      <div className="mac-choices">
         <div>
-          <fieldset>
-            <legend className="sr-only">{copy.choose.join('')}</legend>
-            {plans.map(plan => (
-              <label key={plan.tier}>
-                <input type="radio" name="rental-tier" checked={selected === plan}
-                  onChange={() => choose(plan)} value={plan.tier} />
-                <span>
-                  <strong>{plan.tier} {copy.plan}</strong>
-                  <span>Mac mini M6 + {plan.tier} <small>· {copy.quota}</small></span>
-                </span>
-                <Price plan={plan} copy={copy} />
+          <div className="mac-table">
+            <table className="mac-comparison">
+              <caption className="sr-only">{copy.choose} (CNY)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">{copy.subscription}</th>
+                  <th scope="col" className="mac-device">{copy.hardware}</th>
+                  <th scope="col">{copy.monthly}</th>
+                  <th scope="col">{copy.quarterly}</th>
+                </tr>
+              </thead>
+              <tbody>{plans.map(plan => (
+                <tr key={plan.tier} onClick={() => choose(plan)}>
+                  <th scope="row">
+                    <label>
+                      <input type="radio" name="rental-tier" checked={selected === plan}
+                        onChange={() => choose(plan)} value={plan.tier}
+                        aria-label={plan.tier + ' · ' + copy.monthly + ' CNY ' + rent(plan, 1)} />
+                      {plan.tier}
+                    </label>
+                  </th>
+                  <td className="mac-device">Mac mini M6</td>
+                  <td>{rent(plan, 1)}</td>
+                  <td>{rent(plan, 3)}</td>
+                </tr>
+              ))}</tbody>
+            </table>
+          </div>
+          <fieldset className="mac-term">
+            <legend><CalendarDays size={18} aria-hidden="true" />{copy.term}</legend>
+            {durations.map(value => (
+              <label key={value}>
+                <input className="sr-only" type="radio" name="rental-term" value={value}
+                  checked={months === value} onChange={() => setMonths(value)} />
+                <Icon name="check" />{copy.duration[value]}
               </label>
             ))}
           </fieldset>
-          <div className="mac-extras">
-            <h3>{copy.included}</h3>
-            <ul>{copy.extras.map(extra => <li key={extra}><Icon name="check" />{extra}</li>)}</ul>
-          </div>
         </div>
         <aside className="mac-summary" aria-labelledby="rental-summary">
-          <div aria-live="polite" aria-atomic="true">
-            <h3 id="rental-summary">{selected.tier} {copy.plan}</h3>
-            <dl>
-              <div><dt>{copy.hardware}</dt><dd>Mac mini M6</dd></div>
-              <div><dt>{copy.subscription}</dt><dd>{selected.tier}</dd></div>
-              <div><dt>{copy.network}</dt><dd>{copy.deployment}</dd></div>
-            </dl>
-            <div className="mac-total">
-              {copy.price}<Price plan={selected} copy={copy} />
+          <div>
+            <h3 id="rental-summary"><ReceiptText size={21} aria-hidden="true" />{copy.summary}</h3>
+            <div aria-live="polite" aria-atomic="true">
+              <dl>
+                <div><dt>{copy.hardware}</dt><dd>Mac mini M6</dd></div>
+                <div><dt>{copy.subscription}</dt><dd>{selected.tier}</dd></div>
+                <div><dt>{copy.calculation}</dt><dd>{quote.calculation}</dd></div>
+              </dl>
+              <div className="mac-total">
+                {copy.total}
+                <strong key={quote.total}><small>CNY</small>{quote.total}</strong>
+              </div>
             </div>
+            <button type="button" className="mac-button" onClick={() => open('restock')}
+              aria-haspopup="dialog" aria-describedby="rental-payment">
+              {copy.confirm}<ArrowRight size={20} aria-hidden="true" />
+            </button>
+            <p id="rental-payment">{copy.payment}</p>
           </div>
           <a className="mac-button mail-fallback" href={'mailto:' + contactEmail}>{copy.contact}</a>
-          <button className="mac-button" onClick={() => open('enquire')}>{copy.enquire}</button>
         </aside>
+        <ul className="mac-extras">
+          {copy.extras.map(extra => <li key={extra}><Icon name="check" />{extra}</li>)}
+        </ul>
       </div>
-      <table className="mac-comparison">
-        <caption>{copy.budget[0]}</caption>
-        <thead>
-          <tr><th scope="col">{copy.subscription}</th><th scope="col">{copy.price}</th><th scope="col">{copy.budget[1]}</th></tr>
-        </thead>
-        <tbody>{plans.map(plan => (
-          <tr key={plan.tier}>
-            <th scope="row">{plan.tier}</th>
-            <td>¥{plan.monthly.toLocaleString('en-US')}</td>
-            <td>¥{(3 * plan.monthly).toLocaleString('en-US')}</td>
-          </tr>
-        ))}</tbody>
-      </table>
       <div className="mac-before" data-mac-reveal>
         <h3>{copy.before[0]}</h3>
         <p>{copy.before[1]}</p>
@@ -201,7 +211,49 @@ function RentalInfo({ copy, enquire }: { copy: Copy; enquire: () => void }) {
   );
 }
 
-function RentalDialog({ copy, selected, modal, close }: Pick<PlanProps, 'copy' | 'selected'> & {
+function RentalRequest({ copy, selected, months }: Pick<PlanProps, 'copy' | 'selected' | 'months'>) {
+  const { locale } = useSite();
+  const labels = draftCopy[locale];
+  const [status, setStatus] = useState('');
+  const quote = rentalQuote(selected, months, copy);
+  const subject = quote.name + ' · ' + copy.duration[months];
+  const mailto = 'mailto:' + contactEmail + '?subject=' + encodeURIComponent(subject)
+    + '&body=' + encodeURIComponent(quote.body);
+
+  async function copyRequest() {
+    try {
+      await navigator.clipboard.writeText(quote.body);
+      signal('draft_copied', selected.tier);
+      setStatus(labels.copied);
+    } catch {
+      setStatus(labels.manual);
+    }
+  }
+
+  return (
+    <div className="mac-inquiry">
+      <div className="mac-review">
+        <strong>{quote.name}</strong>
+        <span>{quote.calculation}</span>
+        <div className="mac-total">{copy.total}<strong><small>CNY</small>{quote.total}</strong></div>
+      </div>
+      <p>{copy.mailHint}</p>
+      <a data-plan={selected.tier} href={mailto} className="mac-button">
+        <Mail size={18} aria-hidden="true" />{copy.openMail}
+      </a>
+      <div className="mac-recipient">
+        <a data-plan={selected.tier} href={mailto}>{contactEmail}</a>
+        <button onClick={copyRequest}><CopyIcon size={15} aria-hidden="true" />{labels.copy}</button>
+      </div>
+      <div role="status">{status}</div>
+      {status === labels.manual && (
+        <textarea aria-label={labels.draft} readOnly value={quote.body} rows={6} onFocus={e => e.target.select()} />
+      )}
+    </div>
+  );
+}
+
+function RentalDialog({ copy, selected, months, modal, close }: Pick<PlanProps, 'copy' | 'selected' | 'months'> & {
   modal: Modal; close: () => void;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
@@ -212,10 +264,6 @@ function RentalDialog({ copy, selected, modal, close }: Pick<PlanProps, 'copy' |
   }, []);
 
   const entries = modal === 'guide' ? copy.instructions : copy.conditions;
-  const packageName = 'Mac mini M6 + ' + selected.tier;
-  const subject = copy.enquire + ' – ' + packageName;
-  const mailto = 'mailto:' + contactEmail + '?subject=' + encodeURIComponent(subject)
-    + '&body=' + encodeURIComponent(copy.mailBody + '\r\n\r\n' + packageName);
 
   return (
     <dialog ref={ref} className="mac-dialog" data-mode={modal} aria-labelledby="rental-dialog-title"
@@ -225,13 +273,13 @@ function RentalDialog({ copy, selected, modal, close }: Pick<PlanProps, 'copy' |
           <h2 id="rental-dialog-title">{copy[modal]}</h2>
           <button onClick={close} aria-label={copy.dismiss}><X size={20} /></button>
         </div>
-        {modal === 'enquire' ? (
-          <div className="mac-inquiry">
-            <strong>{packageName}</strong>
-            <p>{copy.mailHint}</p>
-            <a data-plan={selected.tier} href={mailto}>{contactEmail}</a>
-            <a data-plan={selected.tier} href={mailto} className="mac-button"><Mail size={17} />{copy.openMail}</a>
+        {modal === 'restock' ? (
+          <div className="mac-restock">
+            <PackageOpen size={40} strokeWidth={1.5} aria-hidden="true" />
+            <button type="button" className="mac-button" onClick={close}>{copy.dismiss}</button>
           </div>
+        ) : modal === 'enquire' ? (
+          <RentalRequest copy={copy} selected={selected} months={months} />
         ) : (
           <div className="mac-document" tabIndex={0}>
             {entries.map(([title, body], i) => (
@@ -245,7 +293,7 @@ function RentalDialog({ copy, selected, modal, close }: Pick<PlanProps, 'copy' |
                       {plans.map(plan => (
                         <tr key={plan.tier}>
                           <td>Mac mini M6 + {plan.tier}</td>
-                          <td><Price plan={plan} copy={copy} /></td>
+                          <td>{rent(plan, 1)} {copy.month}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -264,6 +312,7 @@ export default function MacRental() {
   const { locale } = useSite();
   const copy = catalog[locale];
   const [selected, choose] = useState(plans[0]);
+  const [months, setMonths] = useState<Duration>(1);
   const [modal, open] = useState<Modal | null>(null);
   const root = useRef<HTMLDivElement>(null);
 
@@ -294,9 +343,11 @@ export default function MacRental() {
   return (
     <div className="mac-rental" ref={root}>
       <RentalHero copy={copy} />
-      <RentalPlans copy={copy} selected={selected} choose={choose} open={showModal} />
+      <RentalPlans copy={copy} selected={selected} choose={choose}
+        months={months} setMonths={setMonths} open={showModal} />
       <RentalInfo copy={copy} enquire={() => showModal('enquire')} />
-      {modal && <RentalDialog copy={copy} selected={selected} modal={modal} close={() => open(null)} />}
+      {modal && <RentalDialog copy={copy} selected={selected} months={months}
+        modal={modal} close={() => open(null)} />}
     </div>
   );
 }
