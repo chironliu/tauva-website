@@ -1,12 +1,12 @@
 import { signal } from '../../interactions';
 import { useEffect, useRef, useState } from 'react';
-import { ArrowRight, CalendarDays, Copy as CopyIcon, Mail, PackageOpen, ReceiptText, X } from 'lucide-react';
+import { ArrowDown, ArrowRight, ArrowUp, CalendarDays, Check, Copy as CopyIcon, Mail, PackageOpen, ReceiptText, X } from 'lucide-react';
 import { contactEmail, useSite } from '../../i18n';
 import { draftCopy } from '../../components/EmailDraft';
-import { durations, plans, rent, rentalQuote, type Duration, type Plan } from './plans';
+import { defaultDevice, devices, durations, hardwareName, money, plans, rentalQuote, type Inquiry, type Order } from './plans';
 import { catalog, type RentalCopy as Copy } from './messages';
 
-type Modal = 'terms' | 'guide' | 'enquire' | 'restock';
+type Modal = 'terms' | 'guide' | Inquiry | 'restock';
 
 const icons = {
   wifi: 'M4 9a12 12 0 0 1 16 0M7 12a7 7 0 0 1 10 0m-7 3a3 3 0 0 1 4 0m-2 3h.01',
@@ -67,81 +67,134 @@ function RentalHero({ copy }: { copy: Copy }) {
   );
 }
 
-interface PlanProps {
+type PlanProps = {
   copy: Copy;
-  selected: Plan;
-  choose: (plan: Plan) => void;
-  months: Duration;
-  setMonths: (months: Duration) => void;
+  order: Order;
+  update: (changes: Partial<Order>) => void;
   open: (modal: Modal) => void;
+};
+
+function DeviceTable({ copy, order, update }: Omit<PlanProps, 'open'>) {
+  const rows = [
+    [copy.monthly, ...devices.map(d => d.monthly === null ? copy.pending : money(d.monthly))],
+    [copy.fields[0], ...devices.map(d => d.cores)],
+    [copy.fields[1], ...devices.map(d => d.ram + ' GB')],
+    [copy.fields[2], ...devices.map(d => d.ssd)],
+    [copy.fields[3], ...copy.uses],
+  ];
+  return (
+    <section id="mac-specs" className="mac-specs">
+      <div className="mac-row">
+        <h2>{copy.detail}</h2>
+        <a href="#rental-plans">{copy.back}<ArrowUp size={16} /></a>
+      </div>
+      <p>{copy.specNote}</p>
+      <div className="mac-scroll" tabIndex={0} role="region" aria-label={copy.detail}>
+        <table className="mac-comparison">
+          <caption className="sr-only">{copy.detail}</caption>
+          <thead><tr>
+            <th scope="col">{copy.hardware}</th>
+            {devices.map(d => (
+              <th scope="col" key={hardwareName(d)} data-active={d === order.device}>
+                <button type="button" aria-pressed={d === order.device} onClick={() => update({ device: d })}>
+                  <span className="mac-thumbnail" aria-hidden="true" />
+                  Mac mini
+                  <strong>{d.chip} · {d.ram} GB</strong>
+                  {d === order.device && <Check size={18} aria-label={copy.selected} />}
+                </button>
+              </th>
+            ))}
+          </tr></thead>
+          <tbody>{rows.map(([label, ...values]) => (
+            <tr key={label}>
+              <th scope="row">{label}</th>
+              {values.map((value, i) => (
+                <td key={hardwareName(devices[i])} data-active={devices[i] === order.device}>{value}</td>
+              ))}
+            </tr>
+          ))}</tbody>
+        </table>
+      </div>
+    </section>
+  );
 }
 
-function RentalPlans({ copy, selected, choose, months, setMonths, open }: PlanProps) {
+function RentalPlans({ copy, order, update, open }: PlanProps) {
   const { t, href } = useSite();
-  const quote = rentalQuote(selected, months, copy);
+  const { device, account, months } = order;
+  const quote = rentalQuote(order, copy);
   return (
     <section id="rental-plans" className="mac-wrap mac-plans">
-      <h2>{copy.choose}</h2>
+      <div className="mac-row">
+        <h2>{copy.choose}</h2>
+        <a href="#mac-specs">{copy.compare}<ArrowDown size={16} /></a>
+      </div>
       <div className="mac-choices">
-        <div>
-          <div className="mac-table">
-            <table className="mac-comparison">
-              <caption className="sr-only">{copy.choose} (CNY)</caption>
-              <thead>
-                <tr>
-                  <th scope="col">{copy.subscription}</th>
-                  <th scope="col" className="mac-device">{copy.hardware}</th>
-                  <th scope="col">{copy.monthly}</th>
-                  <th scope="col">{copy.quarterly}</th>
-                </tr>
-              </thead>
-              <tbody>{plans.map(plan => (
-                <tr key={plan.tier} onClick={() => choose(plan)}>
-                  <th scope="row">
-                    <label>
-                      <input type="radio" name="rental-tier" checked={selected === plan}
-                        onChange={() => choose(plan)} value={plan.tier}
-                        aria-label={plan.tier + ' · ' + copy.monthly + ' CNY ' + rent(plan, 1)} />
-                      {plan.tier}
-                    </label>
-                  </th>
-                  <td className="mac-device">Mac mini M6</td>
-                  <td>{rent(plan, 1)}</td>
-                  <td>{rent(plan, 3)}</td>
-                </tr>
-              ))}</tbody>
-            </table>
+        <div className="mac-options">
+          <div className="mac-row">
+            <h3 id="mac-host">{copy.hardware}</h3>
+            <button onClick={() => open('host')}>{copy.host}<Mail size={16} /></button>
+          </div>
+          <div className="mac-devices" role="radiogroup" aria-labelledby="mac-host">
+            {devices.map(d => (
+              <label key={hardwareName(d)}>
+                <input type="radio" className="sr-only" name="rental-device" value={hardwareName(d)}
+                  checked={device === d} onChange={() => update({ device: d })} />
+                <Check aria-hidden="true" size={18} />
+                <span>Mac mini</span>
+                <strong>{d.chip}</strong>
+                <span>{d.ram} GB + {d.ssd}</span>
+                <b>{d.monthly === null ? copy.pending : money(d.monthly)}{d.monthly && <small>{copy.month}</small>}</b>
+              </label>
+            ))}
           </div>
           <fieldset className="mac-term">
             <legend><CalendarDays size={18} aria-hidden="true" />{copy.term}</legend>
             {durations.map(value => (
               <label key={value}>
                 <input className="sr-only" type="radio" name="rental-term" value={value}
-                  checked={months === value} onChange={() => setMonths(value)} />
+                  checked={months === value} onChange={() => update({ months: value })} />
                 <Icon name="check" />{copy.duration[value]}
               </label>
             ))}
           </fieldset>
+          <div className="mac-row">
+            <h3 id="mac-account">{copy.subscription}</h3>
+            <button onClick={() => open('account')}>{copy.account}<Mail size={16} /></button>
+          </div>
+          <div className="mac-accounts" role="radiogroup" aria-labelledby="mac-account">
+            {[null, ...plans].map(plan => (
+              <label key={plan?.tier ?? 'none'}>
+                <input type="radio" name="rental-tier" value={plan?.tier ?? 'none'} className="sr-only"
+                  checked={account === plan} onChange={() => update({ account: plan })} />
+                <Check aria-hidden="true" size={18} />
+                <strong>{plan?.tier ?? copy.noAccount}</strong>
+                {plan ? <b>+{money(plan.monthly)}<small>{copy.month}</small></b> : <span>{copy.optional}</span>}
+              </label>
+            ))}
+          </div>
         </div>
         <aside className="mac-summary" aria-labelledby="rental-summary">
           <div>
             <h3 id="rental-summary"><ReceiptText size={21} aria-hidden="true" />{copy.summary}</h3>
             <div aria-live="polite" aria-atomic="true">
               <dl>
-                <div><dt>{copy.hardware}</dt><dd>Mac mini M6</dd></div>
-                <div><dt>{copy.subscription}</dt><dd>{selected.tier}</dd></div>
-                <div><dt>{copy.calculation}</dt><dd>{quote.calculation}</dd></div>
+                {quote.lines.map(line => <div key={line.name}><dt>{line.name}</dt><dd>{line.price}</dd></div>)}
+                {!account && <div><dt>{copy.noAccount}</dt><dd>+¥0</dd></div>}
+                <div><dt>{quote.total ? copy.calculation : copy.term}</dt><dd>{quote.calculation}</dd></div>
               </dl>
               <div className="mac-total">
                 {copy.total}
-                <strong key={quote.total}><small>CNY</small>{quote.total}</strong>
+                <strong key={quote.total}>{quote.total && <small>CNY</small>}{quote.total ?? copy.pending}</strong>
               </div>
             </div>
-            <button type="button" className="mac-button" onClick={() => open('restock')}
+            <p>{copy.priceNote}</p>
+            <button type="button" className="mac-button" onClick={() => open(quote.total ? 'restock' : 'enquire')}
               aria-haspopup="dialog" aria-describedby="rental-payment">
-              {copy.confirm}<ArrowRight size={20} aria-hidden="true" />
+              {quote.total ? copy.confirm : copy.enquire}<ArrowRight size={20} aria-hidden="true" />
             </button>
             <p id="rental-payment">{copy.payment}</p>
+            {quote.total && <button className="mac-quote-link" onClick={() => open('enquire')}>{copy.enquire}</button>}
           </div>
           <a className="mac-button mail-fallback" href={'mailto:' + contactEmail}>{copy.contact}</a>
         </aside>
@@ -149,6 +202,7 @@ function RentalPlans({ copy, selected, choose, months, setMonths, open }: PlanPr
           {copy.extras.map(extra => <li key={extra}><Icon name="check" />{extra}</li>)}
         </ul>
       </div>
+      <DeviceTable copy={copy} order={order} update={update} />
       <div className="mac-before" data-mac-reveal>
         <h3>{copy.before[0]}</h3>
         <p>{copy.before[1]}</p>
@@ -211,19 +265,21 @@ function RentalInfo({ copy, enquire }: { copy: Copy; enquire: () => void }) {
   );
 }
 
-function RentalRequest({ copy, selected, months }: Pick<PlanProps, 'copy' | 'selected' | 'months'>) {
+function RentalRequest({ copy, order, scope }: Pick<PlanProps, 'copy' | 'order'> & { scope: Inquiry }) {
   const { locale } = useSite();
   const labels = draftCopy[locale];
   const [status, setStatus] = useState('');
-  const quote = rentalQuote(selected, months, copy);
-  const subject = quote.name + ' · ' + copy.duration[months];
+  const [tier, setTier] = useState(order.account ?? plans[0]);
+  const account = scope === 'account' ? tier : scope === 'host' ? null : order.account;
+  const quote = rentalQuote({ ...order, account }, copy, scope);
+  const subject = copy[scope] + ' · ' + quote.name + ' · ' + copy.duration[order.months];
   const mailto = 'mailto:' + contactEmail + '?subject=' + encodeURIComponent(subject)
     + '&body=' + encodeURIComponent(quote.body);
 
   async function copyRequest() {
     try {
       await navigator.clipboard.writeText(quote.body);
-      signal('draft_copied', selected.tier);
+      signal('draft_copied', account?.tier);
       setStatus(labels.copied);
     } catch {
       setStatus(labels.manual);
@@ -232,17 +288,28 @@ function RentalRequest({ copy, selected, months }: Pick<PlanProps, 'copy' | 'sel
 
   return (
     <div className="mac-inquiry">
+      {scope === 'account' && (
+        <div className="mac-term">
+          {plans.map(plan => (
+            <label key={plan.tier}>
+              <input type="radio" name="inquiry-tier" className="sr-only" checked={tier === plan}
+                onChange={() => { setTier(plan); setStatus(''); }} />
+              <Icon name="check" />{plan.tier}
+            </label>
+          ))}
+        </div>
+      )}
       <div className="mac-review">
-        <strong>{quote.name}</strong>
+        {quote.lines.map(line => <div key={line.name}><strong>{line.name}</strong> {line.price}</div>)}
         <span>{quote.calculation}</span>
-        <div className="mac-total">{copy.total}<strong><small>CNY</small>{quote.total}</strong></div>
+        <div className="mac-total">{copy.total}<strong>{quote.total && <small>CNY</small>}{quote.total ?? copy.pending}</strong></div>
       </div>
       <p>{copy.mailHint}</p>
-      <a data-plan={selected.tier} href={mailto} className="mac-button">
+      <a data-plan={account?.tier} href={mailto} className="mac-button">
         <Mail size={18} aria-hidden="true" />{copy.openMail}
       </a>
       <div className="mac-recipient">
-        <a data-plan={selected.tier} href={mailto}>{contactEmail}</a>
+        <a data-plan={account?.tier} href={mailto}>{contactEmail}</a>
         <button onClick={copyRequest}><CopyIcon size={15} aria-hidden="true" />{labels.copy}</button>
       </div>
       <div role="status">{status}</div>
@@ -253,7 +320,7 @@ function RentalRequest({ copy, selected, months }: Pick<PlanProps, 'copy' | 'sel
   );
 }
 
-function RentalDialog({ copy, selected, months, modal, close }: Pick<PlanProps, 'copy' | 'selected' | 'months'> & {
+function RentalDialog({ copy, order, modal, close }: Pick<PlanProps, 'copy' | 'order'> & {
   modal: Modal; close: () => void;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
@@ -278,8 +345,8 @@ function RentalDialog({ copy, selected, months, modal, close }: Pick<PlanProps, 
             <PackageOpen size={40} strokeWidth={1.5} aria-hidden="true" />
             <button type="button" className="mac-button" onClick={close}>{copy.dismiss}</button>
           </div>
-        ) : modal === 'enquire' ? (
-          <RentalRequest copy={copy} selected={selected} months={months} />
+        ) : modal === 'enquire' || modal === 'host' || modal === 'account' ? (
+          <RentalRequest copy={copy} order={order} scope={modal} />
         ) : (
           <div className="mac-document" tabIndex={0}>
             {entries.map(([title, body], i) => (
@@ -290,10 +357,11 @@ function RentalDialog({ copy, selected, months, modal, close }: Pick<PlanProps, 
                   <table>
                     <thead><tr><th>{copy.label}</th><th>{copy.price}</th></tr></thead>
                     <tbody>
+                      <tr><td>{hardwareName(defaultDevice)}</td><td>{money(defaultDevice.monthly)} {copy.month}</td></tr>
                       {plans.map(plan => (
                         <tr key={plan.tier}>
-                          <td>Mac mini M6 + {plan.tier}</td>
-                          <td>{rent(plan, 1)} {copy.month}</td>
+                          <td>{plan.tier}</td>
+                          <td>{money(plan.monthly)} {copy.month}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -311,13 +379,14 @@ function RentalDialog({ copy, selected, months, modal, close }: Pick<PlanProps, 
 export default function MacRental() {
   const { locale } = useSite();
   const copy = catalog[locale];
-  const [selected, choose] = useState(plans[0]);
-  const [months, setMonths] = useState<Duration>(1);
+  const [order, setOrder] = useState<Order>({ device: defaultDevice, account: plans[0], months: 1 });
   const [modal, open] = useState<Modal | null>(null);
   const root = useRef<HTMLDivElement>(null);
 
   function showModal(next: Modal) {
-    if (next === 'enquire') signal('rental_inquiry', selected.tier);
+    if (next === 'host' || next === 'account' || next === 'enquire') {
+      signal('rental_inquiry', next === 'host' ? undefined : order.account?.tier);
+    }
     open(next);
   }
 
@@ -343,10 +412,10 @@ export default function MacRental() {
   return (
     <div className="mac-rental" ref={root}>
       <RentalHero copy={copy} />
-      <RentalPlans copy={copy} selected={selected} choose={choose}
-        months={months} setMonths={setMonths} open={showModal} />
+      <RentalPlans copy={copy} order={order} open={showModal}
+        update={changes => setOrder(previous => ({ ...previous, ...changes }))} />
       <RentalInfo copy={copy} enquire={() => showModal('enquire')} />
-      {modal && <RentalDialog copy={copy} selected={selected} months={months}
+      {modal && <RentalDialog copy={copy} order={order}
         modal={modal} close={() => open(null)} />}
     </div>
   );

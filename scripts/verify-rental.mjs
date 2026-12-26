@@ -1,0 +1,87 @@
+import { strict as assert } from 'node:assert';
+import { chromium } from 'playwright-core';
+import { preview } from 'vite';
+import { readFileSync } from 'node:fs';
+
+const local = process.argv[2] === '--local';
+const server = local ? await preview({ build: { outDir: process.argv[3] },
+  preview: { host: '127.0.0.1', port: 0 }, logLevel: 'error' }) : null;
+const base = local ? 'http://127.0.0.1:' + server.httpServer.address().port : process.argv[2];
+const tauva = readFileSync('src/i18n/routes.ts', 'utf8').includes('www.tauva.hk');
+const expected = tauva ? 'contact@tauva.hk' : 'contact@bings.tech';
+const browser = await chromium.launch({ channel: 'chrome' });
+
+async function check(mobile) {
+  const page = await browser.newPage({ viewport: mobile ? { width: 375, height: 812 } : { width: 1366, height: 850 },
+    reducedMotion: 'reduce', hasTouch: mobile, isMobile: mobile });
+  page.setDefaultTimeout(12000);
+  const errors = [];
+  page.on('pageerror', e => errors.push(e.message));
+  const url = base + '/zh-HK/mac-rental/#rental-plans';
+  const response = await page.goto(url, { timeout: 45000 });
+  assert.equal(response.status(), 200);
+  assert.ok((await response.text()).includes('id="mac-specs"'), 'Expected new comparison table in published HTML');
+  const find = selector => page.locator(selector);
+  const click = el => mobile ? el.tap() : el.click();
+  const total = () => find('.mac-summary strong').innerText();
+  const close = async () => {
+    await click(find('dialog .mac-dialog-head button'));
+    await find('dialog').waitFor({ state: 'hidden' });
+  };
+  await page.evaluate(() => document.fonts.ready);
+  assert.match(await total(), /2,599/);
+  await click(find('.mac-accounts label').first());
+  assert.match(await total(), /1,199/);
+  await click(find('.mac-accounts label').last());
+  await click(find('.mac-term label').last());
+  assert.match(await total(), /10,497/);
+  const requests = [];
+  const track = req => requests.push(req.method() + ' ' + req.resourceType());
+  page.on('request', track);
+  await click(find('.mac-summary .mac-button:visible'));
+  assert.equal(await find('dialog h2').textContent(), '正在補貨，馬上就好');
+  assert.equal(await find('dialog a, dialog form').count(), 0);
+  await page.waitForTimeout(350);
+  page.off('request', track);
+  assert.deepEqual(requests, []);
+  await close();
+  assert.match(await total(), /10,497/);
+  assert.equal(page.url(), url);
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'Page overflow');
+  if (!mobile) {
+    for (const [selector, hasMac, hasAccount] of [
+      ['#mac-host + button', true, false],
+      ['#mac-account + button', false, true],
+      ['.mac-quote-link', true, true],
+    ]) {
+      await click(find(selector));
+      const link = new URL(await find('dialog a.mac-button').getAttribute('href'));
+      assert.equal(link.protocol, 'mailto:');
+      assert.equal(link.pathname.toLowerCase(), expected);
+      const body = link.searchParams.get('body');
+      assert.equal(body.includes('Mac mini M6'), hasMac);
+      assert.equal(body.includes('Claude 10x'), hasAccount);
+      assert.ok(body.includes(hasMac ? (hasAccount ? '10,497' : '3,597') : '6,900'));
+      await close();
+    }
+    await click(find('a[href="#mac-specs"]'));
+    await click(find('.mac-comparison button').last());
+    assert.equal(await total(), '待報價');
+    assert.equal(await find('.mac-comparison button').last().getAttribute('aria-pressed'), 'true');
+    await click(find('.mac-summary .mac-button:visible'));
+    assert.equal(await find('dialog').getAttribute('data-mode'), 'enquire');
+    assert.ok(decodeURIComponent(await find('dialog a.mac-button').getAttribute('href')).includes('M5 Pro'));
+    await close();
+  }
+  assert.deepEqual(errors, []);
+  await page.close();
+}
+
+try {
+  await check(false);
+  if (local) await check(true);
+  console.log(base, 'PASS rental estimates, separate inquiries, specs and restock', local ? '+ 375px touch' : '');
+} finally {
+  await browser.close();
+  if (server) await server.close();
+}

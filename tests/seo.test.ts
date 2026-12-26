@@ -245,7 +245,10 @@ test('production HTML, sitemap and permanent redirects agree on every public URL
       if (page === 'mac-rental') {
         assert.match(html, /<table class="mac-comparison">/);
         assert.ok(html.includes('2,599–3,499'));
-        assert.ok(html.includes('7,797') && html.includes('10,497'));
+        assert.ok(html.includes('id="mac-specs"'));
+        for (const item of ['1,199', '1,400', '2,300', 'M5 Pro', 'Claude 5x', 'Claude 10x']) {
+          assert.ok(html.includes(item), 'Missing rental item ' + item);
+        }
         assert.match(html, /srcSet="[^"]+480w[^"]+960w/i);
         assert.ok(!html.includes('/sites/mac/mac-mini.webp"'));
         assert.ok(html.includes('href="' + prefixes[lang] + '/blog/remote-mac-mini-checklist/"'));
