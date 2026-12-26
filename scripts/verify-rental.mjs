@@ -11,6 +11,27 @@ const tauva = readFileSync('src/i18n/routes.ts', 'utf8').includes('www.tauva.hk'
 const expected = tauva ? 'contact@tauva.hk' : 'contact@bings.tech';
 const browser = await chromium.launch({ channel: 'chrome' });
 
+// The static page can accept native radio clicks before the route bundle arrives.
+async function checkEarlySelection() {
+  const page = await browser.newPage({ reducedMotion: 'reduce' });
+  const gate = Promise.withResolvers();
+  await page.route('**/assets/MacRental-*.js', async route => {
+    await gate.promise;
+    await route.continue();
+  });
+  try {
+    await page.goto(base + '/zh-HK/mac-rental/#rental-plans', { waitUntil: 'domcontentloaded' });
+    await page.locator('.mac-accounts label').last().click();
+    await page.locator('.mac-term label').last().click();
+    assert.equal(await page.locator('[name=rental-term]:checked').inputValue(), '3');
+  } finally {
+    gate.resolve();
+  }
+  await page.locator('.mac-rental[data-ready]').waitFor();
+  assert.match(await page.locator('.mac-summary strong').innerText(), /10,497/);
+  await page.close();
+}
+
 async function check(mobile) {
   const page = await browser.newPage({ viewport: mobile ? { width: 375, height: 812 } : { width: 1366, height: 850 },
     reducedMotion: 'reduce', hasTouch: mobile, isMobile: mobile });
@@ -28,6 +49,7 @@ async function check(mobile) {
     await click(find('dialog .mac-dialog-head button'));
     await find('dialog').waitFor({ state: 'hidden' });
   };
+  await find('.mac-rental[data-ready]').waitFor();
   await page.evaluate(() => document.fonts.ready);
   assert.match(await total(), /2,599/);
   await click(find('.mac-accounts label').first());
@@ -79,8 +101,11 @@ async function check(mobile) {
 
 try {
   await check(false);
-  if (local) await check(true);
-  console.log(base, 'PASS rental estimates, separate inquiries, specs and restock', local ? '+ 375px touch' : '');
+  if (local) {
+    await check(true);
+    await checkEarlySelection();
+  }
+  console.log(base, 'PASS rental estimates, separate inquiries, specs and restock', local ? '+ 375px touch + early selection' : '');
 } finally {
   await browser.close();
   if (server) await server.close();

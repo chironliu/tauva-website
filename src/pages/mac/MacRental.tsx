@@ -1,5 +1,5 @@
 import { signal } from '../../interactions';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ArrowDown, ArrowRight, ArrowUp, CalendarDays, Check, Copy as CopyIcon, Mail, PackageOpen, ReceiptText, X } from 'lucide-react';
 import { contactEmail, useSite } from '../../i18n';
 import { draftCopy } from '../../components/EmailDraft';
@@ -382,6 +382,22 @@ export default function MacRental() {
   const [order, setOrder] = useState<Order>({ device: defaultDevice, account: plans[0], months: 1 });
   const [modal, open] = useState<Modal | null>(null);
   const root = useRef<HTMLDivElement>(null);
+
+  // A radio may have been changed on the prerendered page before React attached.
+  useLayoutEffect(() => {
+    const container = root.current!;
+    const checked = (name: string) =>
+      container.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`)?.value;
+    const host = checked('rental-device');
+    const tier = checked('rental-tier');
+    const term = checked('rental-term');
+    const device = devices.find(d => hardwareName(d) === host) ?? defaultDevice;
+    const account = tier === 'none' ? null : plans.find(p => p.tier === tier) ?? plans[0];
+    const months = durations.find(value => String(value) === term) ?? 1;
+    setOrder(previous => previous.device === device && previous.account === account && previous.months === months
+      ? previous : { device, account, months });
+    container.dataset.ready = 'true';
+  }, []);
 
   function showModal(next: Modal) {
     if (next === 'host' || next === 'account' || next === 'enquire') {
