@@ -22,13 +22,13 @@ async function checkEarlySelection() {
   try {
     await page.goto(base + '/zh-HK/mac-rental/#rental-plans', { waitUntil: 'domcontentloaded' });
     await page.locator('.mac-accounts label').last().click();
-    await page.locator('.mac-term label').last().click();
-    assert.equal(await page.locator('[name=rental-term]:checked').inputValue(), '3');
+    await page.locator('.mac-terms label').last().click();
+    assert.equal(await page.locator('[name=rental-term]:checked').inputValue(), '12');
   } finally {
     gate.resolve();
   }
   await page.locator('.mac-rental[data-ready]').waitFor();
-  assert.match(await page.locator('.mac-summary strong').innerText(), /10,497/);
+  assert.match(await page.locator('.mac-summary strong').innerText(), /38,988/);
   await page.close();
 }
 
@@ -52,11 +52,23 @@ async function check(mobile) {
   await find('.mac-rental[data-ready]').waitFor();
   await page.evaluate(() => document.fonts.ready);
   assert.match(await total(), /2,599/);
+  assert.doesNotMatch(await find('#rental-plans').innerText(), /待報價|待报价|On request/i);
+  assert.equal(await find('.mac-summary .mac-saved').count(), 0);
+  assert.equal(await find('.mac-rates td').count(), 16);
   await click(find('.mac-accounts label').first());
   assert.match(await total(), /1,199/);
   await click(find('.mac-accounts label').last());
-  await click(find('.mac-term label').last());
-  assert.match(await total(), /10,497/);
+  if (!mobile) {
+    await click(find('.mac-terms label').nth(1));
+    assert.match(await total(), /10,197/);
+    await click(find('.mac-terms label').nth(2));
+    assert.match(await total(), /19,794/);
+  }
+  await click(find('.mac-terms label').last());
+  assert.match(await total(), /38,988/);
+  assert.equal(await find('.mac-summary .mac-saved b').innerText(), '¥3,000');
+  assert.deepEqual(await find('.mac-terms label span').allTextContents(),
+    ['¥1,199/ 月', '¥1,099/ 月', '¥999/ 月', '¥949/ 月']);
   const requests = [];
   const track = req => requests.push(req.method() + ' ' + req.resourceType());
   page.on('request', track);
@@ -67,7 +79,7 @@ async function check(mobile) {
   page.off('request', track);
   assert.deepEqual(requests, []);
   await close();
-  assert.match(await total(), /10,497/);
+  assert.match(await total(), /38,988/);
   assert.equal(page.url(), url);
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'Page overflow');
   if (!mobile) {
@@ -83,14 +95,18 @@ async function check(mobile) {
       const body = link.searchParams.get('body');
       assert.equal(body.includes('Mac mini M6'), hasMac);
       assert.equal(body.includes('Claude 10x'), hasAccount);
-      assert.ok(body.includes(hasMac ? (hasAccount ? '10,497' : '3,597') : '6,900'));
+      assert.equal(body.includes('¥3,000'), hasMac);
+      assert.ok(body.includes('12 個月'));
+      assert.ok(body.includes(hasMac ? (hasAccount ? '38,988' : '11,388') : '27,600'));
       await close();
     }
     await click(find('a[href="#mac-specs"]'));
     await click(find('.mac-comparison button').last());
-    assert.equal(await total(), '待報價');
+    assert.match(await total(), /61,188/);
+    assert.equal(await find('.mac-summary .mac-saved b').innerText(), '¥10,800');
+    assert.equal(await find('.mac-rates [data-current="true"] [data-active="true"]').innerText(), '¥2,799');
     assert.equal(await find('.mac-comparison button').last().getAttribute('aria-pressed'), 'true');
-    await click(find('.mac-summary .mac-button:visible'));
+    await click(find('.mac-quote-link'));
     assert.equal(await find('dialog').getAttribute('data-mode'), 'enquire');
     assert.ok(decodeURIComponent(await find('dialog a.mac-button').getAttribute('href')).includes('M5 Pro'));
     await close();
@@ -105,7 +121,7 @@ try {
     await check(true);
     await checkEarlySelection();
   }
-  console.log(base, 'PASS rental estimates, separate inquiries, specs and restock', local ? '+ 375px touch + early selection' : '');
+  console.log(base, 'PASS 4 rental terms, savings, separate inquiries, specs and restock', local ? '+ 375px touch + early selection' : '');
 } finally {
   await browser.close();
   if (server) await server.close();

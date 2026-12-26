@@ -76,7 +76,6 @@ type PlanProps = {
 
 function DeviceTable({ copy, order, update }: Omit<PlanProps, 'open'>) {
   const rows = [
-    [copy.monthly, ...devices.map(d => d.monthly === null ? copy.pending : money(d.monthly))],
     [copy.fields[0], ...devices.map(d => d.cores)],
     [copy.fields[1], ...devices.map(d => d.ram + ' GB')],
     [copy.fields[2], ...devices.map(d => d.ssd)],
@@ -105,6 +104,16 @@ function DeviceTable({ copy, order, update }: Omit<PlanProps, 'open'>) {
               </th>
             ))}
           </tr></thead>
+          <tbody className="mac-rates">
+            {durations.map(term => (
+              <tr key={term} data-term={term} data-current={term === order.months}>
+                <th scope="row">{copy.duration[term]} · {copy.monthly}</th>
+                {devices.map(d => (
+                  <td key={hardwareName(d)} data-active={d === order.device}>{money(d.monthly[term])}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
           <tbody>{rows.map(([label, ...values]) => (
             <tr key={label}>
               <th scope="row">{label}</th>
@@ -144,19 +153,24 @@ function RentalPlans({ copy, order, update, open }: PlanProps) {
                 <span>Mac mini</span>
                 <strong>{d.chip}</strong>
                 <span>{d.ram} GB + {d.ssd}</span>
-                <b>{d.monthly === null ? copy.pending : money(d.monthly)}{d.monthly && <small>{copy.month}</small>}</b>
+                <b>{money(d.monthly[months])}<small>{copy.month}</small></b>
               </label>
             ))}
           </div>
-          <fieldset className="mac-term">
+          <fieldset className="mac-period" aria-describedby="mac-period-note">
             <legend><CalendarDays size={18} aria-hidden="true" />{copy.term}</legend>
-            {durations.map(value => (
-              <label key={value}>
-                <input className="sr-only" type="radio" name="rental-term" value={value}
-                  checked={months === value} onChange={() => update({ months: value })} />
-                <Icon name="check" />{copy.duration[value]}
-              </label>
-            ))}
+            <p id="mac-period-note">{copy.termNote}</p>
+            <div className="mac-terms">
+              {durations.map(value => (
+                <label key={value}>
+                  <input className="sr-only" type="radio" name="rental-term" value={value}
+                    checked={months === value} onChange={() => update({ months: value })} />
+                  <Check aria-hidden="true" size={16} />
+                  <strong>{copy.duration[value]}</strong>
+                  <span>{money(device.monthly[value])}{copy.month}</span>
+                </label>
+              ))}
+            </div>
           </fieldset>
           <div className="mac-row">
             <h3 id="mac-account">{copy.subscription}</h3>
@@ -181,20 +195,21 @@ function RentalPlans({ copy, order, update, open }: PlanProps) {
               <dl>
                 {quote.lines.map(line => <div key={line.name}><dt>{line.name}</dt><dd>{line.price}</dd></div>)}
                 {!account && <div><dt>{copy.noAccount}</dt><dd>+¥0</dd></div>}
-                <div><dt>{quote.total ? copy.calculation : copy.term}</dt><dd>{quote.calculation}</dd></div>
+                <div><dt>{copy.calculation}</dt><dd>{quote.calculation}</dd></div>
               </dl>
               <div className="mac-total">
                 {copy.total}
-                <strong key={quote.total}>{quote.total && <small>CNY</small>}{quote.total ?? copy.pending}</strong>
+                <strong key={quote.total}><small>CNY</small>{quote.total}</strong>
               </div>
+              {quote.savings > 0 && <div className="mac-saved">{copy.saved} <b>{money(quote.savings)}</b></div>}
             </div>
             <p>{copy.priceNote}</p>
-            <button type="button" className="mac-button" onClick={() => open(quote.total ? 'restock' : 'enquire')}
+            <button type="button" className="mac-button" onClick={() => open('restock')}
               aria-haspopup="dialog" aria-describedby="rental-payment">
-              {quote.total ? copy.confirm : copy.enquire}<ArrowRight size={20} aria-hidden="true" />
+              {copy.confirm}<ArrowRight size={20} aria-hidden="true" />
             </button>
             <p id="rental-payment">{copy.payment}</p>
-            {quote.total && <button className="mac-quote-link" onClick={() => open('enquire')}>{copy.enquire}</button>}
+            <button className="mac-quote-link" onClick={() => open('enquire')}>{copy.enquire}</button>
           </div>
           <a className="mac-button mail-fallback" href={'mailto:' + contactEmail}>{copy.contact}</a>
         </aside>
@@ -302,7 +317,8 @@ function RentalRequest({ copy, order, scope }: Pick<PlanProps, 'copy' | 'order'>
       <div className="mac-review">
         {quote.lines.map(line => <div key={line.name}><strong>{line.name}</strong> {line.price}</div>)}
         <span>{quote.calculation}</span>
-        <div className="mac-total">{copy.total}<strong>{quote.total && <small>CNY</small>}{quote.total ?? copy.pending}</strong></div>
+        <div className="mac-total">{copy.total}<strong><small>CNY</small>{quote.total}</strong></div>
+        {quote.savings > 0 && <div className="mac-saved">{copy.saved} <b>{money(quote.savings)}</b></div>}
       </div>
       <p>{copy.mailHint}</p>
       <a data-plan={account?.tier} href={mailto} className="mac-button">
@@ -355,9 +371,15 @@ function RentalDialog({ copy, order, modal, close }: Pick<PlanProps, 'copy' | 'o
                 <p>{body}</p>
                 {i === 0 && (
                   <table>
+                    <caption>{copy.term} · {copy.duration[order.months]}</caption>
                     <thead><tr><th>{copy.label}</th><th>{copy.price}</th></tr></thead>
                     <tbody>
-                      <tr><td>{hardwareName(defaultDevice)}</td><td>{money(defaultDevice.monthly)} {copy.month}</td></tr>
+                      {devices.map(d => (
+                        <tr key={hardwareName(d)}>
+                          <td>{hardwareName(d)}</td>
+                          <td>{money(d.monthly[order.months])} {copy.month}</td>
+                        </tr>
+                      ))}
                       {plans.map(plan => (
                         <tr key={plan.tier}>
                           <td>{plan.tier}</td>

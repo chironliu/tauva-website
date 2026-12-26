@@ -88,7 +88,7 @@
 .mac-plans > .mac-row { margin-bottom: 22px; }
 .mac-options h3 { font-size: 18px; font-weight: 600; }
 .mac-options .mac-row { margin-bottom: 9px; }
-.mac-devices, .mac-accounts { display: grid; gap: 10px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.mac-devices, .mac-accounts, .mac-terms { display: grid; gap: 10px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .mac-accounts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .mac-options :is(.mac-devices,.mac-accounts) label {
   display: flex;
@@ -125,7 +125,20 @@
 .mac-options small { font-size: 13px; margin-left: 4px; font-weight: 400; color: var(--mac-copy); }
 .mac-accounts strong { font-size: 17px; font-weight: 600; padding-right: 18px; }
 .mac-accounts span { margin-top: auto; padding-top: 9px; }
-.mac-options .mac-term { border-block: 1px solid var(--mac-line); margin: 22px 0 15px; padding: 17px 0; }
+.mac-period { min-width: 0; margin-block: 22px 15px; }
+.mac-period legend { display: flex; gap: 8px; align-items: center; font-size: 18px; font-weight: 600; }
+.mac-period p { margin: 3px 0 12px; font-size: 14px; }
+.mac-terms label { position: relative; display: grid; justify-items: center; padding: 10px 4px; border: 1px solid #cfd7cb; border-radius: 10px; cursor: pointer; }
+.mac-terms label:hover { border-color: var(--mac-accent); }
+.mac-terms strong { font-weight: 600; }
+.mac-terms span { color: var(--mac-copy); white-space: nowrap; font-size: 14px; }
+.mac-terms svg { display: none; position: absolute; right: 7px; top: 7px; }
+.mac-terms label:has(:checked) { background: #365800; color: white; border-color: #365800; }
+.mac-terms :checked ~ span { color: #f3fae8; }
+.mac-terms :checked + svg { display: block; }
+.mac-saved { display: flex; justify-content: space-between; gap: 8px; color: #a6db4b; margin-top: 6px; font-size: 14px; }
+.mac-review .mac-saved { color: #365800; }
+.mac-document caption { text-align: left; margin-bottom: 8px; font-weight: 600; }
 .mac-inquiry .mac-term label { min-height: 44px; }
 .mac-summary { align-self: start; }
 .mac-summary dd { white-space: nowrap; }
@@ -155,10 +168,11 @@
   mix-blend-mode: multiply;
 }
 .mac-comparison strong { display: block; font-size: 18px; font-weight: 650; }
-.mac-comparison tbody tr:first-child td { font-weight: 600; }
-.mac-comparison tbody tr:last-child td { font-size: 14px; }
+.mac-rates td { font-weight: 600; }
+.mac-rates [data-current="true"] th { color: #365800; box-shadow: inset 4px 0 var(--mac-green); }
+.mac-rates [data-current="true"] [data-active="true"] { background: #365800; color: white; }
+.mac-comparison tbody:last-child tr:last-child td { font-size: 14px; }
 .mac-term { display: flex; gap: 12px; margin-top: 24px; min-width: 0; }
-.mac-term legend { float: left; display: flex; align-items: center; gap: 9px; min-height: 50px; margin-right: 14px; font-weight: 600; }
 .mac-term label {
   position: relative;
   flex: 1;
@@ -313,13 +327,13 @@ html:has(.mac-dialog[open]) { overflow: hidden; }
 @media (max-width: 740px) {
   .mac-devices { grid-template-columns: 1fr 1fr; }
   .mac-options :is(.mac-devices,.mac-accounts) label { padding: 12px; }
-  .mac-options .mac-term { margin: 16px 0 8px; padding: 12px 0; }
+  .mac-period { margin-block: 16px 8px; }
+  .mac-period legend { font-size: 16px; }
   .mac-devices strong { font-size: 19px; }
   .mac-options b { padding-top: 2px; font-size: 16px; }
   .mac-plans h2 { font-size: clamp(22px, 5.9vw, 28px); }
   .mac-plans > .mac-row { margin-bottom: 8px; }
   .mac-term { font-size: 14px; gap: 8px; }
-  .mac-term legend { min-height: 46px; gap: 6px; margin-right: 4px; }
   .mac-summary { padding: 18px; }
   .mac-summary h3 { font-size: 18px; }
   .mac-summary dl { gap: 8px; margin: 12px 0; font-size: 14px; }
@@ -333,6 +347,10 @@ html:has(.mac-dialog[open]) { overflow: hidden; }
   .mac-comparison th:first-child { position: sticky; left: 0; z-index: 1; padding: 9px; width: 96px; box-shadow: 1px 0 var(--mac-line); }
   .mac-comparison strong { font-size: 15px; }
 }
+@media (max-width: 600px), (min-width: 981px) and (max-width: 1060px) {
+  .mac-terms { grid-template-columns: 1fr 1fr; }
+  .mac-terms label { padding: 7px 4px; }
+}
 @media (max-width: 520px) {
   .mac-accounts { grid-template-columns: 1fr; gap: 7px; }
   .mac-options .mac-accounts label { flex-direction: row; align-items: center; justify-content: space-between; padding: 12px 12px 12px 36px; }
@@ -343,7 +361,6 @@ html:has(.mac-dialog[open]) { overflow: hidden; }
   .mac-row :is(a,button) { font-size: 13px; }
 }
 @media (max-width: 380px) {
-  .mac-term legend svg { display: none; }
   .mac-summary dl { font-size: 13px; }
   .mac-total strong { font-size: 26px; }
   .mac-summary { padding: 16px 12px; }

@@ -1,4 +1,4 @@
-import { rentRange } from '../../pages/mac/plans';
+import { hostRange } from '../../pages/mac/plans';
 import type { Locale } from '../../i18n/routes';
 
 type Options = {
@@ -19,7 +19,7 @@ export const options: Record<Locale, Options> = {
       ['Google Workspace', '用 Gemini Enterprise 搜尋獲授權的 Drive 文件，列出條款及來源。', '用 2 個權限不同的帳戶提問，核對文件及引用。'],
       ['Microsoft 365 Copilot', '從會議記錄整理跟進事項，草擬 Outlook 電郵。', '選 1 場會議，請主持人核實負責人和限期。'],
       ['模型 API 採購', '把核對步驟接入訂單系統，將差異交給同事處理。', '用 30 筆請求測試繁忙一分鐘的用量和錯誤。'],
-      ['Mac mini 遙距租用', '需要專屬 macOS 裝置執行開發工具，從現有電腦遙距操作。', '參考月租人民幣 ' + rentRange + ' 元。先在 2 個時段試連。'],
+      ['Mac mini 遙距租用', '需要專屬 macOS 裝置執行開發工具，從現有電腦遙距操作。', '主機月租人民幣 ' + hostRange + ' 元，帳戶另計。先在 2 個時段試連。'],
     ],
     evidence: '可以自行核對的數字',
     observations: [
@@ -35,7 +35,7 @@ export const options: Record<Locale, Options> = {
       ['Google Workspace', '用 Gemini Enterprise 搜索获授权的 Drive 文件，列出条款和来源。', '用 2 个权限不同的账号提问，核对文件和引用。'],
       ['Microsoft 365 Copilot', '从会议记录整理待办事项，起草 Outlook 邮件。', '选 1 场会议，请主持人核实负责人和期限。'],
       ['模型 API 采购', '把核对步骤接入订单系统，将差异交给同事处理。', '用 30 笔请求测试高峰一分钟的用量和错误。'],
-      ['Mac mini 远程租用', '需要专属 macOS 设备运行开发工具，从现有电脑远程操作。', '参考月租人民币 ' + rentRange + ' 元。先在 2 个时段试连。'],
+      ['Mac mini 远程租用', '需要专属 macOS 设备运行开发工具，从现有电脑远程操作。', '主机月租人民币 ' + hostRange + ' 元，账号另计。先在 2 个时段试连。'],
     ],
     evidence: '可以自行核对的数字',
     observations: [
@@ -51,7 +51,7 @@ export const options: Record<Locale, Options> = {
       ['Google Workspace', 'Search permitted Drive documents with Gemini Enterprise and trace a clause to its source.', 'Ask with two accounts that have different permissions. Check the source links.'],
       ['Microsoft 365 Copilot', 'Extract actions from meeting notes and draft a follow-up in Outlook.', 'Pick one meeting. Ask the chair to check the owners and deadlines.'],
       ['Model API procurement', 'Send document checks to an order system and flag differences for staff.', 'Test 30 requests in one peak minute. Record tokens and errors.'],
-      ['Remote Mac mini', 'Run development tools on a dedicated macOS desktop from your current computer.', 'Budget CNY ' + rentRange + ' a month. Test the connection at two different times.'],
+      ['Remote Mac mini', 'Run development tools on a dedicated macOS desktop from your current computer.', 'Mac rental costs CNY ' + hostRange + ' a month, excluding accounts. Test the connection at two different times.'],
     ],
     evidence: 'Check the numbers',
     observations: [
