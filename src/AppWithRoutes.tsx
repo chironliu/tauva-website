@@ -3,6 +3,7 @@ import { useSite } from './i18n';
 import { type BlogPage, type Page } from './i18n/routes';
 import Header from './components/Header';
 import Footer from './components/Footer';
+import CastCardsLayout from './components/CastCardsLayout';
 
 export type SitePage = Exclude<Page, BlogPage>;
 
@@ -58,8 +59,10 @@ export default function AppWithRoutes({ page, View }: Props) {
     else restore();
   }, [page]);
 
-  // This app-linked document has its own language navigation and privacy contact.
-  if (page === 'castdice/privacy' && View) return <View />;
+  // Keep app-linked pages focused on CastCards in every language.
+  if (View && (page === 'castdice' || page === 'castdice/privacy' || page === 'castdice/terms')) {
+    return <CastCardsLayout page={page}><View /></CastCardsLayout>;
+  }
 
   return (
     <>

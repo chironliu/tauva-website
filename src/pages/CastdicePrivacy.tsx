@@ -1,7 +1,5 @@
-import AnalyticsChoice from '../components/AnalyticsChoice';
-import { Wordmark } from '../components/Header';
-import { contactEmail, useSite } from '../i18n';
-import { languageNames, locales, localizedPath, type Locale } from '../i18n/routes';
+import { useSite } from '../i18n';
+import type { Locale } from '../i18n/routes';
 
 const processorTerms = 'https://www.tencentcloud.com/document/product/1300/78953';
 const privacyEmail = 'privacy@tauva.hk';
@@ -24,7 +22,7 @@ const notices: Record<Locale, Notice> = {
         id: 'account', title: '登入與帳戶資料',
         paragraphs: [
           '登入時，我們會用電郵地址、用戶名稱及登入識別碼核對身份，保障帳戶安全。如你使用密碼，伺服器會保存密碼的雜湊值。如你選用 Apple 或 Google 登入，我們會核對該服務提供的識別碼及電郵地址（如有）。',
-          '如需管理分期或查閱分期報告，請先在個人資料填寫聯絡電話。電話會隨帳戶保存。',
+          '聯絡電話可選填。早期版本使用分期功能時可能仍會提示填寫。如你提供電話號碼，我們會隨帳戶保存。',
           '使用 Google 登入時，視乎你使用的功能及授權，Google 登入元件可能處理姓名、電郵、電話及概略位置。提供及分析服務時，元件也可能使用用戶識別碼及其他資料。分析用途還可能涉及裝置識別碼及使用資料。',
         ],
       },
@@ -47,7 +45,7 @@ const notices: Record<Locale, Notice> = {
       {
         id: 'castai', title: 'CastAI 會收到甚麼？',
         paragraphs: [
-          '你可自行選擇向 CastAI 提問。若你尚未設定 AI 分享，可按輸入欄提示，只傳送當次文字問題。這不會開啟持續分享。CastAI 透過騰訊雲 TokenHub 使用 DeepSeek 模型處理問題，並以獨立的訪客識別碼連繫歷史對話。',
+          '你可自行選擇向 CastAI 提問。若你尚未設定 AI 分享，每次傳送前須先確認只傳送當次文字問題。早期版本會在輸入欄提示。單次傳送不會開啟持續分享。CastAI 透過騰訊雲 TokenHub 使用 DeepSeek 模型處理問題，並以獨立的訪客識別碼連繫歷史對話。',
           '另行允許 AI 分享後，對話可使用附件及從對話整理的偏好。你主動傳送的圖片或 PDF 會上傳至 Cloudflare R2，供 AI 處理。請先遮蓋敏感資料。',
           '一般查帳會在本機理解問題。若你已允許分享，並選擇讓 CastAI 理解查帳問題，模型只會收到你確認的問題，不會附上帳本明細。你可在「設定 → 私隱與通知」撤回許可。撤回會停止後續分享，已傳送的資料按下列期限處理。',
         ],
@@ -82,7 +80,7 @@ const notices: Record<Locale, Notice> = {
         id: 'account', title: '登录与账户资料',
         paragraphs: [
           '登录时，我们会用邮箱、用户名和登录标识符核实身份，保护账户安全。如果你使用密码，服务器会保存密码的哈希值。如果你使用 Apple 或 Google 登录，我们会核验该服务提供的标识符和邮箱地址（如有）。',
-          '如需管理分期或查看分期报告，请先在个人资料中填写联系电话。号码会保存在你的账户中。',
+          '联系电话可选填。早期版本使用分期功能时可能仍会提示填写。如果你提供电话号码，我们会将它保存在你的账户中。',
           '使用 Google 登录时，根据你使用的功能和授权，Google 登录组件可能处理姓名、邮箱、电话和大致位置。为提供和分析服务，组件还可能使用用户标识符和其他数据。分析用途还可能涉及设备标识符和使用数据。',
         ],
       },
@@ -105,7 +103,7 @@ const notices: Record<Locale, Notice> = {
       {
         id: 'castai', title: 'CastAI 会收到什么？',
         paragraphs: [
-          '你可以自行选择向 CastAI 提问。如果你尚未设置 AI 分享，可以按输入栏提示，只发送本次文字问题。这不会开启持续分享。CastAI 通过腾讯云 TokenHub 使用 DeepSeek 模型处理问题，通过单独的访客标识符关联历史对话。',
+          '你可以自行选择向 CastAI 提问。如果你尚未设置 AI 分享，每次发送前需先确认只发送本次文字问题。早期版本会在输入栏提示。单次发送不会开启持续分享。CastAI 通过腾讯云 TokenHub 使用 DeepSeek 模型处理问题，通过单独的访客标识符关联历史对话。',
           '另行允许 AI 分享后，对话可以使用附件和从对话中提取的偏好。你主动发送的图片或 PDF 会上传至 Cloudflare R2，供 AI 处理。请先遮盖敏感信息。',
           '普通查账在本机理解问题。如果你已允许分享，并选择让 CastAI 理解查账问题，模型只会收到你确认的问题，不会附上账本明细。你可在“设置 → 隐私与通知”撤回授权。撤回会停止后续分享，已发送的数据按下列期限处理。',
         ],
@@ -140,7 +138,7 @@ const notices: Record<Locale, Notice> = {
         id: 'account', title: 'Signing in',
         paragraphs: [
           'We use your email, username and sign-in identifiers to manage and secure your account. For password sign-in, we store a password hash. If you choose Apple or Google, we verify the identifier and any email address the provider supplies.',
-          'To manage instalments or view instalment reports, you need to add a contact number to your profile. We keep it with your account details.',
+          'Your contact number is optional. Earlier versions may still ask for it when you use instalment features. If you provide a number, we keep it with your account details.',
           'If you choose Google sign-in, Google’s sign-in component may process your name, email, phone number and approximate location to provide that service, depending on your settings and permissions. It may also use user identifiers and other data for functionality and analytics, and device identifiers and usage data for analytics.',
         ],
       },
@@ -163,7 +161,7 @@ const notices: Record<Locale, Notice> = {
       {
         id: 'castai', title: 'What does CastAI receive?',
         paragraphs: [
-          'If you have not set an AI sharing preference, you can follow the prompt in the message field to send a single text question. This does not enable ongoing sharing. CastAI uses the DeepSeek model through Tencent Cloud TokenHub to answer your questions. A separate guest identifier links your conversations.',
+          'If you have not set an AI sharing preference, we ask you to confirm each time you send a single text question. Earlier versions show a prompt in the message field. Sending one question does not enable ongoing sharing. CastAI uses the DeepSeek model through Tencent Cloud TokenHub to answer your questions. A separate guest identifier links your conversations.',
           'If you separately allow AI sharing, chat can use attachments and preferences derived from conversations. Images or PDFs you choose to send are uploaded to Cloudflare R2 for AI processing. Redact sensitive information first.',
           'Regular ledger searches interpret questions on your device. If you allow sharing and choose AI assistance, the model receives the question you confirm without your ledger entries. You can withdraw permission in Settings → Privacy and notifications. This stops future sharing. The retention periods below apply to previously shared data.',
         ],
@@ -193,26 +191,11 @@ const notices: Record<Locale, Notice> = {
 };
 
 export default function CastdicePrivacy() {
-  const { locale, href, t } = useSite();
+  const { locale, t } = useSite();
   const notice = notices[locale];
 
   return (
     <div className="bg-white text-slate-900">
-      <header className="bg-[#0c0f0d] text-white">
-        <a href="#main" className="tv-skip">{t('skip')}</a>
-        <div className="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-5 py-3 sm:px-10">
-          <Wordmark />
-          <nav className="flex flex-wrap gap-x-5 text-sm" aria-label={t('language')}>
-            {locales.map(lang => (
-              <a key={lang} href={localizedPath(lang, '/castdice/privacy')} lang={lang}
-                aria-current={lang === locale ? 'page' : undefined}
-                className="inline-flex min-h-11 items-center hover:underline aria-[current=page]:text-lime-300">
-                {languageNames[lang]}
-              </a>
-            ))}
-          </nav>
-        </div>
-      </header>
       <main id="main" tabIndex={-1} className="mx-auto max-w-4xl px-5 py-10 sm:px-10 sm:py-16">
         <article>
           <h1 className="text-3xl font-semibold tracking-tight sm:text-5xl">{t('title.castdice/privacy')}</h1>
@@ -237,16 +220,6 @@ export default function CastdicePrivacy() {
           </section>
         </article>
       </main>
-      <footer className="bg-[#0c0f0d] text-sm text-white">
-        <div className="mx-auto max-w-4xl px-5 py-6 sm:px-10">
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-            <a href={href('/')} className="inline-flex min-h-11 items-center hover:underline">Tauva Limited</a>
-            <a href={href('/blog')} className="inline-flex min-h-11 items-center hover:underline">{t('blog')}</a>
-            <a href={'mailto:' + contactEmail} className="inline-flex min-h-11 items-center hover:underline">{contactEmail}</a>
-          </div>
-          <AnalyticsChoice />
-        </div>
-      </footer>
     </div>
   );
 }

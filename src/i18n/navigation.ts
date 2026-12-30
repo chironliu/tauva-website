@@ -155,7 +155,7 @@ export function navigationFor(locale: Locale) {
       heading: m.finance,
       overview: link(t.finance, '/finance'),
       items: [
-        link('CastDice', '/castdice', t.title.castdice),
+        link('CastCards', '/castdice', t.title.castdice),
         link(t.terminal, '/finance#terminal', m.terminal),
       ],
       related: [link(t.approach, company.path)],

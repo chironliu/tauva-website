@@ -82,3 +82,23 @@ for (const locale of locales) {
       'The ledger must explain server storage in the paragraph about saved entries.');
   });
 }
+
+const sharing = {
+  'zh-HK': { phone: /聯絡電話可選填/, legacy: /早期版本.*分期/, confirm: /確認.*當次文字問題|確認.*這次的文字問題/, ongoing: /不會開啟持續分享/ },
+  'zh-CN': { phone: /联系电话可选填/, legacy: /早期版本.*分期/, confirm: /确认.*本次文字问题/, ongoing: /不会开启持续分享/ },
+  en: { phone: /contact number is optional/i, legacy: /earlier versions.*instalment/i, confirm: /confirm.*(?:single|one|this) text question/i, ongoing: /does not enable ongoing sharing/i },
+};
+
+for (const locale of locales) {
+  test(`CastCards explains optional phone numbers and one-time AI consent in ${locale}`, async () => {
+    const { body } = await renderPage(route, locale);
+    const account = body.match(/<section\b[^>]*id="account"[^>]*>(.*?)<\/section>/s)?.[1] ?? '';
+    const castai = body.match(/<section\b[^>]*id="castai"[^>]*>(.*?)<\/section>/s)?.[1] ?? '';
+    const rules = sharing[locale];
+    assert.match(account, rules.phone);
+    assert.match(account, rules.legacy);
+    assert.match(castai, rules.confirm);
+    assert.match(castai, rules.ongoing);
+    for (const label of ['TokenHub', 'DeepSeek', 'Cloudflare R2']) assert.ok(castai.includes(label));
+  });
+}

@@ -12,7 +12,7 @@ export const faq: Record<Locale, FAQ> = {
       ['整合費用怎樣估算？', '分開列出軟件授權、一次性接駁與測試、每月模型用量及選用的裝置月租。提供使用人數、繁忙一分鐘的請求量及資料來源，便可按相同範圍比較報價。'],
     ],
     finance: [
-      ['CastDice 如何推薦用卡？', 'CastDice 按消費類別、金額及你已有的信用卡比較預計回贈。請核對發卡行最新條款、登記要求、回贈上限及不適用項目。'],
+      ['CastCards 如何推薦用卡？', 'CastCards 按消費類別、金額及你已有的信用卡比較預計回贈。請核對發卡行最新條款、登記要求、回贈上限及不適用項目。'],
       ['示範會讀取我的交易嗎？', '不會。頁面只以六筆虛構港元金額在瀏覽器計算。無須提供帳戶、卡號或交易紀錄。'],
       ['超過門檻是否代表有問題？', '門檻只用來決定哪些記錄需人手覆核。示範不判定欺詐、不執行交易，亦不提供投資建議。'],
     ],
@@ -26,7 +26,7 @@ export const faq: Record<Locale, FAQ> = {
       ['集成费用如何估算？', '分别列出软件授权、一次性接入与测试、每月模型用量和可选的设备月租。提供使用人数、高峰一分钟的请求量和数据源，就能按相同范围比较报价。'],
     ],
     finance: [
-      ['CastDice 如何推荐用卡？', 'CastDice 按消费类别、金额和你已有的信用卡比较预计返现。请核对发卡行最新条款、登记要求、返现上限和排除项目。'],
+      ['CastCards 如何推荐用卡？', 'CastCards 按消费类别、金额和你已有的信用卡比较预计返现。请核对发卡行最新条款、登记要求、返现上限和排除项目。'],
       ['演示会读取我的交易吗？', '不会。页面只用六笔虚构港元金额在浏览器计算。无需提供账户、卡号或交易记录。'],
       ['超过阈值是否代表有问题？', '阈值只用来决定哪些记录需要人工复核。演示不判定欺诈、不执行交易，也不提供投资建议。'],
     ],
@@ -40,7 +40,7 @@ export const faq: Record<Locale, FAQ> = {
       ['How do we compare integration costs?', 'Separate software licences, one-off integration and testing, monthly model usage and optional hardware rental. Provide headcount, peak requests per minute and data sources to get comparable quotes.'],
     ],
     finance: [
-      ['How does CastDice recommend a card?', 'CastDice compares estimated rewards on cards you already hold for a spending category and amount. Verify current terms, enrolment, caps and exclusions with the issuer.'],
+      ['How does CastCards recommend a card?', 'CastCards compares estimated rewards on cards you already hold for a spending category and amount. Verify current terms, enrolment, caps and exclusions with the issuer.'],
       ['Does this demonstration access my transactions?', 'No. It uses six fictional Hong Kong dollar amounts in this browser. It needs no account details, card numbers or transaction history.'],
       ['Is every flagged transaction a problem?', 'The threshold simply determines which records go to a person for review. The example cannot identify fraud, place trades or provide investment advice.'],
     ],

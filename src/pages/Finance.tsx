@@ -18,7 +18,7 @@ export default function Finance() {
         </div>
         <a className="review-product" href={href('/castdice')}>
           <CreditCard size={40} aria-hidden />
-          <strong>CastDice</strong>
+          <strong>CastCards</strong>
           <h2>{c.card}</h2>
           <p>{c.cardIntro}</p>
           <span className="tv-text-link">{c.open}<ArrowUpRight /></span>

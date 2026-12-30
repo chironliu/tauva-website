@@ -8,7 +8,7 @@ export function llmsIndex() {
   return [
     '# ' + common.en.name + (common['zh-HK'].name === common.en.name ? '' : ' · ' + common['zh-HK'].name),
     '',
-    '> Hong Kong enterprise AI integration for office workflows, model APIs and dedicated remote Macs. Financial technology includes CastDice, a credit card rewards comparison tool.',
+    '> Hong Kong enterprise AI integration for office workflows, model APIs and dedicated remote Macs. Financial technology includes CastCards, an app for tracking spending and card rewards.',
     '',
     '## Services',
     '',
@@ -17,7 +17,7 @@ export function llmsIndex() {
     link('mac-rental', 'Compare indicative monthly rents in CNY and check remote access, subscriptions and cancellation terms.'),
     link('monitor', 'Inspect dated model test samples. These are historical observations, not current capacity guarantees.'),
     link('finance', 'Review transaction exceptions with a synthetic example. No live trades or investment recommendations.'),
-    link('castdice', 'Compare existing cards for a purchase and check rewards against current issuer terms.'),
+    link('castdice', 'Track expenses, compare cards, check estimated rewards and contact app support.'),
     '',
     '## Guides',
     '',
