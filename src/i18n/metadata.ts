@@ -15,7 +15,7 @@ const descriptions = {
     'mac-rental': '比較 Mac mini 遙距租用方案的月費、裝置配置及 Claude 訂閱，了解連線方式、交付步驟及退租安排。下單前請向 Tauva 確認裝置所在地及可用名額。',
     finance: 'Tauva 的金融科技工具涵蓋交易覆核及 CastDice 信用卡使用推薦。用虛構交易測試金額門檻，查看哪些項目需要人手核對。',
     castdice: '認識 Tauva 的 CastDice 信用卡消費助手，了解如何比較消費回贈、管理卡片及查看應用程式的私隱和使用條款。',
-    'castdice/privacy': '閱讀 CastDice 私隱政策，了解應用程式如何處理卡片相關資料、裝置權限，以及私隱查詢的聯絡方法。',
+    'castdice/privacy': '了解你在 CastCards 記帳、核對回贈及使用 CastAI 時有哪些私隱選擇，以及如何查閱、更正或刪除資料。',
     'castdice/terms': '查閱 CastDice 服務條款，包括應用程式的使用範圍、用戶責任、服務限制與聯絡方法。',
     privacy: '閱讀 Tauva Limited 私隱政策，了解使用網站及服務時的資料收集、使用、保護安排及查詢渠道。',
     terms: '查閱 Tauva Limited 網站、API 及運算服務的使用條款，了解服務範圍、使用規則、責任及聯絡方式。',
@@ -29,7 +29,7 @@ const descriptions = {
     'mac-rental': '比较 Mac mini 远程租用方案的月费、设备配置和 Claude 订阅，了解连接方式、交付步骤和退租安排。下单前请向 Tauva 确认设备所在地及可用名额。',
     finance: 'Tauva 的金融科技工具包括交易复核和 CastDice 信用卡使用推荐。用虚构交易测试金额阈值，查看哪些项目需要人工核对。',
     castdice: '认识 Tauva 的 CastDice 信用卡消费助手，了解如何比较消费返现、管理卡片及查看应用的隐私和使用条款。',
-    'castdice/privacy': '阅读 CastDice 隐私政策，了解应用如何处理卡片相关数据、设备权限，以及隐私咨询的联系方式。',
+    'castdice/privacy': '了解你在 CastCards 记账、核对返现和使用 CastAI 时有哪些隐私选择，以及如何查阅、更正或删除信息。',
     'castdice/terms': '查阅 CastDice 服务条款，包括应用的使用范围、用户责任、服务限制与联系方式。',
     privacy: '阅读 Tauva Limited 隐私政策，了解使用网站及服务时的数据收集、使用、保护安排和咨询渠道。',
     terms: '查阅 Tauva Limited 网站、API 和计算服务的使用条款，了解服务范围、使用规则、责任和联系方式。',
@@ -43,7 +43,7 @@ const descriptions = {
     'mac-rental': 'Compare monthly fees, hardware and Claude subscriptions for remote Mac mini rentals. Check how to connect, when access starts and how to end your rental.',
     finance: 'Explore Tauva fintech tools. Try a transaction review threshold on fictional amounts and see how CastDice compares spending rewards on cards you hold.',
     castdice: 'Explore CastDice by Tauva, a credit card decision assistant. Compare spending rewards and review the app’s privacy policy and terms.',
-    'castdice/privacy': 'Read the CastDice privacy policy for details on how the app handles card data, device permissions and privacy enquiries.',
+    'castdice/privacy': 'Learn about your privacy choices in CastCards, from tracking spending and checking rewards to using CastAI. Find out how to access, correct or delete your information.',
     'castdice/terms': 'Read the CastDice terms of service, including permitted use, user responsibilities, service limitations and contact information.',
     privacy: 'Read the Tauva Limited privacy policy to learn how website and service data is collected, used and protected, and how to contact us.',
     terms: 'Review the terms of service for the Tauva Limited website, APIs and computing services, including scope, usage rules and responsibilities.',
@@ -80,7 +80,7 @@ export function siteMetadata(page: SitePage, locale: Locale) {
   if (page) {
     const crumbs = [[copy.home, home]];
     if (page.startsWith('castdice')) crumbs.push([copy.finance, pageUrl(locale, 'finance')]);
-    if (page.startsWith('castdice/')) crumbs.push(['CastDice', pageUrl(locale, 'castdice')]);
+    if (page.startsWith('castdice/')) crumbs.push([page === 'castdice/privacy' ? 'CastCards' : 'CastDice', pageUrl(locale, 'castdice')]);
     crumbs.push([title, url]);
     graph.push({
       '@type': 'BreadcrumbList',

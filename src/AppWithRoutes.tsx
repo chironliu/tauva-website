@@ -58,6 +58,9 @@ export default function AppWithRoutes({ page, View }: Props) {
     else restore();
   }, [page]);
 
+  // This app-linked document has its own language navigation and privacy contact.
+  if (page === 'castdice/privacy' && View) return <View />;
+
   return (
     <>
       <Header page={page} />
