@@ -84,9 +84,18 @@ for (const locale of locales) {
 }
 
 const sharing = {
-  'zh-HK': { phone: /聯絡電話可選填/, legacy: /早期版本.*分期/, confirm: /確認.*當次文字問題|確認.*這次的文字問題/, ongoing: /不會開啟持續分享/ },
-  'zh-CN': { phone: /联系电话可选填/, legacy: /早期版本.*分期/, confirm: /确认.*本次文字问题/, ongoing: /不会开启持续分享/ },
-  en: { phone: /contact number is optional/i, legacy: /earlier versions.*instalment/i, confirm: /confirm.*(?:single|one|this) text question/i, ongoing: /does not enable ongoing sharing/i },
+  'zh-HK': {
+    phone: /聯絡電話可選填/, legacy: /早期版本.*分期/, confirm: /每次傳送文字問題前.*確認/, ongoing: /不會開啟持續分享/,
+    context: ['單次授權', '相關對話', '偏好', '已儲存的 AI 記憶', '不會附加新檔案或帳目', '在支援附件的版本中'],
+  },
+  'zh-CN': {
+    phone: /联系电话可选填/, legacy: /早期版本.*分期/, confirm: /每次发送文字问题前.*确认/, ongoing: /不会开启持续分享/,
+    context: ['单次授权', '相关对话', '偏好', '已保存的 AI 记忆', '不会附加新文件或账目', '在支持附件的版本中'],
+  },
+  en: {
+    phone: /contact number is optional/i, legacy: /earlier versions.*instalment/i, confirm: /confirm each time you send a text question/i, ongoing: /does not enable ongoing sharing/i,
+    context: ['one-time permission', 'relevant chat history', 'preferences', 'saved AI memories', 'no new attachments or ledger entries', 'In versions that support attachments'],
+  },
 };
 
 for (const locale of locales) {
@@ -99,6 +108,7 @@ for (const locale of locales) {
     assert.match(account, rules.legacy);
     assert.match(castai, rules.confirm);
     assert.match(castai, rules.ongoing);
-    for (const label of ['TokenHub', 'DeepSeek', 'Cloudflare R2']) assert.ok(castai.includes(label));
+    for (const label of ['TokenHub', 'DeepSeek', 'Cloudflare R2', ...rules.context]) assert.ok(castai.includes(label), label);
+    assert.doesNotMatch(castai, /只傳送當次文字問題|只发送本次文字问题|only a single text question/);
   });
 }

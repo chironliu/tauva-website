@@ -45,8 +45,9 @@ const notices: Record<Locale, Notice> = {
       {
         id: 'castai', title: 'CastAI 會收到甚麼？',
         paragraphs: [
-          '你可自行選擇向 CastAI 提問。若你尚未設定 AI 分享，每次傳送前須先確認只傳送當次文字問題。早期版本會在輸入欄提示。單次傳送不會開啟持續分享。CastAI 透過騰訊雲 TokenHub 使用 DeepSeek 模型處理問題，並以獨立的訪客識別碼連繫歷史對話。',
-          '另行允許 AI 分享後，對話可使用附件及從對話整理的偏好。你主動傳送的圖片或 PDF 會上傳至 Cloudflare R2，供 AI 處理。請先遮蓋敏感資料。',
+          '若你尚未設定 AI 分享，每次傳送文字問題前都要確認。早期版本會在輸入欄提示。單次授權只適用於這次提問，不會開啟持續分享。',
+          '為回答你的問題，CastAI 會透過騰訊雲 TokenHub 將問題傳送給 DeepSeek。即使只授權一次，傳送的內容也可能包括相關對話、你的偏好及已儲存的 AI 記憶。我們以獨立的訪客識別碼連繫歷史對話。',
+          '單次提問不會附加新檔案或帳目。在支援附件的版本中，另行允許持續分享後才可傳送附件。你主動傳送的圖片或 PDF 會上傳至 Cloudflare R2，供 AI 處理。請先遮蓋敏感資料。',
           '一般查帳會在本機理解問題。若你已允許分享，並選擇讓 CastAI 理解查帳問題，模型只會收到你確認的問題，不會附上帳本明細。你可在「設定 → 私隱與通知」撤回許可。撤回會停止後續分享，已傳送的資料按下列期限處理。',
         ],
       },
@@ -103,8 +104,9 @@ const notices: Record<Locale, Notice> = {
       {
         id: 'castai', title: 'CastAI 会收到什么？',
         paragraphs: [
-          '你可以自行选择向 CastAI 提问。如果你尚未设置 AI 分享，每次发送前需先确认只发送本次文字问题。早期版本会在输入栏提示。单次发送不会开启持续分享。CastAI 通过腾讯云 TokenHub 使用 DeepSeek 模型处理问题，通过单独的访客标识符关联历史对话。',
-          '另行允许 AI 分享后，对话可以使用附件和从对话中提取的偏好。你主动发送的图片或 PDF 会上传至 Cloudflare R2，供 AI 处理。请先遮盖敏感信息。',
+          '如果你尚未设置 AI 分享，每次发送文字问题前都需要确认。早期版本会在输入栏提示。单次授权只适用于这次提问，不会开启持续分享。',
+          '为了回答你的问题，CastAI 会通过腾讯云 TokenHub 将问题发送给 DeepSeek。即使只授权一次，发送的内容也可能包括相关对话、你的偏好和已保存的 AI 记忆。我们使用单独的访客标识符关联历史对话。',
+          '单次提问不会附加新文件或账目。在支持附件的版本中，另行允许持续分享后才能发送附件。你主动发送的图片或 PDF 会上传至 Cloudflare R2，供 AI 处理。请先遮盖敏感信息。',
           '普通查账在本机理解问题。如果你已允许分享，并选择让 CastAI 理解查账问题，模型只会收到你确认的问题，不会附上账本明细。你可在“设置 → 隐私与通知”撤回授权。撤回会停止后续分享，已发送的数据按下列期限处理。',
         ],
       },
@@ -161,8 +163,9 @@ const notices: Record<Locale, Notice> = {
       {
         id: 'castai', title: 'What does CastAI receive?',
         paragraphs: [
-          'If you have not set an AI sharing preference, we ask you to confirm each time you send a single text question. Earlier versions show a prompt in the message field. Sending one question does not enable ongoing sharing. CastAI uses the DeepSeek model through Tencent Cloud TokenHub to answer your questions. A separate guest identifier links your conversations.',
-          'If you separately allow AI sharing, chat can use attachments and preferences derived from conversations. Images or PDFs you choose to send are uploaded to Cloudflare R2 for AI processing. Redact sensitive information first.',
+          'If you have not set an AI sharing preference, we ask you to confirm each time you send a text question. Earlier versions show a prompt in the message field. Giving one-time permission does not enable ongoing sharing.',
+          'To answer your question, CastAI sends it to DeepSeek through Tencent Cloud TokenHub. Even with one-time permission, the request may include relevant chat history, your preferences and saved AI memories. A separate guest identifier links your conversations.',
+          'A one-time request includes no new attachments or ledger entries. In versions that support attachments, you can send files after separately allowing ongoing sharing. Images or PDFs you choose to send are uploaded to Cloudflare R2 for AI processing. Redact sensitive information first.',
           'Regular ledger searches interpret questions on your device. If you allow sharing and choose AI assistance, the model receives the question you confirm without your ledger entries. You can withdraw permission in Settings → Privacy and notifications. This stops future sharing. The retention periods below apply to previously shared data.',
         ],
       },
