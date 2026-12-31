@@ -112,3 +112,26 @@ for (const locale of locales) {
     assert.doesNotMatch(castai, /只傳送當次文字問題|只发送本次文字问题|only a single text question/);
   });
 }
+
+const deletion = {
+  'zh-HK': ['刪除 CastCards 帳戶', '毋須安裝', '核實身份', '電郵回覆', '驗證碼', '相關資料', '保留安排'],
+  'zh-CN': ['删除 CastCards 账户', '无需安装', '核实身份', '邮件回复', '验证码', '相关数据', '保留说明'],
+  en: ['Delete your CastCards account', 'without installing', 'verify your identity', 'reply by email', 'verification codes', 'associated data', 'retention information'],
+};
+
+for (const locale of locales) {
+  test(`CastCards supports account deletion by email without the app in ${locale}`, async () => {
+    const { body } = await renderPage(route, locale);
+    const section = body.match(/<section id="contact"[^>]*>(.*?)<\/section>/s)?.[1] ?? '';
+    const [title, ...details] = deletion[locale];
+    assert.ok(body.split('<section')[0].includes('href="#contact"'));
+    assert.ok(section.includes('>' + title + '</h2>'));
+    for (const label of details) assert.ok(section.includes(label), label);
+    const link = section.match(/href="(mailto:[^"]+\?subject=[^"]+)"/)?.[1];
+    assert.ok(link);
+    const request = new URL(link);
+    assert.equal(request.pathname, 'privacy@tauva.hk');
+    assert.equal(request.searchParams.get('subject'), title);
+    assert.equal(request.searchParams.size, 1);
+  });
+}

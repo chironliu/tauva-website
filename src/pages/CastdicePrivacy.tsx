@@ -10,12 +10,13 @@ type Notice = {
   sections: { id: string; title: string; paragraphs: string[]; terms?: string }[];
   support: string;
   contact: string;
+  deletion: { title: string; request: string; action: string; outcome: string };
   rights: string;
 };
 
 const notices: Record<Locale, Notice> = {
   'zh-HK': {
-    updated: '更新日期 2026 年 12 月 30 日',
+    updated: '更新日期 2027 年 1 月 1 日',
     intro: '你可以用 CastCards 記錄日常開支，核對每筆消費的回贈。是否使用 CastAI，由你決定。',
     sections: [
       {
@@ -55,7 +56,7 @@ const notices: Record<Locale, Notice> = {
         id: 'retention', title: '資料保留與清理',
         paragraphs: [
           '我們在帳戶使用期間保留帳戶及帳目資料。為保障帳戶及排查故障，我們會記錄登入時間、IP 地址及裝置資料。登入失效後，安全日誌和備份可能仍會保留，清理時間與帳戶不同。',
-          'CastAI 對話自建立起 7 天到期，已上傳的附件自最後使用起 14 天到期。檔案須待儲存服務執行清理才實際移除。刪除對話不會同時刪除附件或 AI 記憶。部分記憶沒有固定到期日，刪除帳戶後仍可能保留。',
+          'CastAI 對話自建立起 7 天到期，已上傳的附件自最後使用起 14 天到期。檔案須待儲存服務執行清理才實際移除。刪除對話不會同時刪除附件或 AI 記憶。部分 AI 記憶沒有固定到期日。停用帳戶不會自動清除這些記憶，團隊會在處理刪戶申請時一併跟進。',
           '模型服務商另有資料保留安排，視乎服務地區及設定而定。',
         ],
         terms: '查閱騰訊雲資料處理條款',
@@ -70,11 +71,17 @@ const notices: Record<Locale, Notice> = {
       },
     ],
     support: 'CastCards 由無界雲彗有限公司（Tauva Limited）營運。如你聯絡客服，我們會使用你的電郵地址、來信及你提供的附件跟進查詢。舉報時，我們會記錄帳戶、相關訊息或項目、提交時間及你提供的原因，以便核查和處理。',
+    deletion: {
+      title: '刪除 CastCards 帳戶',
+      request: `毋須安裝或登入 App。你可電郵至 ${privacyEmail}，申請刪除帳戶及相關資料。請勿提供密碼、驗證碼或完整卡號。`,
+      action: '以電郵申請刪除',
+      outcome: '團隊會先核實身份，再以人手處理帳戶、卡包、帳目、CastAI 對話、附件及 AI 記憶的刪除，並以電郵回覆結果。如有資料須保留，我們會說明原因及保留期限。安全日誌和備份的保留安排見上文。',
+    },
     contact: '查閱、更正及刪除資料',
     rights: '你可在「設定 → 私隱與通知 → 刪除帳戶」核實身份並提出申請。申請獲受理後，帳戶會停用，資料會分項處理。請保留回執查詢進度。如要查閱、更正或刪除個人資料，或查詢 AI 記憶的處理情況，請聯絡我們。',
   },
   'zh-CN': {
-    updated: '更新日期 2026 年 12 月 30 日',
+    updated: '更新日期 2027 年 1 月 1 日',
     intro: '你可以用 CastCards 记录日常开支，核对每笔消费的返现。是否使用 CastAI，由你决定。',
     sections: [
       {
@@ -114,7 +121,7 @@ const notices: Record<Locale, Notice> = {
         id: 'retention', title: '数据保留与清理',
         paragraphs: [
           '我们在账户使用期间保留账户及账目数据。为保障账户和排查故障，我们会记录登录时间、IP 地址和设备信息。登录失效后，安全日志和备份仍可能保留，清理时间与账户不同。',
-          'CastAI 对话自创建起 7 天到期，已上传的附件自最后使用起 14 天到期。文件要等存储服务执行清理后才会实际移除。删除对话不会同时删除附件或 AI 记忆。部分记忆没有固定到期日，删除账户后仍可能保留。',
+          'CastAI 对话自创建起 7 天到期，已上传的附件自最后使用起 14 天到期。文件要等存储服务执行清理后才会实际移除。删除对话不会同时删除附件或 AI 记忆。部分 AI 记忆没有固定到期日。停用账户不会自动清除这些记忆，团队会在处理删号申请时一并跟进。',
           '模型服务商另有数据保留安排，具体取决于服务地区和配置。',
         ],
         terms: '查看腾讯云数据处理条款',
@@ -129,11 +136,17 @@ const notices: Record<Locale, Notice> = {
       },
     ],
     support: 'CastCards 由无界云彗有限公司（Tauva Limited）运营。你联系客服时，我们会使用你的邮箱地址、来信和你提供的附件跟进问题。举报时，我们会记录账户、相关消息或项目、提交时间及你提供的原因，以便核查处理。',
+    deletion: {
+      title: '删除 CastCards 账户',
+      request: `无需安装或登录 App。你可以发邮件至 ${privacyEmail}，申请删除账户及相关数据。请勿提供密码、验证码或完整卡号。`,
+      action: '通过邮件申请删除',
+      outcome: '团队会先核实身份，再人工处理账户、卡包、账目、CastAI 对话、附件及 AI 记忆的删除，并通过邮件回复结果。如有数据需要保留，我们会说明原因及保留期限。安全日志和备份的保留说明见上文。',
+    },
     contact: '查阅、更正及删除资料',
     rights: '你可在“设置 → 隐私与通知 → 删除账户”验证身份并提交申请。申请受理后，账户会停用，数据分项处理。请保留回执查询进度。如需查阅、更正或删除个人信息，或查询 AI 记忆的处理情况，请联系我们。',
   },
   en: {
-    updated: 'Updated 30 December 2026',
+    updated: 'Updated 1 January 2027',
     intro: 'With CastCards, you can record everyday spending and check the rewards on each purchase. CastAI is optional.',
     sections: [
       {
@@ -173,7 +186,7 @@ const notices: Record<Locale, Notice> = {
         id: 'retention', title: 'Retention and removal',
         paragraphs: [
           'We keep your account and ledger records while you use your account. We record sign-in times, IP addresses and device details for security and troubleshooting. Security logs and backups can outlast your session and have separate cleanup schedules.',
-          'CastAI chats expire 7 days after creation and uploaded attachments expire 14 days after last use. Removing files from storage requires a separate cleanup process. Deleting a chat does not also delete attachments or AI memories. Some memories have no fixed expiry and may remain after account deletion.',
+          'CastAI chats expire 7 days after creation and uploaded attachments expire 14 days after last use. Removing files from storage requires a separate cleanup process. Deleting a chat does not also delete attachments or AI memories. Some AI memories have no fixed expiry. Deactivating an account does not automatically erase them. Our team handles them as part of your deletion request.',
           'The model service has separate retention terms that depend on the service region and configuration.',
         ],
         terms: 'Read the Tencent Cloud data processing terms',
@@ -188,6 +201,12 @@ const notices: Record<Locale, Notice> = {
       },
     ],
     support: 'Tauva Limited operates CastCards. We use your email address, correspondence and any files you send to respond to support requests. To investigate reports, we record your account, the relevant message or item, when you reported it and any reason you provide.',
+    deletion: {
+      title: 'Delete your CastCards account',
+      request: `Email ${privacyEmail} to request deletion of your account and associated data without installing or signing in to the app. Never include passwords, verification codes or full card numbers.`,
+      action: 'Request deletion by email',
+      outcome: 'Our team will verify your identity and manually process the deletion of your account, saved cards, ledger entries, CastAI chats, attachments and AI memories. We will reply by email with the outcome. If we need to retain any data, we will explain why and for how long. See the retention information above for security logs and backups.',
+    },
     contact: 'Access, corrections and deletion',
     rights: 'To request deletion, verify your identity under Settings → Privacy and notifications → Account deletion. Once we accept the request, we deactivate the account and process each part separately. Keep your receipt to check progress. Contact us to access, correct or delete personal data or ask about AI memories.',
   },
@@ -196,14 +215,16 @@ const notices: Record<Locale, Notice> = {
 export default function CastdicePrivacy() {
   const { locale, t } = useSite();
   const notice = notices[locale];
+  const { deletion } = notice;
 
   return (
     <div className="bg-white text-slate-900">
       <main id="main" tabIndex={-1} className="mx-auto max-w-4xl px-5 py-10 sm:px-10 sm:py-16">
         <article>
           <h1 className="text-3xl font-semibold tracking-tight sm:text-5xl">{t('title.castdice/privacy')}</h1>
-          <p className="mt-3 text-sm text-slate-600"><time dateTime="2026-12-30">{notice.updated}</time></p>
+          <p className="mt-3 text-sm text-slate-600"><time dateTime="2027-01-01">{notice.updated}</time></p>
           <p className="mt-7 text-lg leading-relaxed">{notice.intro}</p>
+          <a href="#contact" className="inline-flex min-h-11 items-center text-blue-800 underline underline-offset-4">{deletion.title}</a>
           {notice.sections.map(section => (
             <section key={section.id} id={section.id} className="mt-9 border-t border-slate-200 pt-7">
               <h2 className="text-xl font-semibold sm:text-2xl">{section.title}</h2>
@@ -215,8 +236,12 @@ export default function CastdicePrivacy() {
               )}
             </section>
           ))}
-          <section id="contact" className="mt-9 border-t border-slate-200 pt-7">
-            <h2 className="text-xl font-semibold sm:text-2xl">{notice.contact}</h2>
+          <section id="contact" className="mt-9 scroll-mt-40 border-t border-slate-200 pt-7">
+            <h2 className="text-xl font-semibold sm:text-2xl">{deletion.title}</h2>
+            <p className="mt-3 leading-7 text-slate-700">{deletion.request}</p>
+            <a href={`mailto:${privacyEmail}?subject=${encodeURIComponent(deletion.title)}`} className="my-3 inline-flex min-h-11 items-center rounded-lg bg-blue-800 px-4 py-2 font-medium text-white">{deletion.action}</a>
+            <p className="leading-7 text-slate-700">{deletion.outcome}</p>
+            <h3 className="mt-6 text-lg font-semibold">{notice.contact}</h3>
             <p className="mt-3 leading-7 text-slate-700">{notice.support}</p>
             <p className="mt-3 leading-7 text-slate-700">{notice.rights}</p>
             <a href={'mailto:' + privacyEmail} className="inline-flex min-h-11 items-center text-blue-800 underline underline-offset-4">{privacyEmail}</a>
